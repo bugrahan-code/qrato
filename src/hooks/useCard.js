@@ -16,7 +16,7 @@ export function useCard(slug) {
         const cardData = await getCardBySlug(slug);
 
         if (!cardData) {
-          setError("Kart bulunamadı.");
+          setError("İçerik bulunamadı.");
           setCard(null);
           setMedia([]);
           return;
@@ -27,7 +27,7 @@ export function useCard(slug) {
         setCard(cardData);
         setMedia(mediaData ?? []);
       } catch (err) {
-        setError(err.message || "Kart yüklenemedi.");
+        setError(err.message || "İçerik yüklenemedi.");
       } finally {
         setLoading(false);
       }

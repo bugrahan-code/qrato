@@ -5,7 +5,7 @@ const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 if (!supabaseUrl || !supabaseKey) {
   throw new Error(
-    "Supabase URL veya key eksik. .env dosyasını kontrol edin."
+    "Supabase URL veya key eksik. .env dosyasını kontrol et."
   );
 }
 

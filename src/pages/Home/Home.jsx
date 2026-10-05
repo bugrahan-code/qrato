@@ -10,7 +10,7 @@ export default function Home() {
         <h1 className="text-4xl font-semibold tracking-tight text-stone-900">
           QRATO
         </h1>
-        <p className="mt-2 text-stone-600">QR Ürün Bilgi Sistemi</p>
+        <p className="mt-2 text-stone-600">Tüm İçerikler</p>
       </header>
 
       {loading && (
@@ -23,7 +23,7 @@ export default function Home() {
 
       {!loading && !error && cards.length === 0 && (
         <p className="text-stone-500">
-          Henüz kart yok. Admin panelinden ekleyebilirsin.
+          Henüz içerik yok.
         </p>
       )}
 
