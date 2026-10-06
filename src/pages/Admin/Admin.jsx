@@ -10,6 +10,7 @@ import {
 } from "../../services/cardService";
 import AdminCardList from "../../components/admin/AdminCardList";
 import CardForm from "../../components/admin/CardForm";
+import QRModal from "../../components/admin/QRModal";
 
 export default function Admin() {
   const { logout } = useAuth();
@@ -17,6 +18,7 @@ export default function Admin() {
 
   const [formOpen, setFormOpen] = useState(false);
   const [editingCard, setEditingCard] = useState(null);
+  const [qrCard, setQrCard] = useState(null);
 
   function openNewForm() {
     setEditingCard(null);
@@ -128,6 +130,7 @@ export default function Admin() {
           cards={cards}
           onEdit={openEditForm}
           onDelete={handleDelete}
+          onShowQR={setQrCard}
         />
       )}
 
@@ -143,6 +146,7 @@ export default function Admin() {
           />
         </div>
       )}
+      {qrCard && <QRModal card={qrCard} onClose={() => setQrCard(null)} />}
     </div>
   );
 }

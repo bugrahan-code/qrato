@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-export default function AdminCardList({ cards, onEdit, onDelete }) {
+export default function AdminCardList({ cards, onEdit, onDelete, onShowQR }) {
   if (cards.length === 0) {
     return (
       <p className="text-sm text-stone-500 py-8 text-center">
@@ -26,6 +26,12 @@ export default function AdminCardList({ cards, onEdit, onDelete }) {
           </div>
 
           <div className="flex items-center gap-3 ml-4 shrink-0">
+            <button
+              onClick={() => onShowQR(card)}
+              className="text-xs text-stone-500 hover:text-stone-900 transition-colors"
+            >
+              QR
+            </button>
             <button
               onClick={() => onEdit(card)}
               className="text-xs text-stone-500 hover:text-stone-900 transition-colors"
