@@ -1,28 +1,56 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* ============================================
+   Arka plan — Tüm tarayıcılar
+   (Chrome, Opera, Firefox bu bloğu kullanır)
+   ============================================ */
 html {
-  background: #eff6ff;
-}
-
-body {
-  min-height: 100dvh;
-  background: transparent;
-  position: relative;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
+  min-height: 100%;
   background: linear-gradient(
     to bottom,
     #ffffff 0%,
     #eff6ff 40%,
     #dbeafe 100%
   );
+}
+
+body {
+  min-height: 100vh;
+  background: transparent;
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ============================================
+   Safari iOS için özel düzeltme
+   (Safari html gradient'ini scroll'da bozar)
+   ============================================ */
+@supports (-webkit-touch-callout: none) {
+  html {
+    background: #dbeafe;
+  }
+
+  body {
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      #ffffff 0%,
+      #eff6ff 40%,
+      #dbeafe 100%
+    );
+  }
 }
 
 body.modal-open {
