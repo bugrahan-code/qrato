@@ -21,7 +21,8 @@ export default function QRModal({ card, onClose }) {
     };
   }, []);
 
-  const url = `${window.location.origin}/kart/${card.slug}`;
+  const baseUrl = import.meta.env.VITE_PUBLIC_URL || window.location.origin;
+  const url = `${baseUrl}/kart/${card.slug}`;
 
   function handleDownload() {
     const canvas = qrRef.current?.querySelector("canvas");
