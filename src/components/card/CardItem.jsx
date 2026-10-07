@@ -31,20 +31,20 @@ export default function CardItem({ card, onDelete, onShowQR }) {
 
   return (
     <div className="group relative max-w-3xl mx-auto">
+      {/* Slider wrapper (absolute) + Actions içinde */}
       <div
         className="
           absolute z-10
           top-0 left-1/2 -translate-x-1/2 -translate-y-6
-          w-[85%] max-w-[320px] aspect-[4/3]
-          rounded-2xl overflow-hidden
-          shadow-2xl shadow-blue-500/40
-          bg-gradient-to-br from-blue-200 via-slate-300 to-blue-300
+          w-[85%] max-w-[320px]
           sm:top-1/2 sm:left-0 sm:translate-x-0 sm:-translate-y-1/2
-          sm:w-70 sm:h-60 sm:max-w-none sm:aspect-auto sm:-ml-8
+          sm:w-70 sm:h-60 sm:max-w-none sm:-ml-8
         "
       >
-        {hasMedia ? (
-          <>
+        {/* Slider kutusu */}
+        <div className="aspect-[4/3] sm:aspect-auto sm:h-full rounded-2xl overflow-hidden shadow-2xl shadow-blue-500/40 bg-gradient-to-br from-blue-200 via-slate-300 to-blue-300 relative">
+          {hasMedia ? (
+            <>
               <Swiper
                 modules={[Pagination, Mousewheel]}
                 pagination={multiple ? { clickable: true } : false}
@@ -56,44 +56,80 @@ export default function CardItem({ card, onDelete, onShowQR }) {
                 }}
                 className="w-full h-full"
               >
-            {media.map((m) => (
-              <SwiperSlide key={m.id}>
-                {m.type === "image" ? (
-                    <img
-                      src={m.url}
-                      alt=""
-                      className="w-full h-full object-cover"
-                    />
-                  ) : m.type === "youtube" || m.type === "iframe" ? (
-                    <iframe
-                      src={m.url}
-                      className="w-full h-full"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      title="Video"
-                    />
-                  ) : (
-                    <video
-                      src={m.url}
-                      className="w-full h-full object-cover"
-                      muted
-                      playsInline
-                    />
-                  )}
-              </SwiperSlide>
-            ))}
-            </Swiper>
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/15 via-transparent to-blue-300/10 pointer-events-none" />
-          </>
-        ) : (
-          <div className="w-full h-full flex items-center justify-center">
-            <span className="text-white/90 text-6xl font-semibold drop-shadow-lg">
-              {card.name.charAt(0).toUpperCase()}
-            </span>
+                {media.map((m) => (
+                  <SwiperSlide key={m.id}>
+                    {m.type === "image" ? (
+                      <img
+                        src={m.url}
+                        alt=""
+                        className="w-full h-full object-cover"
+                      />
+                    ) : m.type === "youtube" || m.type === "iframe" ? (
+                      <iframe
+                        src={m.url}
+                        className="w-full h-full"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        title="Video"
+                      />
+                    ) : (
+                      <video
+                        src={m.url}
+                        className="w-full h-full object-cover"
+                        muted
+                        playsInline
+                      />
+                    )}
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/15 via-transparent to-blue-300/10 pointer-events-none" />
+            </>
+          ) : (
+            <div className="w-full h-full flex items-center justify-center">
+              <span className="text-white/90 text-6xl font-semibold drop-shadow-lg">
+                {card.name.charAt(0).toUpperCase()}
+              </span>
+            </div>
+          )}
+        </div>
+
+        {/* Actions — sadece mobil, slider'ın hemen altında */}
+        {hasActions && (
+          <div className="sm:hidden mt-2 flex items-center justify-center gap-2 text-xs">
+            {onShowQR && (
+              <>
+                <button
+                  onClick={() => onShowQR(card)}
+                  className="font-medium text-slate-500 hover:text-slate-900 transition-colors"
+                >
+                  QR
+                </button>
+                <span className="text-slate-300">·</span>
+              </>
+            )}
+            <Link
+              to={`/duzenle/${card.slug}`}
+              className="font-medium text-slate-500 hover:text-slate-900 transition-colors"
+            >
+              Düzenle
+            </Link>
+            {onDelete && (
+              <>
+                <span className="text-slate-300">·</span>
+                <button
+                  onClick={() => onDelete(card)}
+                  className="font-medium text-slate-500 hover:text-red-600 transition-colors"
+                >
+                  Sil
+                </button>
+              </>
+            )}
           </div>
         )}
       </div>
 
+      {/* Kart */}
       <Link
         to={`/kart/${card.slug}`}
         className="
@@ -101,7 +137,7 @@ export default function CardItem({ card, onDelete, onShowQR }) {
           shadow-xl shadow-slate-300/40
           hover:shadow-2xl hover:shadow-slate-400/50
           transition-all duration-300 hover:-translate-y-1
-          pt-[245px] pb-8 px-6
+          pt-[clamp(240px,40%,260px)] pb-8 px-6
           sm:pt-12 sm:pb-10 sm:pl-72 sm:pr-10 sm:min-h-[200px]
         "
       >
@@ -118,17 +154,10 @@ export default function CardItem({ card, onDelete, onShowQR }) {
           )}
         </div>
       </Link>
-      
+
+      {/* Desktop actions */}
       {hasActions && (
-        <div
-          className="
-            absolute z-20 text-xs flex items-center gap-2
-            top-[230px] left-0 right-0 justify-center
-            sm:top-4 sm:left-auto sm:right-4 sm:justify-end
-            [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100
-            transition-opacity
-          "
-        >
+        <div className="hidden sm:flex absolute top-4 right-4 z-20 items-center gap-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity">
           {onShowQR && (
             <>
               <button
@@ -140,14 +169,12 @@ export default function CardItem({ card, onDelete, onShowQR }) {
               <span className="text-slate-300">·</span>
             </>
           )}
-
           <Link
             to={`/duzenle/${card.slug}`}
             className="font-medium text-slate-500 hover:text-slate-900 transition-colors"
           >
             Düzenle
           </Link>
-
           {onDelete && (
             <>
               <span className="text-slate-300">·</span>

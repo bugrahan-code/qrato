@@ -1,8 +1,28 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+html {
+  background: #eff6ff;
+}
+
 body {
-  min-height: 100vh;
+  min-height: 100dvh;
+  background: transparent;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #eff6ff 40%,
+    #dbeafe 100%
+  );
 }
 
 body.modal-open {
