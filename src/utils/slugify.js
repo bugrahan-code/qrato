@@ -16,8 +16,8 @@ export function slugify(text) {
     .map((char) => map[char] ?? char)
     .join("")
     .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, "") // özel karakterleri sil
-    .replace(/\s+/g, "-")          // boşlukları tireye çevir
-    .replace(/-+/g, "-")            // çoklu tireyi teke indir
-    .replace(/^-|-$/g, "");         // baş/son tireyi sil
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
 }

@@ -15,6 +15,14 @@ export default function CardMedia({ media, cardName }) {
                 alt={item.caption || cardName}
                 className="w-full rounded border border-stone-200"
               />
+            ) : item.type === "youtube" || item.type === "iframe" ? (
+              <iframe
+                src={item.url}
+                className="w-full aspect-video rounded-2xl border border-stone-200"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                title={item.caption || "Video"}
+              />
             ) : (
               <video
                 src={item.url}
