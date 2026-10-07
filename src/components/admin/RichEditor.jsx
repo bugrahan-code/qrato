@@ -13,7 +13,6 @@ import { Video } from "../../utils/VideoExtension";
 import { ImageAlign } from "../../utils/ImageAlign";
 import { IframeEmbed } from "../../utils/IframeEmbed";
 import { MoveNode } from "../../utils/MoveNode";
-
 function ToolbarButton({ onClick, isActive, children, title, disabled }) {
   return (
     <button

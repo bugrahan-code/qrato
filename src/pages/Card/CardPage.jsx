@@ -49,7 +49,7 @@ export default function CardPage() {
           src={m.url}
           alt={m.caption || card.name}
           onClick={() => openLightbox(index)}
-          className="max-w-full max-h-full object-contain cursor-zoom-in"
+          className="max-w-full max-h-[70vh] object-contain cursor-zoom-in"
         />
       );
     }
@@ -79,7 +79,7 @@ export default function CardPage() {
           });
           openLightbox(index);
         }}
-        className="max-w-full max-h-full object-contain cursor-zoom-in"
+        className="max-w-full max-h-[70vh] object-contain cursor-zoom-in"
         controls
         playsInline
       />
@@ -101,12 +101,14 @@ export default function CardPage() {
       </div>
 
       <article className="max-w-2xl mx-auto px-6 pt-10 pb-24">
+        {/* Başlık */}
         <header className="mb-8">
           <h1 className="text-4xl sm:text-5xl font-serif font-semibold tracking-tight text-slate-900 leading-tight">
             {card.name}
           </h1>
         </header>
 
+        {/* Medya */}
         {media.length > 0 && (
           <div className="mb-10 -mx-6 sm:mx-0">
             {multiple ? (
@@ -119,20 +121,18 @@ export default function CardPage() {
                     releaseOnEdges: true,
                     sensitivity: 1,
                   }}
-                  className="w-full"
+                  className="w-full h-[500px] sm:h-[600px]"
                   style={{ paddingBottom: "40px" }}
                 >
                   {media.map((m, index) => (
                     <SwiperSlide key={m.id}>
-                      <div className="flex flex-col h-full">
-                        <div className="sm:rounded-2xl overflow-hidden bg-slate-900/5 flex flex-col flex-1 min-h-[400px]">
-                          <div className="flex-1 flex items-center justify-center">
-                            {renderMedia(m, index)}
-                          </div>
+                      <div className="h-full flex flex-col items-center justify-center">
+                        <div className="w-full sm:rounded-2xl overflow-hidden bg-slate-900/5 flex items-center justify-center">
+                          {renderMedia(m, index)}
                         </div>
 
                         {m.caption && (
-                          <p className="mt-2 text-xs text-slate-500 italic text-right">
+                          <p className="mt-2 mr-2 text-xs text-slate-500 italic self-stretch text-right">
                             {m.caption}
                           </p>
                         )}
@@ -142,15 +142,13 @@ export default function CardPage() {
                 </Swiper>
               </div>
             ) : (
-              <div className="flex flex-col">
-                <div className="sm:rounded-2xl overflow-hidden bg-slate-900/5 flex flex-col min-h-[400px]">
-                  <div className="flex-1 flex items-center justify-center">
-                    {renderMedia(media[0], 0)}
-                  </div>
+              <div className="flex flex-col h-[500px] sm:h-[600px] items-center justify-center">
+                <div className="w-full sm:rounded-2xl overflow-hidden bg-slate-900/5 flex items-center justify-center">
+                  {renderMedia(media[0], 0)}
                 </div>
 
                 {media[0].caption && (
-                  <p className="mt-2 text-xs text-slate-500 italic text-right">
+                  <p className="mt-2 mr-2 text-xs text-slate-500 italic self-stretch text-right">
                     {media[0].caption}
                   </p>
                 )}
@@ -159,6 +157,7 @@ export default function CardPage() {
           </div>
         )}
 
+        {/* İçerik */}
         {card.content ? (
           <div
             onClick={(e) => {
@@ -198,6 +197,7 @@ export default function CardPage() {
           </p>
         )}
 
+        {/* Alt bilgi */}
         <div className="mt-16 pt-8 border-t border-slate-200 text-center">
           <Link
             to="/"
@@ -208,6 +208,7 @@ export default function CardPage() {
         </div>
       </article>
 
+      {/* Lightbox */}
       {lightboxData && (
         <MediaLightbox
           mediaList={lightboxData.list}

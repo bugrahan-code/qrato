@@ -1,9 +1,16 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* ============================================
-   Swiper Pagination
-   ============================================ */
+body {
+  min-height: 100vh;
+}
+
+body.modal-open {
+  overflow: hidden;
+  padding-right: var(--scrollbar-width, 0px);
+}
+
+/* Swiper Pagination */
 .swiper-pagination {
   bottom: 12px !important;
 }
@@ -26,12 +33,22 @@
   box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
 }
 
-/* ============================================
-   Tiptap Editör Temel
-   ============================================ */
+/* Lightbox Swiper */
+.lightbox-swiper .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.5) !important;
+  opacity: 1 !important;
+}
+
+.lightbox-swiper .swiper-pagination-bullet-active {
+  background: #ffffff !important;
+}
+
+/* Tiptap Editör */
 .ProseMirror {
   min-height: 300px;
   outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
 }
 
 .ProseMirror:focus {
@@ -46,9 +63,24 @@
   pointer-events: none;
 }
 
-/* ============================================
-   Editör İçi Medya Görünümü
-   ============================================ */
+.ProseMirror::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ProseMirror::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ProseMirror::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.ProseMirror::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Medya Görünümü */
 .ProseMirror img,
 .ProseMirror video {
   border: 1px solid #e2e8f0;
@@ -70,38 +102,29 @@
   box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.1);
 }
 
-/* ============================================
-   MEDYA HİZALAMA — Editör
-   MOBİL: ortada, TABLET+: float
-   ============================================ */
+/* Float — Editör */
+.ProseMirror img[data-align="left"],
+.ProseMirror video[data-align="left"] {
+  float: left;
+  margin: 0.5rem 1rem 1rem 0;
+  max-width: 50%;
+}
 
-/* MOBİL: Tüm hizalamalar ortada, float yok */
-.ProseMirror img[data-align],
-.ProseMirror video[data-align] {
+.ProseMirror img[data-align="right"],
+.ProseMirror video[data-align="right"] {
+  float: right;
+  margin: 0.5rem 0 1rem 1rem;
+  max-width: 50%;
+}
+
+.ProseMirror img[data-align="center"],
+.ProseMirror video[data-align="center"] {
   display: block;
   margin: 1rem auto;
   max-width: 100%;
   float: none;
 }
 
-/* TABLET + MASAÜSTÜ: Float aktif */
-@media (min-width: 640px) {
-  .ProseMirror img[data-align="left"],
-  .ProseMirror video[data-align="left"] {
-    float: left;
-    margin: 0.5rem 1.5rem 1rem 0;
-    max-width: 50%;
-  }
-
-  .ProseMirror img[data-align="right"],
-  .ProseMirror video[data-align="right"] {
-    float: right;
-    margin: 0.5rem 0 1rem 1.5rem;
-    max-width: 50%;
-  }
-}
-
-/* Başlıklar ve listeler her zaman float'ın altına insin */
 .ProseMirror h1,
 .ProseMirror h2,
 .ProseMirror h3,
@@ -111,44 +134,35 @@
   clear: both;
 }
 
-/* Editör clearfix */
 .ProseMirror::after {
   content: "";
   display: table;
   clear: both;
 }
 
-/* ============================================
-   MEDYA HİZALAMA — Detay Sayfası
-   ============================================ */
+/* Float — Detay Sayfası */
+.prose img[data-align="left"],
+.prose video[data-align="left"] {
+  float: left;
+  margin: 0.5rem 1rem 1rem 0;
+  max-width: 50%;
+}
 
-/* MOBİL: Ortada */
-.prose img[data-align],
-.prose video[data-align] {
+.prose img[data-align="right"],
+.prose video[data-align="right"] {
+  float: right;
+  margin: 0.5rem 0 1rem 1rem;
+  max-width: 50%;
+}
+
+.prose img[data-align="center"],
+.prose video[data-align="center"] {
   display: block;
   margin: 1rem auto;
   max-width: 100%;
   float: none;
 }
 
-/* TABLET + MASAÜSTÜ: Float */
-@media (min-width: 640px) {
-  .prose img[data-align="left"],
-  .prose video[data-align="left"] {
-    float: left;
-    margin: 0.5rem 1.5rem 1rem 0;
-    max-width: 50%;
-  }
-
-  .prose img[data-align="right"],
-  .prose video[data-align="right"] {
-    float: right;
-    margin: 0.5rem 0 1rem 1.5rem;
-    max-width: 50%;
-  }
-}
-
-/* Detay sayfası — başlık ve listeler float altına */
 .prose h1,
 .prose h2,
 .prose h3,
@@ -164,57 +178,65 @@
   clear: both;
 }
 
-/* ============================================
-   Blok Sınırları — Tutamaç kullanımı için
-   ============================================ */
-
-/* Fareyle üzerine gelince blok hafif gri olsun */
+/* Blok Sınırları — DragHandle için */
 .ProseMirror > *:hover {
   background-color: rgba(241, 245, 249, 0.5);
   border-radius: 6px;
   transition: background-color 0.15s ease;
 }
 
-/* Sürüklenirken mavi çizgi göstergesi */
 .ProseMirror-dropcursor {
   border-top: 2px solid #3b82f6 !important;
   border-radius: 0 !important;
   background: none !important;
 }
 
-/* Tutamacın hedeflediği blok */
 .ProseMirror .ProseMirror-selectednode {
   background-color: #dbeafe !important;
   border-radius: 8px;
 }
-/* ============================================
-   Editör Scrollbar — ince ve premium
-   ============================================ */
-.ProseMirror::-webkit-scrollbar {
-  width: 8px;
+
+/* ⭐ DRAGHANDLE — KRİTİK */
+@media (hover: none) and (pointer: coarse) {
+  .drag-handle,
+  div[data-drag-handle] {
+    display: none !important;
+  }
 }
 
-.ProseMirror::-webkit-scrollbar-track {
-  background: transparent;
+/* Linkler */
+.prose a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.15s ease;
 }
 
-.ProseMirror::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
+.prose a:hover {
+  color: #1e40af;
 }
 
-.ProseMirror::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+.ProseMirror a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
 }
 
-/* Firefox için */
-.ProseMirror {
-  scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 transparent;
+.ProseMirror a:hover {
+  color: #1e40af;
 }
-/* ============================================
-   İframe embed wrapper
-   ============================================ */
+
+/* GIF */
+.prose img[src$=".gif"],
+.ProseMirror img[src$=".gif"] {
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+  padding: 4px;
+}
+
+/* İframe */
 .iframe-embed-wrapper {
   margin: 1rem 0;
 }
@@ -222,80 +244,4 @@
 .iframe-embed-wrapper iframe {
   width: 100%;
   aspect-ratio: 16 / 9;
-}
-
-.ProseMirror iframe[data-align="left"] {
-  float: left;
-  margin: 0.5rem 1.5rem 1rem 0;
-  max-width: 50%;
-}
-
-.ProseMirror iframe[data-align="right"] {
-  float: right;
-  margin: 0.5rem 0 1rem 1.5rem;
-  max-width: 50%;
-}
-
-@media (max-width: 640px) {
-  .ProseMirror iframe[data-align] {
-    float: none;
-    max-width: 100%;
-    margin: 1rem auto;
-  }
-}
-
-/* Scrollbar gizle — QR modal ve benzeri için */
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
-/* Modal açıkken body scroll kilidi */
-body.modal-open {
-  overflow: hidden;
-  padding-right: var(--scrollbar-width, 0px);
-}
-/* Swiper slide'larını wrapper yüksekliğine uzat */
-.swiper-wrapper {
-  align-items: stretch !important;
-}
-
-.swiper-slide {
-  height: auto !important;
-}
-/* ============================================
-   Lightbox Swiper — beyaz renkler
-   ============================================ */
-.lightbox-swiper .swiper-pagination-bullet {
-  background: rgba(255, 255, 255, 0.5) !important;
-  opacity: 1 !important;
-}
-
-.lightbox-swiper .swiper-pagination-bullet-active {
-  background: #ffffff !important;
-}
-
-.lightbox-swiper .swiper-button-next,
-.lightbox-swiper .swiper-button-prev {
-  color: #ffffff !important;
-  width: 44px;
-  height: 44px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-  backdrop-filter: blur(8px);
-  transition: background 0.2s ease;
-}
-
-.lightbox-swiper .swiper-button-next:hover,
-.lightbox-swiper .swiper-button-prev:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.lightbox-swiper .swiper-button-next::after,
-.lightbox-swiper .swiper-button-prev::after {
-  font-size: 18px !important;
-  font-weight: 700;
 }

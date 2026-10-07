@@ -15,6 +15,17 @@ export const ImageAlign = Image.extend({
           return { "data-align": attributes.align };
         },
       },
+      size: {
+        default: "medium",
+        parseHTML: (element) =>
+          element.getAttribute("data-size") || "medium",
+        renderHTML: (attributes) => {
+          if (!attributes.size || attributes.size === "medium") {
+            return {};
+          }
+          return { "data-size": attributes.size };
+        },
+      },
     };
   },
 
@@ -25,6 +36,11 @@ export const ImageAlign = Image.extend({
         (align) =>
         ({ commands }) => {
           return commands.updateAttributes("image", { align });
+        },
+      setImageSize:
+        (size) =>
+        ({ commands }) => {
+          return commands.updateAttributes("image", { size });
         },
     };
   },

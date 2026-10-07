@@ -25,12 +25,27 @@ export default function QRModal({ card, onClose }) {
   const url = `${baseUrl}/kart/${card.slug}`;
 
   function handleDownload() {
-    const canvas = qrRef.current?.querySelector("canvas");
-    if (!canvas) return;
+    const qrCanvas = qrRef.current?.querySelector("canvas");
+    if (!qrCanvas) return;
+
+    const PADDING = 60; // Beyaz çerçeve kalınlığı (px)
+
+    const newCanvas = document.createElement("canvas");
+    newCanvas.width = qrCanvas.width + PADDING * 2;
+    newCanvas.height = qrCanvas.height + PADDING * 2;
+
+    const ctx = newCanvas.getContext("2d");
+
+    // Beyaz arka plan
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, newCanvas.width, newCanvas.height);
+
+    // QR'ı ortaya çiz
+    ctx.drawImage(qrCanvas, PADDING, PADDING);
 
     const link = document.createElement("a");
     link.download = `qr-${card.slug}.png`;
-    link.href = canvas.toDataURL("image/png");
+    link.href = newCanvas.toDataURL("image/png");
     link.click();
   }
 

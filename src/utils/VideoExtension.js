@@ -20,6 +20,17 @@ export const Video = Node.create({
           return { "data-align": attributes.align };
         },
       },
+      size: {
+        default: "medium",
+        parseHTML: (element) =>
+          element.getAttribute("data-size") || "medium",
+        renderHTML: (attributes) => {
+          if (!attributes.size || attributes.size === "medium") {
+            return {};
+          }
+          return { "data-size": attributes.size };
+        },
+      },
     };
   },
 
@@ -44,6 +55,11 @@ export const Video = Node.create({
         (align) =>
         ({ commands }) => {
           return commands.updateAttributes("video", { align });
+        },
+      setVideoSize:
+        (size) =>
+        ({ commands }) => {
+          return commands.updateAttributes("video", { size });
         },
     };
   },

@@ -101,7 +101,7 @@ export default function CardItem({ card, onDelete, onShowQR }) {
           shadow-xl shadow-slate-300/40
           hover:shadow-2xl hover:shadow-slate-400/50
           transition-all duration-300 hover:-translate-y-1
-          pt-[255px] pb-8 px-6
+          pt-[245px] pb-8 px-6
           sm:pt-12 sm:pb-10 sm:pl-72 sm:pr-10 sm:min-h-[200px]
         "
       >
