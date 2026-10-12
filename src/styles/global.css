@@ -234,14 +234,6 @@ body.modal-open {
   border-radius: 8px;
 }
 
-/* ⭐ DRAGHANDLE — KRİTİK */
-@media (hover: none) and (pointer: coarse) {
-  .drag-handle,
-  div[data-drag-handle] {
-    display: none !important;
-  }
-}
-
 /* Linkler */
 .prose a {
   color: #2563eb;
