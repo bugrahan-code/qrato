@@ -31,7 +31,6 @@ export default function CardItem({ card, onDelete, onShowQR }) {
 
   return (
     <div className="group relative max-w-3xl mx-auto">
-      {/* Slider wrapper (absolute) + Actions içinde */}
       <div
         className="
           absolute z-10
@@ -41,7 +40,6 @@ export default function CardItem({ card, onDelete, onShowQR }) {
           sm:w-70 sm:h-60 sm:max-w-none sm:-ml-8
         "
       >
-        {/* Slider kutusu */}
         <div className="aspect-[4/3] sm:aspect-auto sm:h-full rounded-2xl overflow-hidden shadow-2xl shadow-blue-500/40 bg-gradient-to-br from-blue-200 via-slate-300 to-blue-300 relative">
           {hasMedia ? (
             <>
@@ -94,7 +92,6 @@ export default function CardItem({ card, onDelete, onShowQR }) {
           )}
         </div>
 
-        {/* Actions — sadece mobil, slider'ın hemen altında */}
         {hasActions && (
           <div className="sm:hidden mt-2 flex items-center justify-center gap-2 text-xs">
             {onShowQR && (
@@ -129,7 +126,6 @@ export default function CardItem({ card, onDelete, onShowQR }) {
         )}
       </div>
 
-      {/* Kart */}
       <Link
         to={`/kart/${card.slug}`}
         className="
@@ -137,14 +133,18 @@ export default function CardItem({ card, onDelete, onShowQR }) {
           shadow-xl shadow-slate-300/40
           hover:shadow-2xl hover:shadow-slate-400/50
           transition-all duration-300 hover:-translate-y-1
-          pt-[clamp(240px,40%,260px)] pb-8 px-6
+          pt-[clamp(240px,45%,320px)] pb-8 px-6
           sm:pt-12 sm:pb-10 sm:pl-72 sm:pr-10 sm:min-h-[200px]
         "
       >
         <div className="text-center sm:text-left">
-          <h3 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <h3
+            className="text-4xl font-bold tracking-tight text-slate-900 leading-[1.05]"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
             {card.name}
           </h3>
+          <div className="mt-3 h-px w-full bg-slate-300/70" />
 
           {preview && (
             <p className="mt-3 text-sm text-slate-600 leading-relaxed whitespace-pre-line line-clamp-4">
@@ -155,7 +155,6 @@ export default function CardItem({ card, onDelete, onShowQR }) {
         </div>
       </Link>
 
-      {/* Desktop actions */}
       {hasActions && (
         <div className="hidden sm:flex absolute top-4 right-4 z-20 items-center gap-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity">
           {onShowQR && (

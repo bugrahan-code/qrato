@@ -103,9 +103,13 @@ export default function CardPage() {
       <article className="max-w-2xl mx-auto px-6 pt-10 pb-24">
         {/* Başlık */}
         <header className="mb-8">
-          <h1 className="text-4xl sm:text-5xl font-serif font-semibold tracking-tight text-slate-900 leading-tight">
+          <h1
+            className="text-5xl sm:text-6xl font-bold tracking-tight text-slate-900 leading-[1.02]"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
             {card.name}
           </h1>
+          <div className="mt-4 h-px w-full bg-slate-300/70" />
         </header>
 
         {/* Medya */}

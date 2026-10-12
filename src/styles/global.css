@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+:root {
+  --font-display: "Fraunces", "Iowan Old Style", "Apple Garamond", Georgia, serif;
+}
+
 /* ============================================
    Arka plan — tek katman, ekrana sabit
    Gradient içerik yüksekliğine değil ekrana bağlı.
