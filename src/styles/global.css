@@ -2,11 +2,30 @@
 @plugin "@tailwindcss/typography";
 
 /* ============================================
-   Arka plan — Tüm tarayıcılar
-   (Chrome, Opera, Firefox bu bloğu kullanır)
+   Arka plan — tek katman, ekrana sabit
+   Gradient içerik yüksekliğine değil ekrana bağlı.
+   100lvh: mobilde adres çubuğu gizlenince altta
+   açılan boşluğu da kapatır (inset: 0 tek başına kapatmaz).
    ============================================ */
 html {
-  min-height: 100%;
+  background: #dbeafe;
+}
+
+body {
+  min-height: 100vh;
+  background: transparent;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
   background: linear-gradient(
     to bottom,
     #ffffff 0%,
@@ -15,42 +34,9 @@ html {
   );
 }
 
-body {
-  min-height: 100vh;
-  background: transparent;
-}
-
 #root {
   min-height: 100vh;
   position: relative;
-}
-
-/* ============================================
-   Safari iOS için özel düzeltme
-   (Safari html gradient'ini scroll'da bozar)
-   ============================================ */
-@supports (-webkit-touch-callout: none) {
-  html {
-    background: #dbeafe;
-  }
-
-  body {
-    position: relative;
-  }
-
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: linear-gradient(
-      to bottom,
-      #ffffff 0%,
-      #eff6ff 40%,
-      #dbeafe 100%
-    );
-  }
 }
 
 body.modal-open {

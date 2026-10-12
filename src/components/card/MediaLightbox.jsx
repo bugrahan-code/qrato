@@ -27,6 +27,22 @@ export default function MediaLightbox({ mediaList, initialIndex = 0, onClose }) 
     resetTransform();
     setActiveIndex(swiper.activeIndex);
   }
+  
+  // Geri tuşu → lightbox kapat (sayfa değişmesin)
+  useEffect(() => {
+    // Açılırken history'e state ekle
+    window.history.pushState({ lightboxOpen: true }, "");
+
+    const handlePopState = () => {
+      onClose();
+    };
+
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, [onClose]);
 
   // Zoom > 1 ise swipe'ı kapat (pan çalışsın)
   useEffect(() => {
