@@ -42,21 +42,11 @@ export default function CardPage() {
     setLightboxData({ list: media, initialIndex: index });
   }
 
-  function renderMedia(m, index) {
-    if (m.type === "image") {
-      return (
-        <img
-          src={m.url}
-          alt={m.caption || card.name}
-          onClick={() => openLightbox(index)}
-          className="max-w-full max-h-[70vh] object-contain cursor-zoom-in"
-        />
-      );
-    }
-
+  function renderSlideContent(m, index) {
+    // YouTube / iframe — kendi oranında, sarıcı 16:9
     if (m.type === "youtube" || m.type === "iframe") {
       return (
-        <div className="w-full max-w-3xl aspect-video">
+        <div className="relative w-full max-w-3xl aspect-video">
           <iframe
             src={m.url}
             className="w-full h-full rounded-xl"
@@ -64,25 +54,63 @@ export default function CardPage() {
             allowFullScreen
             title={m.caption || "Video"}
           />
+          {m.caption && (
+            <div className="absolute bottom-0 right-0 px-2 py-1 bg-black/30 backdrop-blur-md rounded-tl-md z-10">
+              <p className="text-[11px] text-white/90 italic leading-tight max-w-[200px] truncate">
+                {m.caption}
+              </p>
+            </div>
+          )}
         </div>
       );
     }
 
+    // Video — sarmalayıcı görsele göre
+    if (m.type === "video") {
+      return (
+        <div className="relative inline-block max-h-full max-w-full">
+          <video
+            src={m.url}
+            onClick={(e) => {
+              e.preventDefault();
+              document.querySelectorAll("video").forEach((v) => {
+                v.pause();
+                v.currentTime = 0;
+              });
+              openLightbox(index);
+            }}
+            className="block max-h-full max-w-full object-contain cursor-zoom-in"
+            controls
+            playsInline
+          />
+          {m.caption && (
+            <div className="absolute bottom-0 right-0 px-2 py-1 bg-black/30 backdrop-blur-md rounded-tl-md z-10">
+              <p className="text-[11px] text-white/90 italic leading-tight max-w-[200px] truncate">
+                {m.caption}
+              </p>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // Görsel — sarmalayıcı görsele göre, max sınırlı
     return (
-      <video
-        src={m.url}
-        onClick={(e) => {
-          e.preventDefault();
-          document.querySelectorAll("video").forEach((v) => {
-            v.pause();
-            v.currentTime = 0;
-          });
-          openLightbox(index);
-        }}
-        className="max-w-full max-h-[70vh] object-contain cursor-zoom-in"
-        controls
-        playsInline
-      />
+      <div className="relative inline-block max-h-full max-w-full">
+        <img
+          src={m.url}
+          alt={m.caption || card.name}
+          onClick={() => openLightbox(index)}
+          className="block max-h-full max-w-full object-contain cursor-zoom-in"
+        />
+        {m.caption && (
+          <div className="absolute bottom-0 right-0 px-2 py-1 bg-black/30 backdrop-blur-md rounded-tl-md z-10">
+            <p className="text-[11px] text-white/90 italic leading-tight max-w-[200px] truncate">
+              {m.caption}
+            </p>
+          </div>
+        )}
+      </div>
     );
   }
 
@@ -125,37 +153,20 @@ export default function CardPage() {
                     releaseOnEdges: true,
                     sensitivity: 1,
                   }}
-                  className="w-full h-[500px] sm:h-[600px]"
-                  style={{ paddingBottom: "40px" }}
+                  className="card-detail-swiper w-full sm:max-w-3xl sm:mx-auto h-[500px] sm:h-[600px] bg-slate-900/10 backdrop-blur-md sm:rounded-2xl overflow-hidden"
                 >
                   {media.map((m, index) => (
                     <SwiperSlide key={m.id}>
-                      <div className="h-full flex flex-col items-center justify-center">
-                        <div className="w-full sm:rounded-2xl overflow-hidden bg-slate-900/5 flex items-center justify-center">
-                          {renderMedia(m, index)}
-                        </div>
-
-                        {m.caption && (
-                          <p className="mt-2 mr-2 text-xs text-slate-500 italic self-stretch text-right">
-                            {m.caption}
-                          </p>
-                        )}
+                      <div className="h-full w-full flex items-center justify-center">
+                        {renderSlideContent(m, index)}
                       </div>
                     </SwiperSlide>
                   ))}
                 </Swiper>
               </div>
             ) : (
-              <div className="flex flex-col h-[500px] sm:h-[600px] items-center justify-center">
-                <div className="w-full sm:rounded-2xl overflow-hidden bg-slate-900/5 flex items-center justify-center">
-                  {renderMedia(media[0], 0)}
-                </div>
-
-                {media[0].caption && (
-                  <p className="mt-2 mr-2 text-xs text-slate-500 italic self-stretch text-right">
-                    {media[0].caption}
-                  </p>
-                )}
+              <div className="w-full sm:max-w-3xl sm:mx-auto h-[500px] sm:h-[600px] bg-slate-900/10 backdrop-blur-md sm:rounded-2xl overflow-hidden flex items-center justify-center">
+                {renderSlideContent(media[0], 0)}
               </div>
             )}
           </div>

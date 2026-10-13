@@ -84,6 +84,9 @@ export default function CardForm({
         <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
           Görsel / Video
         </label>
+        <p className="mb-3 text-xs text-slate-400">
+          * slider medyası için.
+        </p>
         <MediaManager
           existingMedia={initialData?._existingMedia ?? []}
           stagedMedia={stagedMedia}
@@ -91,13 +94,11 @@ export default function CardForm({
           onExistingDeleted={onMediaDeleted || initialData?._onMediaDeleted}
         />
       </div>
-
       {error && (
         <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
           <p className="text-sm text-red-700">{error}</p>
         </div>
       )}
-
       <div className="flex items-center gap-3 pt-2">
         <button
           type="submit"

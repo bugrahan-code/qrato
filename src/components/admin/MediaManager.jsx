@@ -333,7 +333,8 @@ export default function MediaManager({
                         handleExistingCaptionChange(item.id, e.target.value)
                       }
                       onBlur={() => saveExistingCaption(item)}
-                      placeholder="Alt yazı (opsiyonel)"
+                      placeholder="Alt yazı - 100 karakter"
+                      maxLength={100}
                       className="w-full px-2 py-1 text-sm border border-stone-200 rounded focus:outline-none focus:border-stone-400"
                     />
                   </div>

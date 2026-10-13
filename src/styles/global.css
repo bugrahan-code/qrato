@@ -53,6 +53,12 @@ body.modal-open {
   bottom: 12px !important;
 }
 
+/* Detay sayfası — noktalar yukarıda */
+.card-detail-swiper .swiper-pagination {
+  top: 15px !important;
+  bottom: auto !important;
+}
+
 .swiper-pagination-bullet {
   background: #ffffff !important;
   opacity: 0.55 !important;
@@ -274,4 +280,42 @@ body.modal-open {
 .iframe-embed-wrapper iframe {
   width: 100%;
   aspect-ratio: 16 / 9;
+}
+
+.card-detail-swiper .swiper-pagination {
+  top: 15px !important;
+  bottom: auto !important;
+}
+
+card-detail-swiper .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.4) !important;
+  opacity: 1 !important;
+  width: 6px !important;
+  height: 6px !important;
+  margin: 0 3px !important;
+}
+
+.card-detail-swiper .swiper-pagination-bullet-active {
+  background: rgba(255, 255, 255, 0.8) !important;
+  width: 18px !important;
+  height: 6px !important;
+  box-shadow: none !important;
+}
+
+/* Mobilde padding yok */
+.card-detail-swiper {
+  padding-bottom: 0;
+}
+
+/* Web'de caption için yer aç */
+@media (min-width: 640px) {
+  .card-detail-swiper {
+    padding-bottom: 50px;
+  }
+}
+
+/* Lightbox Swiper — noktalar yukarıda */
+.lightbox-swiper .swiper-pagination {
+  top: 15px !important;
+  bottom: auto !important;
 }

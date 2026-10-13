@@ -667,14 +667,14 @@ export default function RichEditor({ value, onChange, placeholder }) {
         <div className="w-px h-5 bg-stone-300 mx-1" />
 
         <ToolbarButton
-          onClick={() => editor.chain().focus().undo().run()}
+          onClick={() => editor.chain().undo().run()}
           title="Geri Al"
         >
           ↶
         </ToolbarButton>
 
         <ToolbarButton
-          onClick={() => editor.chain().focus().redo().run()}
+          onClick={() => editor.chain().redo().run()}
           title="İleri Al"
         >
           ↷

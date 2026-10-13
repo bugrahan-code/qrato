@@ -13,6 +13,7 @@ export default function MediaLightbox({ mediaList, initialIndex = 0, onClose }) 
   const swiperRef = useRef(null);
   const pinchStartRef = useRef({ distance: 0, scale: 1 });
   const touchStartRef = useRef({ x: 0, y: 0 });
+  const scrollYRef = useRef(0);
 
   const MIN_SCALE = 1;
   const MAX_SCALE = 4;
@@ -27,10 +28,14 @@ export default function MediaLightbox({ mediaList, initialIndex = 0, onClose }) 
     resetTransform();
     setActiveIndex(swiper.activeIndex);
   }
-  
+
+  // Açılışta scroll pozisyonunu sakla
+  useEffect(() => {
+    scrollYRef.current = window.scrollY;
+  }, []);
+
   // Geri tuşu → lightbox kapat (sayfa değişmesin)
   useEffect(() => {
-    // Açılırken history'e state ekle
     window.history.pushState({ lightboxOpen: true }, "");
 
     const handlePopState = () => {
@@ -41,10 +46,14 @@ export default function MediaLightbox({ mediaList, initialIndex = 0, onClose }) 
 
     return () => {
       window.removeEventListener("popstate", handlePopState);
+      // Kapanırken scroll pozisyonunu geri yükle
+      requestAnimationFrame(() => {
+        window.scrollTo(0, scrollYRef.current);
+      });
     };
   }, [onClose]);
 
-  // Zoom > 1 ise swipe'ı kapat (pan çalışsın)
+  // Zoom > 1 ise swipe'ı kapat
   useEffect(() => {
     if (!swiperRef.current) return;
     swiperRef.current.allowTouchMove = scale <= 1;
@@ -159,6 +168,7 @@ export default function MediaLightbox({ mediaList, initialIndex = 0, onClose }) 
   if (!mediaList || mediaList.length === 0) return null;
 
   const multiple = mediaList.length > 1;
+  const activeMedia = mediaList[activeIndex];
 
   function renderSlide(m, isActive) {
     if (m.type === "image") {
@@ -216,60 +226,61 @@ export default function MediaLightbox({ mediaList, initialIndex = 0, onClose }) 
     );
   }
 
-  return (
-    <div
-      ref={containerRef}
-      className="fixed inset-0 z-[100] bg-black/95"
-      onClick={(e) => {
-        if (e.target === containerRef.current) onClose();
-      }}
-      onMouseMove={handleMouseMove}
-      onMouseUp={handleMouseUp}
-      onMouseLeave={handleMouseUp}
+return (
+  <div
+    ref={containerRef}
+    className="fixed inset-0 z-[100] bg-black/95 flex flex-col"
+    onClick={(e) => {
+      if (e.target === containerRef.current) onClose();
+    }}
+    onMouseMove={handleMouseMove}
+    onMouseUp={handleMouseUp}
+    onMouseLeave={handleMouseUp}
+  >
+    {/* Kapat */}
+    <button
+      onClick={onClose}
+      className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors z-30"
+      title="Kapat (ESC)"
     >
-      {/* Kapat */}
-      <button
-        onClick={onClose}
-        className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors z-30"
-        title="Kapat (ESC)"
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+
+    {/* Zoom göstergesi */}
+    {scale > 1 && (
+      <div className="absolute top-4 left-4 z-30">
+        <button
+          onClick={resetTransform}
+          className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs transition-colors"
+          title="Sıfırla (0)"
         >
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
-      </button>
+          {Math.round(scale * 100)}% · Sıfırla
+        </button>
+      </div>
+    )}
 
-      {/* Zoom göstergesi */}
-      {scale > 1 && (
-        <div className="absolute top-4 left-4 z-30">
-          <button
-            onClick={resetTransform}
-            className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs transition-colors"
-            title="Sıfırla (0)"
-          >
-            {Math.round(scale * 100)}% · Sıfırla
-          </button>
-        </div>
-      )}
+    {/* Hint */}
+    {scale === 1 && (
+      <div className="absolute top-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-white/10 text-white/70 text-xs backdrop-blur-sm z-30 whitespace-nowrap hidden sm:block">
+        ← → Geçiş · Tekerlek: Zoom · Çift tık: 2x · ESC: Kapat
+      </div>
+    )}
 
-      {/* Hint */}
-      {scale === 1 && (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-white/10 text-white/70 text-xs backdrop-blur-sm z-30 whitespace-nowrap hidden sm:block">
-          ← → Geçiş · Tekerlek: Zoom · Çift tık: 2x · ESC: Kapat
-        </div>
-      )}
-
-      {/* Swiper */}
+    {/* Swiper — flex-1 (kalan alan) */}
+    <div className="flex-1 min-h-0 relative">
       {multiple ? (
         <Swiper
           modules={[Pagination, Keyboard]}
@@ -284,35 +295,30 @@ export default function MediaLightbox({ mediaList, initialIndex = 0, onClose }) 
           }}
           onSlideChange={handleSlideChange}
           className="w-full h-full lightbox-swiper"
-          style={{ paddingBottom: "50px", paddingTop: "20px" }}
         >
           {mediaList.map((m, i) => (
             <SwiperSlide key={m.id || i}>
-              <div className="w-full h-full flex flex-col items-center justify-center gap-3">
-                <div className="flex-1 flex items-center justify-center w-full min-h-0">
-                  {renderSlide(m, i === activeIndex)}
-                </div>
-                {m.caption && (
-                  <p className="shrink-0 max-w-[90vw] text-white text-sm italic text-center px-3">
-                    {m.caption}
-                  </p>
-                )}
+              <div className="w-full h-full flex items-center justify-center">
+                {renderSlide(m, i === activeIndex)}
               </div>
             </SwiperSlide>
           ))}
         </Swiper>
       ) : (
-        <div className="w-full h-full flex flex-col items-center justify-center gap-3">
-          <div className="flex-1 flex items-center justify-center w-full min-h-0">
-            {renderSlide(mediaList[0], true)}
-          </div>
-          {mediaList[0].caption && (
-            <p className="shrink-0 max-w-[90vw] text-white text-sm italic text-center px-3">
-              {mediaList[0].caption}
-            </p>
-          )}
+        <div className="w-full h-full flex items-center justify-center">
+          {renderSlide(mediaList[0], true)}
         </div>
       )}
     </div>
-  );
+
+    {/* Caption — her zaman altta, ortada */}
+    {activeMedia?.caption && (
+      <div className="shrink-0 py-3 px-4 text-center bg-black/60">
+        <p className="text-white/90 text-sm italic max-w-[90vw] mx-auto">
+          {activeMedia.caption}
+        </p>
+      </div>
+    )}
+  </div>
+);
 }

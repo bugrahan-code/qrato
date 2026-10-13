@@ -63,13 +63,22 @@ export default function CardItem({ card, onDelete, onShowQR }) {
                         className="w-full h-full object-cover"
                       />
                     ) : m.type === "youtube" || m.type === "iframe" ? (
-                      <iframe
-                        src={m.url}
-                        className="w-full h-full"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                        title="Video"
-                      />
+                      <div className="w-full h-full relative">
+                        {/* YouTube iframe — tam aktif */}
+                        <iframe
+                          src={m.url}
+                          className="w-full h-full"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                          title="Video"
+                        />
+
+                        {/* Sol kenar: swipe alanı (şeffaf) */}
+                        <div className="absolute top-0 bottom-0 left-0 w-4 z-10" />
+
+                        {/* Sağ kenar: swipe alanı (şeffaf) */}
+                        <div className="absolute top-0 bottom-0 right-0 w-4 z-10" />
+                      </div>
                     ) : (
                       <video
                         src={m.url}
