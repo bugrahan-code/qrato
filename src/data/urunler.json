@@ -5,8 +5,8 @@
     "media": [
       {
         "type": "image",
-        "url": "/urunler/biber-1797408649789-ub87.png",
-        "caption": null
+        "url": "/urunler/biber-1.jpg",
+        "caption": "Fotoğraf: Engin Akyurt / Unsplash"
       }
     ],
     "alanlar": {
@@ -38,7 +38,7 @@
       }
     ],
     "ekler": {
-      "cografyasi": "<img src=\"/urunler/biber-1797408647090-1jrv.png\">",
+      "cografyasi": "",
       "arastirmamiz": "",
       "faydalari": "",
       "tarifler": "",
@@ -48,7 +48,13 @@
   {
     "slug": "domates",
     "name": "Domates",
-    "media": [],
+    "media": [
+      {
+        "type": "image",
+        "url": "/urunler/domates-1.jpg",
+        "caption": "Fotoğraf: Engin Akyurt / Unsplash"
+      }
+    ],
     "alanlar": {
       "yetisme": "Sıcaklık ve ışık isteği yüksek, dona duyarlı bir bitkidir. İyi drene olan toprak ve dengeli sulama önemlidir.",
       "mevsimsellik": "Açık tarla domatesi çoğunlukla yaz ve sonbaharda; serada farklı dönemlerde yetiştirilebilir.",
@@ -88,7 +94,13 @@
   {
     "slug": "patates",
     "name": "Patates",
-    "media": [],
+    "media": [
+      {
+        "type": "image",
+        "url": "/urunler/patates-1.jpg",
+        "caption": "Fotoğraf: Rodrigo dos Reis / Unsplash"
+      }
+    ],
     "alanlar": {
       "yetisme": "Serin-ılıman koşullarda yumru gelişimi desteklenir. Gevşek, geçirgen toprak ve yeterli su önemlidir.",
       "mevsimsellik": "Yöre ve ekim dönemine göre ilkbahardan sonbahara hasat yapılabilir; uygun depolama satış dönemini uzatır.",
@@ -128,7 +140,13 @@
   {
     "slug": "sogan",
     "name": "Soğan",
-    "media": [],
+    "media": [
+      {
+        "type": "image",
+        "url": "/urunler/sogan-1.jpg",
+        "caption": "Fotoğraf: Mayu Ken / Unsplash"
+      }
+    ],
     "alanlar": {
       "yetisme": "Serin büyüme dönemi ve çeşitlere uygun gün uzunluğu baş oluşumunda önemlidir. Geçirgen toprak ve kontrollü sulama gerekir.",
       "mevsimsellik": "Kuru soğan hasadı çoğunlukla yaz ve sonbahardadır; depolama yılın başka dönemlerinde satışa olanak verir.",
@@ -168,7 +186,13 @@
   {
     "slug": "sarimsak",
     "name": "Sarımsak",
-    "media": [],
+    "media": [
+      {
+        "type": "image",
+        "url": "/urunler/sarimsak-1.jpg",
+        "caption": "Fotoğraf: Farah Alabbouchi / Unsplash"
+      }
+    ],
     "alanlar": {
       "yetisme": "Serin başlangıç koşulları ve baş gelişimi sırasında uygun sıcaklık ister. Geçirgen toprak ve hasada yakın kuru koşullar önemlidir.",
       "mevsimsellik": "Yöreye göre yaz döneminde hasat edilir; kurutma ve depolama satış süresini uzatır.",
@@ -208,7 +232,13 @@
   {
     "slug": "havuc",
     "name": "Havuç",
-    "media": [],
+    "media": [
+      {
+        "type": "image",
+        "url": "/urunler/havuc-1.jpg",
+        "caption": "Fotoğraf: Rodrigo dos Reis / Unsplash"
+      }
+    ],
     "alanlar": {
       "yetisme": "Serin koşulları seven bir kök sebzedir. Taşsız, gevşek ve derin toprak, kökün düzgün gelişmesini destekler.",
       "mevsimsellik": "Ekim ve hasat dönemleri yöreye göre değişir; depolama ile farklı aylarda satışa sunulur.",
@@ -248,7 +278,13 @@
   {
     "slug": "limon",
     "name": "Limon",
-    "media": [],
+    "media": [
+      {
+        "type": "image",
+        "url": "/urunler/limon-1.jpg",
+        "caption": "Fotoğraf: Thitiphum Koonjantuek / Unsplash"
+      }
+    ],
     "alanlar": {
       "yetisme": "Turunçgil türüdür. Ilıman kışlar, uzun büyüme dönemi ve dona karşı korunma önemlidir; sulama ve drenaj da etkilidir.",
       "mevsimsellik": "Çeşit ve yöreye göre farklı hasat dönemleri vardır; sonbahar ve kış önemli dönemlerdir.",
@@ -288,7 +324,13 @@
   {
     "slug": "elma",
     "name": "Elma",
-    "media": [],
+    "media": [
+      {
+        "type": "image",
+        "url": "/urunler/elma-1.jpg",
+        "caption": "Fotoğraf: Matheus Cenali / Unsplash"
+      }
+    ],
     "alanlar": {
       "yetisme": "Ilıman iklim meyvesidir; çeşitlere göre kış soğuklama ihtiyacı vardır. Derin, geçirgen topraklar ve uygun sulama önemlidir.",
       "mevsimsellik": "Çeşide bağlı olarak yaz sonu ve sonbahar hasadı yaygındır; soğuk depolama satış dönemini uzatır.",
@@ -328,7 +370,13 @@
   {
     "slug": "mandalina",
     "name": "Mandalina",
-    "media": [],
+    "media": [
+      {
+        "type": "image",
+        "url": "/urunler/mandalina-1.jpg",
+        "caption": "Fotoğraf: Javier Balseiro / Unsplash"
+      }
+    ],
     "alanlar": {
       "yetisme": "Ilıman kışlı turunçgil alanlarına uyumludur; don, su yönetimi ve toprak drenajı üretimi etkiler.",
       "mevsimsellik": "Çoğu çeşit sonbahar ve kış döneminde hasat edilir; dönem çeşide göre değişir.",
@@ -368,7 +416,13 @@
   {
     "slug": "muz",
     "name": "Muz",
-    "media": [],
+    "media": [
+      {
+        "type": "image",
+        "url": "/urunler/muz-1.jpg",
+        "caption": "Fotoğraf: Rodrigo dos Reis / Unsplash"
+      }
+    ],
     "alanlar": {
       "yetisme": "Tropik kökenli, sıcaklık ve nem isteği yüksek, soğuğa hassas bir bitkidir. Türkiye’de kıyı mikroiklimleri ve seralar üretimi destekler.",
       "mevsimsellik": "Uygun sıcaklık ve örtü altı koşullarında yılın farklı dönemlerinde hasat mümkündür.",
