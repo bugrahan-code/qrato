@@ -83,7 +83,7 @@ export default function EditPage() {
       });
     }
 
-    navigate("/");
+    navigate("/yonetim");
   }
 
   if (loading) {
@@ -98,7 +98,7 @@ export default function EditPage() {
     return (
       <div className="min-h-screen max-w-3xl mx-auto px-6 py-12">
         <Link
-          to="/"
+          to="/yonetim"
           className="text-sm text-slate-500 hover:text-slate-900"
         >
           ← Geri
@@ -112,7 +112,7 @@ export default function EditPage() {
     <div className="min-h-screen">
       <div className="max-w-3xl mx-auto px-6 py-12">
         <Link
-          to="/"
+          to="/yonetim"
           className="inline-block text-sm text-slate-500 hover:text-slate-900 mb-6 transition-colors"
         >
           ← Geri
@@ -126,7 +126,7 @@ export default function EditPage() {
           <CardForm
             initialData={card}
             onSubmit={handleSubmit}
-            onCancel={() => navigate("/")}
+            onCancel={() => navigate("/yonetim")}
             onMediaDeleted={handleMediaDeleted}
           />
         </div>

@@ -1,0 +1,86 @@
+/* Soframın Coğrafyası — yalnızca .sofra içinde geçerli */
+.sofra{--bg:#f4f4f1;--card:#fff;--ink:#1c1f1e;--mute:#6b736f;--line:#e6e7e3;--g:#2f5d4f;--g2:#eef3ef;--gb:#3f7a68;--r:#c8432b;--soft:#fdf0ea;
+  min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip;
+  padding:max(16px,env(safe-area-inset-top)) max(4vw,16px,env(safe-area-inset-right)) 40px max(4vw,16px,env(safe-area-inset-left))}
+.sofra *{box-sizing:border-box;min-width:0}
+.sofra a{color:inherit}
+.sofra .shell{max-width:780px;margin:0 auto}
+.sofra .hero{background:linear-gradient(160deg,#356a5a,#244a3f);color:#f3f7f4;border-radius:18px;padding:22px 20px;text-align:center;display:block;text-decoration:none}
+.sofra .hero small{font-size:13px;opacity:.85;text-transform:uppercase;letter-spacing:.02em}
+.sofra .hero h1{font-size:clamp(26px,5vw,34px);font-weight:600;margin:6px 0 2px;line-height:1.1}
+.sofra .hero p{margin:0;opacity:.85;font-size:15px}
+.sofra nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.sofra nav a{text-decoration:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;min-height:40px;display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--card)}
+.sofra nav a.active{background:var(--g);border-color:var(--g);color:#fff}
+.sofra .dd{position:relative;margin:14px 0}
+.sofra .dd>button{width:100%;display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;min-height:48px;cursor:pointer;text-align:left}
+.sofra .dd>button::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translateY(-3px)}
+.sofra .dd ul{list-style:none;margin:6px 0 0;padding:6px;position:absolute;inset-inline:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.sofra .dd li a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;text-decoration:none;min-height:44px}
+.sofra .dd li a:hover,.sofra .dd li a[aria-current=page]{background:var(--g2)}
+.sofra .ic{width:26px;height:26px;flex:none}
+.sofra .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.sofra .pic{position:relative;border-radius:14px;overflow:hidden;background:#e9e2d4}
+.sofra .pic svg,.sofra .pic img{display:block;width:100%;height:auto}
+.sofra .pic img{aspect-ratio:600/330;object-fit:cover}
+.sofra .pic span{position:absolute;left:10px;bottom:10px;background:rgba(30,30,30,.55);color:#fff;font-size:12px;padding:3px 9px;border-radius:8px}
+.sofra .body{padding:16px 6px 4px}
+.sofra .name{display:flex;align-items:center;gap:10px;font-size:clamp(24px,4vw,30px);font-weight:600;margin:0;line-height:1.15}
+.sofra .sub{color:var(--mute);font-size:14px;margin:4px 0 14px}
+.sofra .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.sofra .tabs button{flex:none;font:inherit;font-size:14px;font-weight:500;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:40px;cursor:pointer}
+.sofra .tabs button[aria-selected=true]{background:#1c1f1e;color:#fff;border-color:#1c1f1e;font-weight:600}
+.sofra .pane{padding:16px 0 4px}
+.sofra .pane h4{font-size:15px;font-weight:700;margin:16px 0 4px}
+.sofra .pane h4:first-child{margin-top:0}
+.sofra .pane p{margin:0 0 6px;font-size:15px;max-width:70ch}
+.sofra .small{font-size:13px;color:var(--mute)}
+.sofra hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.sofra .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:4px 0 10px}
+.sofra .stats span{display:block;font-size:13px;color:var(--mute)}
+.sofra .stats b{display:block;font-size:19px;font-weight:700;margin-top:2px}
+.sofra .arc svg{display:block;width:100%}
+.sofra .bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4em;gap:10px;align-items:center;padding:3px 0;font-size:14px}
+.sofra .bar i{display:block;height:11px;border-radius:6px;background:var(--gb)}
+.sofra .bar em{font-style:normal;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.sofra .chips{display:flex;flex-wrap:wrap;gap:6px}
+.sofra .chips span{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13px}
+.sofra .rec{border-bottom:1px solid var(--line)}
+.sofra .rec summary{display:flex;align-items:center;gap:14px;padding:12px 0;cursor:pointer;list-style:none;min-height:44px}
+.sofra .rec summary::-webkit-details-marker{display:none}
+.sofra .rec .th{width:72px;height:72px;flex:none;border-radius:12px;overflow:hidden}
+.sofra .rec .th svg{display:block;width:100%;height:100%}
+.sofra .rec b{display:block;font-size:16px}
+.sofra .rec small{color:var(--mute);font-size:14px}
+.sofra .rec .how{padding:0 0 14px 86px;font-size:15px}
+.sofra .rec .how p{margin:0 0 6px}
+@media(max-width:480px){.sofra .rec .how{padding-left:0}}
+.sofra .foot{text-align:center;font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.sofra .rows{margin:6px 0 0}
+.sofra .rows div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sofra .rows dt{color:var(--mute)}
+.sofra .rows dd{margin:0;font-weight:600;text-align:right}
+.sofra .warn{background:var(--soft);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:14px}
+.sofra .list{display:grid;gap:8px}
+.sofra .list a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;min-height:52px}
+.sofra .list a:hover{border-color:var(--gb)}
+.sofra .list code{font:600 12px ui-monospace,monospace;color:var(--mute)}
+.sofra .list small{color:var(--mute);font-size:13px}
+.sofra .flag{color:var(--r);font-weight:600}
+.sofra .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:12px 0}
+.sofra select,.sofra input{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;width:100%}
+.sofra .back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:14px;text-decoration:none}
+.sofra :focus-visible{outline:3px solid var(--gb);outline-offset:2px}
+.sofra .note{font-size:13px;color:var(--mute);text-align:center;margin-top:18px}
+.sofra .grid10{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:14px}
+.sofra .grid10 a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sofra .grid10 a svg{display:block;width:100%;height:auto}
+.sofra .grid10 a b{display:block;padding:8px 12px 2px;font-size:16px}
+.sofra .grid10 a small{display:block;padding:0 12px 10px;color:var(--mute);font-size:13px}
+.sofra .qrgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:12px}
+.sofra .qr{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;background:#fff;break-inside:avoid}
+.sofra .qr svg{width:100%;max-width:150px;height:auto}
+.sofra .qr b{display:block;font-size:14px;margin-top:6px}
+.sofra .qr small{display:block;color:var(--mute);font-size:11px;overflow-wrap:anywhere}
+.sofra .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--g);background:var(--g);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+@media print{.sofra{background:#fff;padding:0}.sofra .noprint{display:none!important}.sofra .card{border:0;box-shadow:none;padding:0}.sofra .qrgrid{grid-template-columns:repeat(4,1fr)}}

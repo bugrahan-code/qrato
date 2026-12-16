@@ -23,7 +23,7 @@ export default function CardPage() {
       <div className="min-h-screen">
         <div className="max-w-2xl mx-auto px-6 py-12">
           <Link
-            to="/"
+            to="/yonetim"
             className="text-sm text-slate-500 hover:text-slate-900 transition-colors"
           >
             ← Geri
@@ -120,7 +120,7 @@ export default function CardPage() {
       <div className="sticky top-0 z-30 bg-white/70 backdrop-blur-md border-b border-slate-200/60">
         <div className="max-w-2xl mx-auto px-6 py-3">
           <Link
-            to="/"
+            to="/yonetim"
             className="text-sm text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1"
           >
             ← Geri
@@ -215,7 +215,7 @@ export default function CardPage() {
         {/* Alt bilgi */}
         <div className="mt-16 pt-8 border-t border-slate-200 text-center">
           <Link
-            to="/"
+            to="/yonetim"
             className="text-sm text-slate-500 hover:text-slate-900 transition-colors"
           >
             ← Tüm içeriklere dön
