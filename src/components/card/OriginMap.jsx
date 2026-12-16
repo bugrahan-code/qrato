@@ -1,0 +1,124 @@
+// Temsili menşe bağlantısı: ilgili illeri kapsayan Türkiye haritası kesiti,
+// her menşe ilinden İstanbul'a kesikli bir yay. Gerçek nakliye güzergâhı değildir.
+import { useEffect, useState } from "react";
+
+let veriSozu = null;
+const haritaYukle = () => (veriSozu ??= import("../../data/turkiye-harita.json").then((m) => m.default));
+
+const RENK = { gece: "#131b2b", koyu: "#2f4a63", deniz: "#5b91a3", nane: "#cfeae0", zemin: "#eef3f1" };
+
+function kesit(iller, adlar) {
+  let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const a of adlar) {
+    const k = iller[a].k;
+    x0 = Math.min(x0, k[0]); y0 = Math.min(y0, k[1]); x1 = Math.max(x1, k[2]); y1 = Math.max(y1, k[3]);
+  }
+  const pad = 25;
+  x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+  // Çok dar ya da çok yayvan kesitleri dengele
+  let w = x1 - x0, h = y1 - y0;
+  if (w / h < 1.3) { const e = (1.3 * h - w) / 2; x0 -= e; w = 1.3 * h; }
+  if (w / h > 2.2) { const e = (w / 2.2 - h) / 2; y0 -= e; h = w / 2.2; }
+  return [x0, y0, w, h];
+}
+
+export default function OriginMap({ stats }) {
+  const [veri, setVeri] = useState(null);
+  useEffect(() => {
+    let iptal = false;
+    haritaYukle().then((v) => !iptal && setVeri(v));
+    return () => { iptal = true; };
+  }, []);
+
+  if (!stats) return null;
+  const menseler = stats.mense.filter((m) => m.ad !== "İstanbul");
+  const disarida = menseler.filter((m) => veri && !veri.iller[m.ad]);
+  const istanbulMense = stats.mense.find((m) => m.ad === "İstanbul");
+
+  if (!veri) {
+    return <div className="not-prose my-6 aspect-[16/9] rounded-2xl bg-nane/30" aria-hidden="true" />;
+  }
+
+  const iller = veri.iller;
+  const gorunen = menseler.filter((m) => iller[m.ad]);
+  const [vx, vy, vw, vh] = kesit(iller, [...gorunen.map((m) => m.ad), "İstanbul"]);
+  const u = vw / 640; // ekran pikseline yaklaşık birim
+  const max = Math.max(...gorunen.map((m) => m.kayit), 1);
+  const ist = iller["İstanbul"].m;
+  const pay = Object.fromEntries(gorunen.map((m) => [m.ad, m.kayit / max]));
+
+  // Etiketler: çakışmayı önlemek için basit yerleşim
+  const kutular = [[ist[0] - 4 * u, ist[1] - 26 * u, ist[0] + 80 * u, ist[1] + 6 * u]];
+  const fs = 13 * u;
+  const carpar = (b) => kutular.some((q) => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]);
+  const etiketler = [];
+  for (const m of [...gorunen].sort((a, b) => b.kayit - a.kayit)) {
+    const [x, y] = iller[m.ad].m;
+    const yazi = gorunen.length > 1 ? `${m.ad} · ${m.kayit}` : m.ad;
+    const tw = yazi.length * fs * 0.55;
+    for (const [tx, ty, an] of [[x, y + 18 * u, "middle"], [x + 10 * u, y + 4 * u, "start"], [x - 10 * u, y + 4 * u, "end"], [x, y - 10 * u, "middle"]]) {
+      const bx = an === "start" ? tx : an === "end" ? tx - tw : tx - tw / 2;
+      const b = [bx, ty - fs, bx + tw, ty + 3 * u];
+      if (!carpar(b)) { kutular.push(b); etiketler.push({ ad: m.ad, yazi, tx, ty, an }); break; }
+    }
+  }
+
+  return (
+    <figure className="not-prose my-6">
+      <svg
+        viewBox={`${vx} ${vy} ${vw} ${vh}`}
+        className="w-full h-auto rounded-2xl bg-white border border-slate-200"
+        role="img"
+        aria-label={`Menşe illerinden İstanbul'a temsili bağlantılar: ${gorunen.map((m) => m.ad).join(", ")}`}
+      >
+        {Object.entries(iller).map(([ad, il]) => (
+          <path
+            key={ad}
+            d={il.d}
+            fill={ad === "İstanbul" ? RENK.koyu : pay[ad] != null ? RENK.deniz : RENK.zemin}
+            fillOpacity={pay[ad] != null ? 0.35 + 0.65 * pay[ad] : 1}
+            stroke="#ffffff"
+            strokeWidth={1}
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
+        {gorunen.map((m) => {
+          const [x, y] = iller[m.ad].m;
+          const dx = ist[0] - x, dy = ist[1] - y, len = Math.hypot(dx, dy) || 1, k = 0.2 * len;
+          const cx = (x + ist[0]) / 2 - (dy / len) * k, cy = (y + ist[1]) / 2 + (dx / len) * k;
+          return (
+            <path
+              key={m.ad}
+              d={`M${x},${y} Q${cx},${cy} ${ist[0]},${ist[1]}`}
+              fill="none"
+              stroke={RENK.gece}
+              strokeWidth={1.2 + 2.3 * pay[m.ad]}
+              strokeDasharray="6 5"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+              opacity={0.85}
+            />
+          );
+        })}
+        {gorunen.map((m) => {
+          const [x, y] = iller[m.ad].m;
+          return <circle key={m.ad} cx={x} cy={y} r={(3.5 + 3.5 * pay[m.ad]) * u} fill={RENK.gece} stroke="#fff" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />;
+        })}
+        <circle cx={ist[0]} cy={ist[1]} r={7 * u} fill={RENK.gece} stroke="#fff" strokeWidth={2} vectorEffect="non-scaling-stroke" />
+        <text x={ist[0] + 10 * u} y={ist[1] - 9 * u} fontSize={15 * u} fill={RENK.gece} fontFamily="'DM Serif Display', Georgia, serif">
+          İstanbul
+        </text>
+        {etiketler.map((e) => (
+          <text key={e.ad} x={e.tx} y={e.ty} textAnchor={e.an} fontSize={fs} fill={RENK.gece} paintOrder="stroke" stroke="#ffffff" strokeWidth={3 * u} strokeLinejoin="round">
+            {e.yazi}
+          </text>
+        ))}
+      </svg>
+      <figcaption className="mt-2 text-sm text-slate-500">
+        Çizgiler temsilidir; gerçek nakliye güzergâhı değildir. Renk koyulaştıkça o ilden gelen kayıt artar.
+        {disarida.length > 0 && ` Haritada gösterilmeyen menşe: ${disarida.map((m) => `${m.ad} (${m.kayit} kayıt)`).join(", ")}.`}
+        {istanbulMense && ` İstanbul etiketli ${istanbulMense.kayit} kaydın menşesi ayrıca kontrol edilmeli.`}
+      </figcaption>
+    </figure>
+  );
+}

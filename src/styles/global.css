@@ -4,6 +4,11 @@
 /* Metin: Tinos (Times New Roman ile aynı ölçüler; rapor şablonuyla uyumlu)
    Başlıklar: DM Serif Display (dergi tarzı; tek kalınlık, sahte kalınlaştırma kapalı) */
 @theme {
+  /* Renk paleti: colorhunt.co/palette/131b2b2f4a635b91a3cfeae0 */
+  --color-gece: #131b2b;
+  --color-koyu: #2f4a63;
+  --color-deniz: #5b91a3;
+  --color-nane: #cfeae0;
   --font-sans: "Tinos", "Times New Roman", Times, serif;
   --font-serif: "DM Serif Display", Georgia, serif;
 }

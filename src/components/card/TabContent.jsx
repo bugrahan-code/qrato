@@ -1,6 +1,7 @@
 // Ürün sekmelerinin sabit şablonu.
 // Metinler ürün alanlarından, sayılar ve çubuklar 162 kayıttan gelir.
 import { nf } from "../../utils/stats";
+import OriginMap from "./OriginMap";
 
 function Bars({ rows, max, unit }) {
   return (
@@ -11,9 +12,9 @@ function Bars({ rows, max, unit }) {
           className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)_4.5rem] items-center gap-3 text-[15px]"
         >
           <span className="truncate text-slate-700">{r.ad}</span>
-          <span className="h-3 rounded-full bg-blue-50 overflow-hidden">
+          <span className="h-3 rounded-full bg-nane/50 overflow-hidden">
             <span
-              className={"block h-full rounded-full " + (i === 0 ? "bg-blue-600" : "bg-blue-300")}
+              className={"block h-full rounded-full " + (i === 0 ? "bg-koyu" : "bg-deniz")}
               style={{ width: `${Math.max(3, (r.kayit / max) * 100)}%` }}
             />
           </span>
@@ -66,6 +67,8 @@ export default function TabContent({ tabId, urun, stats }) {
                 </>
               )}
             </p>
+            <h3>Temsili menşe bağlantısı</h3>
+            <OriginMap stats={stats} />
           </>
         )}
         <Ek html={ek} />

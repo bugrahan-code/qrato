@@ -113,14 +113,14 @@ export default function CardPage() {
     <div className="min-h-screen">
       <article className="max-w-2xl mx-auto px-6 pt-10 pb-24">
         {/* Başlık */}
-        <header className="mb-8">
+        <header className="mb-8 -mx-6 sm:mx-0 px-6 sm:px-8 py-8 sm:py-10 sm:rounded-3xl bg-nane/60">
           <h1
-            className="text-5xl sm:text-6xl font-normal text-slate-900 leading-[1.02]"
+            className="text-5xl sm:text-6xl font-normal text-gece leading-[1.02]"
             style={{ fontFamily: "var(--font-display)" }}
           >
             {card.name}
           </h1>
-          <div className="mt-4 h-px w-full bg-slate-300/70" />
+          <div className="mt-4 h-px w-full bg-koyu/20" />
         </header>
 
         {/* Medya */}

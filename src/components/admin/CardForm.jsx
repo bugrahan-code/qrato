@@ -11,7 +11,7 @@ const BOS_ALANLAR = { yetisme: "", mevsimsellik: "", cografi_yorum: "", besinsel
 const BOS_TARIF = { ad: "", malzemeler: "", hazirlanis: "", alerjen: "" };
 
 const inputCls =
-  "w-full px-4 py-3 border border-slate-200 rounded-xl bg-white text-slate-900 text-[17px] leading-relaxed focus:outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100 transition";
+  "w-full px-4 py-3 border border-slate-200 rounded-xl bg-white text-slate-900 text-[17px] leading-relaxed focus:outline-none focus:border-deniz focus:ring-4 focus:ring-nane transition";
 
 function Section({ title, hint, children }) {
   return (
@@ -34,7 +34,7 @@ function Field({ label, value, onChange, placeholder, rows }) {
 }
 
 function Bilgi({ children }) {
-  return <div className="mb-5 rounded-2xl bg-blue-50 border border-blue-100 px-4 py-3 text-sm text-blue-900">{children}</div>;
+  return <div className="mb-5 rounded-2xl bg-nane/40 border border-nane px-4 py-3 text-sm text-gece">{children}</div>;
 }
 
 export default function CardForm({ initialData, isNew, kayitlar, onSubmit, onCancel, onMediaDeleted, onMediaChange }) {
@@ -194,7 +194,7 @@ export default function CardForm({ initialData, isNew, kayitlar, onSubmit, onCan
                 <button
                   type="button"
                   onClick={() => set({ tarifler: [...form.tarifler, { ...BOS_TARIF }] })}
-                  className="w-full py-3 rounded-2xl border-2 border-dashed border-slate-300 text-slate-600 hover:border-blue-400 hover:text-blue-700 transition"
+                  className="w-full py-3 rounded-2xl border-2 border-dashed border-slate-300 text-slate-600 hover:border-deniz hover:text-koyu transition"
                 >
                   + Tarif ekle
                 </button>
@@ -236,7 +236,7 @@ export default function CardForm({ initialData, isNew, kayitlar, onSubmit, onCan
           <button
             type="submit"
             disabled={submitting}
-            className="px-7 py-3 bg-blue-600 text-white rounded-full text-base font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition shadow-md shadow-blue-300/50"
+            className="px-7 py-3 bg-koyu text-white rounded-full text-base font-medium hover:bg-gece disabled:opacity-50 disabled:cursor-not-allowed transition shadow-md shadow-koyu/30"
           >
             {submitting ? "Kaydediliyor..." : "Kaydet"}
           </button>

@@ -40,7 +40,7 @@ export default function CardItem({ card, onDelete, onShowQR }) {
           sm:w-60 sm:-ml-8
         "
       >
-        <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl shadow-blue-500/40 bg-gradient-to-br from-blue-200 via-slate-300 to-blue-300 relative">
+        <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl shadow-koyu/30 bg-gradient-to-br from-nane via-deniz/60 to-koyu relative">
           {hasMedia ? (
             <>
               <Swiper
@@ -90,8 +90,7 @@ export default function CardItem({ card, onDelete, onShowQR }) {
                   </SwiperSlide>
                 ))}
               </Swiper>
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/15 via-transparent to-blue-300/10 pointer-events-none" />
-            </>
+                          </>
           ) : (
             <div className="w-full h-full flex items-center justify-center">
               <span className="text-white/90 text-6xl font-semibold drop-shadow-lg">

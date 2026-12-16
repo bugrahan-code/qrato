@@ -62,7 +62,7 @@ export default function RichEditor({ value, onChange, placeholder }) {
         autolink: true,
         linkOnPaste: true,
         HTMLAttributes: {
-          class: "text-blue-600 underline hover:text-blue-800 cursor-pointer",
+          class: "text-koyu underline hover:text-gece cursor-pointer",
           rel: "noopener noreferrer",
           target: "_blank",
         },
@@ -683,7 +683,7 @@ export default function RichEditor({ value, onChange, placeholder }) {
 
       {/* Tek URL Panel */}
       {showUrlPanel && (
-        <div className="p-3 border-b border-stone-200 bg-blue-50/50 space-y-2">
+        <div className="p-3 border-b border-stone-200 bg-nane/40 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs text-slate-600 font-medium min-w-[60px]">
               URL:
@@ -764,7 +764,7 @@ export default function RichEditor({ value, onChange, placeholder }) {
             <button
               type="button"
               onClick={() => setShowDisplayInput((v) => !v)}
-              className="text-xs text-blue-600 hover:text-blue-800 ml-auto"
+              className="text-xs text-koyu hover:text-gece ml-auto"
             >
               {showDisplayInput ? "— Görünen metni kaldır" : "+ Görünen metin"}
             </button>

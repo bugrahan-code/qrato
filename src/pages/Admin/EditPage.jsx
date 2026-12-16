@@ -32,7 +32,7 @@ function TokenForm({ onSaved }) {
       <ol className="list-decimal pl-5 text-sm text-slate-600 space-y-1">
         <li>
           <a
-            className="text-blue-600 hover:underline"
+            className="text-koyu hover:underline"
             href="https://github.com/settings/personal-access-tokens/new"
             target="_blank"
             rel="noopener noreferrer"
