@@ -19,7 +19,7 @@ export default function ProductPreview({ urun, stats, activeTab, onTabChange }) 
             {kapak && <img src={kapak.url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover scale-125 blur-2xl opacity-90" />}
           <div className="absolute inset-0 bg-white/35" />
           </div>
-          <h1 className="relative px-5 pt-10 pb-8 text-4xl font-normal text-gece leading-[1.05]" style={{ fontFamily: "var(--font-display)" }}>
+          <h1 className="relative px-5 pt-10 pb-8 text-6xl font-normal text-gece leading-[0.95] tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
             {urun.name || "Ürün adı"}
           </h1>
         </div>

@@ -40,7 +40,7 @@ function Stat({ label, value }) {
 
 function BlokBaslik({ children }) {
   return (
-    <div className="mt-6 mb-2 text-lg text-gece" style={{ fontFamily: "var(--font-display)" }}>
+    <div className="mt-10 mb-3 text-[2rem] leading-tight text-gece" style={{ fontFamily: "var(--font-display)" }}>
       {children}
     </div>
   );

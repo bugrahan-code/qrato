@@ -127,7 +127,7 @@ export default function CardPage() {
         </div>
         <div className="relative max-w-2xl mx-auto px-6 pt-16 pb-12 sm:pt-20 sm:pb-14">
           <h1
-            className="text-5xl sm:text-6xl font-normal text-gece leading-[1.02]"
+            className="text-[clamp(3.75rem,14vw,8rem)] font-normal text-gece leading-[0.95] tracking-tight"
             style={{ fontFamily: "var(--font-display)" }}
           >
             {card.name}
