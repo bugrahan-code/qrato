@@ -22,3 +22,12 @@ export function tabClass(active, size = "text-[17px]") {
       : "bg-white/70 text-slate-700 border border-slate-200 hover:text-koyu hover:border-deniz")
   );
 }
+
+// Ürün sayfası sekmeleri: alt çizgili
+export const TAB_SATIR = "mb-8 flex gap-6 overflow-x-auto border-b border-slate-200";
+export function tabCizgi(active, size = "text-[17px]") {
+  return (
+    `shrink-0 -mb-px pb-3 pt-1 ${size} font-serif border-b-2 transition-colors ` +
+    (active ? "border-gece text-gece" : "border-transparent text-slate-500 hover:text-slate-800")
+  );
+}

@@ -2,7 +2,8 @@
 import TabContent from "../card/TabContent";
 import Banner from "../card/Banner";
 import { TABS } from "../../utils/tabs";
-import { PROSE, tabClass } from "../../utils/ui";
+import { PROSE, tabCizgi } from "../../utils/ui";
+import TitleOverlay from "../card/TitleOverlay";
 
 export default function ProductPreview({ urun, stats, activeTab, onTabChange }) {
   const kapak = (urun.media ?? []).find((m) => m.type === "image");
@@ -15,23 +16,27 @@ export default function ProductPreview({ urun, stats, activeTab, onTabChange }) 
         Canlı önizleme · kaydetmeden önceki hâli
       </div>
       <div className="px-5 pt-6 pb-8 max-h-[calc(100vh-8rem)] overflow-y-auto">
-        <div className="relative overflow-hidden -mx-5 -mt-6 mb-5">
-          <Banner />
-          <h1 className="relative px-5 pt-10 pb-4 text-6xl font-normal text-gece leading-[0.95] tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
-            {urun.name || "Ürün adı"}
-          </h1>
-          <div className="relative mx-5 mb-6 h-px bg-koyu/25" />
-        </div>
-        {kapak && (
-          <img src={kapak.url} alt="" className="mb-5 w-full h-48 object-cover rounded-2xl bg-slate-100" />
+        {kapak ? (
+          <div className="relative -mx-5 -mt-6 mb-5 aspect-square overflow-hidden">
+            <img src={kapak.url} alt="" className="h-full w-full object-cover" />
+            <TitleOverlay name={urun.name || "Ürün adı"} as="div" size="text-5xl" pad="px-5 pt-20 pb-5" />
+          </div>
+        ) : (
+          <div className="relative overflow-hidden -mx-5 -mt-6 mb-5">
+            <Banner />
+            <h1 className="relative px-5 pt-10 pb-4 text-6xl font-normal text-gece leading-[0.95] tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
+              {urun.name || "Ürün adı"}
+            </h1>
+            <div className="relative mx-5 mb-6 h-px bg-koyu/25" />
+          </div>
         )}
-        <div className="mb-5 flex gap-1.5 overflow-x-auto pb-1">
+        <div className="mb-5 flex gap-4 overflow-x-auto border-b border-slate-200">
           {TABS.map((t, i) => (
             <button
               key={t.id}
               type="button"
               onClick={() => onTabChange(i)}
-              className={tabClass(i === activeTab, "text-sm") + " !px-3 !py-1.5"}
+              className={tabCizgi(i === activeTab, "text-sm")}
             >
               {t.title}
             </button>

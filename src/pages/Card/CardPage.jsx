@@ -8,7 +8,8 @@ import { urunIstatistik } from "../../utils/stats";
 import { TABS } from "../../utils/tabs";
 import TabContent from "../../components/card/TabContent";
 import Banner from "../../components/card/Banner";
-import { PROSE, tabClass } from "../../utils/ui";
+import { PROSE, TAB_SATIR, tabCizgi } from "../../utils/ui";
+import TitleOverlay from "../../components/card/TitleOverlay";
 import MediaLightbox from "../../components/card/MediaLightbox";
 
 export default function CardPage() {
@@ -112,7 +113,8 @@ export default function CardPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Başlık: ekran boyunca, paletin açık tonlarından banner üzerinde */}
+      {/* Görsel yoksa: başlık paletin açık tonlarından banner üzerinde */}
+      {media.length === 0 && (
       <header className="relative overflow-hidden">
         <Banner />
         <div className="relative max-w-2xl mx-auto px-6 pt-16 pb-12 sm:pt-20 sm:pb-14">
@@ -125,14 +127,16 @@ export default function CardPage() {
           <div className="mt-6 h-px w-full bg-koyu/25" />
         </div>
       </header>
+      )}
 
-      <article className="max-w-2xl mx-auto px-6 pb-24">
+      <article className={"max-w-2xl mx-auto px-6 pb-24" + (media.length ? " sm:pt-10" : "")}>
 
         {/* Medya */}
         {media.length > 0 && (
           <div className="mb-10 -mx-6 sm:mx-0">
             {multiple ? (
               <div className="relative sm:rounded-2xl overflow-hidden">
+                <TitleOverlay name={card.name} />
                 <Swiper
                   modules={[Pagination, Mousewheel]}
                   pagination={{ clickable: true }}
@@ -154,6 +158,7 @@ export default function CardPage() {
               </div>
             ) : (
               <div className="relative w-full sm:max-w-3xl sm:mx-auto aspect-square bg-slate-900/10 backdrop-blur-md sm:rounded-2xl overflow-hidden flex items-center justify-center">
+                <TitleOverlay name={card.name} />
                 {renderSlideContent(media[0], 0)}
               </div>
             )}
@@ -162,7 +167,7 @@ export default function CardPage() {
 
         {/* Sekmeler */}
         {tabs.length > 0 && (
-          <div role="tablist" className="mb-8 flex gap-2 overflow-x-auto pb-1">
+          <div role="tablist" className={TAB_SATIR}>
             {tabs.map((t, i) => (
               <button
                 key={t.id}
@@ -170,7 +175,7 @@ export default function CardPage() {
                 role="tab"
                 aria-selected={i === activeTab}
                 onClick={() => setActiveTab(i)}
-                className={tabClass(i === activeTab)}
+                className={tabCizgi(i === activeTab)}
               >
                 {t.title}
               </button>
