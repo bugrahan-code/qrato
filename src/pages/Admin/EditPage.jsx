@@ -248,8 +248,7 @@ export default function EditPage() {
           onMediaChange={handleMediaChange}
         />
 
-        <div className="py-8 flex flex-wrap items-center justify-between gap-3 text-sm">
-          <span className="text-slate-400">Kayıt yeri: {REPO_LABEL}</span>
+        <div className="py-8 flex flex-wrap items-center justify-end gap-3 text-sm">
           <div className="flex gap-4">
             <button
               type="button"
