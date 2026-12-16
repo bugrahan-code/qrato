@@ -1,25 +1,22 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useCards } from "../../hooks/useCards";
-import { deleteCard } from "../../services/cardService";
+import urunler from "../../data/urunler.json";
 import CardItem from "../../components/card/CardItem";
 import QRModal from "../../components/admin/QRModal";
 
 export default function Home() {
-  const { cards, loading, error, refetch } = useCards();
   const [qrCard, setQrCard] = useState(null);
 
-  async function handleDelete(card) {
-    const ok = window.confirm(`"${card.name}" silinsin mi?`);
-    if (!ok) return;
-
-    try {
-      await deleteCard(card.id);
-      refetch();
-    } catch (err) {
-      alert("Silinemedi: " + err.message);
-    }
-  }
+  // CardItem'ın beklediği biçime çevir: özet için ilk sekme, slider için medya
+  const cards = urunler.map((u) => ({
+    id: u.slug,
+    slug: u.slug,
+    name: u.name,
+    content: u.tabs?.[0]?.content ?? "",
+    card_media: u.media ?? [],
+  }));
+  const loading = false;
+  const error = null;
 
   return (
     <div className="min-h-screen relative overflow-x-hidden">
@@ -47,7 +44,6 @@ export default function Home() {
               <CardItem
                 key={card.id}
                 card={card}
-                onDelete={handleDelete}
                 onShowQR={setQrCard}
               />
             ))}
