@@ -17,9 +17,10 @@ export default function ProductPreview({ urun, stats, activeTab, onTabChange }) 
       <div className="px-5 pt-6 pb-8 max-h-[calc(100vh-8rem)] overflow-y-auto">
         <div className="relative overflow-hidden -mx-5 -mt-6 mb-5">
           <Banner />
-          <h1 className="relative px-5 pt-10 pb-8 text-6xl font-normal text-gece leading-[0.95] tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
+          <h1 className="relative px-5 pt-10 pb-4 text-6xl font-normal text-gece leading-[0.95] tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
             {urun.name || "Ürün adı"}
           </h1>
+          <div className="relative mx-5 mb-6 h-px bg-koyu/25" />
         </div>
         {kapak && (
           <img src={kapak.url} alt="" className="mb-5 w-full h-48 object-cover rounded-2xl bg-slate-100" />

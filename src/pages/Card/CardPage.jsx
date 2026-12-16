@@ -122,6 +122,7 @@ export default function CardPage() {
           >
             {card.name}
           </h1>
+          <div className="mt-6 h-px w-full bg-koyu/25" />
         </div>
       </header>
 

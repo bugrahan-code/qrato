@@ -3,7 +3,8 @@
 export const PROSE = `prose prose-slate prose-lg max-w-none
   prose-headings:font-serif prose-headings:font-normal
   prose-h1:text-5xl prose-h2:text-4xl prose-h3:text-[2rem] prose-headings:leading-tight prose-headings:text-gece
-  prose-h1:mt-12 prose-h2:mt-12 prose-h3:mt-10 prose-h3:mb-3
+  prose-h1:mt-12 prose-h2:mt-12 prose-h3:mt-10 prose-h3:mb-4
+  prose-headings:border-b prose-headings:border-koyu/15 prose-headings:pb-2
   prose-p:leading-relaxed prose-p:text-slate-700
   prose-a:text-koyu prose-a:no-underline hover:prose-a:underline
   prose-blockquote:border-l-4 prose-blockquote:border-slate-300
