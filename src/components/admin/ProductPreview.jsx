@@ -30,7 +30,7 @@ export default function ProductPreview({ urun, stats, activeTab, onTabChange }) 
             <div className="relative mx-5 mb-6 h-px bg-koyu/25" />
           </div>
         )}
-        <div className="mb-5 flex overflow-x-auto border-b border-slate-200 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="mb-5 flex gap-4 overflow-x-auto border-b border-slate-200 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {TABS.map((t, i) => (
             <button
               key={t.id}
