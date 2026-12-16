@@ -165,7 +165,7 @@ export default function CardPage() {
                 aria-selected={i === activeTab}
                 onClick={() => setActiveTab(i)}
                 className={
-                  "flex-1 min-w-max px-5 py-2.5 rounded-full text-[15px] font-medium transition-colors " +
+                  "flex-1 min-w-max px-5 py-2.5 rounded-full text-[17px] font-serif transition-colors " +
                   (i === activeTab
                     ? "bg-blue-600 text-white shadow-md shadow-blue-300/50"
                     : "bg-white/70 text-slate-700 border border-slate-200 hover:text-slate-900")
