@@ -35,12 +35,12 @@ export default function CardItem({ card, onDelete, onShowQR }) {
         className="
           absolute z-10
           top-0 left-1/2 -translate-x-1/2 -translate-y-6
-          w-56
+          w-64
           sm:top-1/2 sm:left-0 sm:translate-x-0 sm:-translate-y-1/2
-          sm:w-60 sm:-ml-8
+          sm:w-72 sm:-ml-8
         "
       >
-        <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl shadow-koyu/30 bg-gradient-to-br from-nane via-deniz/60 to-koyu relative">
+        <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl shadow-koyu/30 bg-gradient-to-br from-nane via-deniz/60 to-koyu relative">
           {hasMedia ? (
             <>
               <Swiper
@@ -141,8 +141,8 @@ export default function CardItem({ card, onDelete, onShowQR }) {
           shadow-xl shadow-slate-300/40
           hover:shadow-2xl hover:shadow-slate-400/50
           transition-all duration-300 hover:-translate-y-1
-          pt-[310px] pb-8 px-6
-          sm:pt-12 sm:pb-10 sm:pl-64 sm:pr-10 sm:min-h-[320px]
+          pt-[226px] pb-8 px-6
+          sm:pt-10 sm:pb-10 sm:pl-[19rem] sm:pr-10 sm:min-h-[264px]
           sm:flex sm:flex-col sm:justify-center
         "
       >
