@@ -1,6 +1,13 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Metin: Tinos (Times New Roman ile aynı ölçüler; rapor şablonuyla uyumlu)
+   Başlıklar: Fraunces (dergi tarzı tırnaklı başlık) */
+@theme {
+  --font-sans: "Tinos", "Times New Roman", Times, serif;
+  --font-serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+}
+
 :root {
   --font-display: "Fraunces", "Iowan Old Style", "Apple Garamond", Georgia, serif;
 }
@@ -12,7 +19,7 @@
    açılan boşluğu da kapatır (inset: 0 tek başına kapatmaz).
    ============================================ */
 html {
-  background: #dbeafe;
+  background: #e8f0fc;
 }
 
 body {
@@ -30,12 +37,7 @@ body::before {
   height: 100lvh;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    #ffffff 0%,
-    #eff6ff 40%,
-    #dbeafe 100%
-  );
+  background: #e8f0fc; /* düz açık mavi, tonlu geçiş yok */
 }
 
 #root {
