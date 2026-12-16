@@ -2,12 +2,18 @@
   {
     "slug": "biber",
     "name": "Biber",
-    "media": [],
+    "media": [
+      {
+        "type": "image",
+        "url": "/urunler/biber-1797408649789-ub87.png",
+        "caption": null
+      }
+    ],
     "tabs": [
       {
         "id": "cografyasi",
         "title": "Coğrafyası",
-        "content": "<h3>Yetişme koşulları</h3><p>Sıcağı seven, dona hassas bir sebzedir. Güneşli, iyi drene olan topraklar ve düzenli su gelişimini destekler.</p><h3>Mevsimsellik</h3><p>Açık tarla üretimi genellikle sıcak aylarda; örtü altı üretimi serin aylarda da sürdürülebilir.</p><h3>Neden Antalya?</h3><p>Antalya’nın ılıman kıyı koşulları ve örtü altı üretim altyapısı, saha kayıtlarındaki yoğunlaşmayı anlamak için önemlidir. Etiketten sera üretimi olduğu çıkarılamaz.</p><p>Araştırmamızda baskın menşe: <strong>Antalya</strong> (%94,4). İstanbul'a ortalama temsili uzaklık: <strong>563 km</strong>.</p>"
+        "content": "<img src=\"/urunler/biber-1797408647090-1jrv.png\"><h3>Yetişme koşulları</h3><p>Sıcağı seven, dona hassas bir sebzedir. Güneşli, iyi drene olan topraklar ve düzenli su gelişimini destekler.</p><h3>Mevsimsellik</h3><p>Açık tarla üretimi genellikle sıcak aylarda; örtü altı üretimi serin aylarda da sürdürülebilir.</p><h3>Neden Antalya?</h3><p>Antalya’nın ılıman kıyı koşulları ve örtü altı üretim altyapısı, saha kayıtlarındaki yoğunlaşmayı anlamak için önemlidir. Etiketten sera üretimi olduğu çıkarılamaz.</p><p>Araştırmamızda baskın menşe: <strong>Antalya</strong> (%94,4). İstanbul'a ortalama temsili uzaklık: <strong>563 km</strong>.</p>"
       },
       {
         "id": "arastirmamiz",
