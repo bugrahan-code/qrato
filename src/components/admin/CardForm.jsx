@@ -96,7 +96,7 @@ export default function CardForm({
               className={
                 "flex-1 min-w-max px-5 py-2.5 rounded-full text-[15px] font-medium transition-colors " +
                 (i === activeTab
-                  ? "bg-slate-900 text-white shadow-md shadow-slate-400/30"
+                  ? "bg-blue-600 text-white shadow-md shadow-blue-300/50"
                   : "bg-white text-slate-700 border border-slate-200 hover:text-slate-900")
               }
             >

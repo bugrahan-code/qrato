@@ -11,9 +11,9 @@ function Bars({ rows, max, unit }) {
           className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)_4.5rem] items-center gap-3 text-[15px]"
         >
           <span className="truncate text-slate-700">{r.ad}</span>
-          <span className="h-3 rounded-full bg-slate-200/70 overflow-hidden">
+          <span className="h-3 rounded-full bg-blue-50 overflow-hidden">
             <span
-              className={"block h-full rounded-full " + (i === 0 ? "bg-slate-900" : "bg-slate-500")}
+              className={"block h-full rounded-full " + (i === 0 ? "bg-blue-600" : "bg-blue-300")}
               style={{ width: `${Math.max(3, (r.kayit / max) * 100)}%` }}
             />
           </span>
