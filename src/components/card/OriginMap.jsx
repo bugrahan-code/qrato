@@ -64,7 +64,7 @@ export default function OriginMap({ stats }) {
   }
 
   return (
-    <figure className="not-prose my-6">
+    <figure className="not-prose mt-2 mb-6">
       <svg
         viewBox={`${vx} ${vy} ${vw} ${vh}`}
         className="w-full h-auto rounded-2xl bg-white border border-slate-200"
@@ -114,11 +114,12 @@ export default function OriginMap({ stats }) {
           </text>
         ))}
       </svg>
-      <figcaption className="mt-2 text-sm text-slate-500">
-        Çizgiler temsilidir; gerçek nakliye güzergâhı değildir. Renk koyulaştıkça o ilden gelen kayıt artar.
-        {disarida.length > 0 && ` Haritada gösterilmeyen menşe: ${disarida.map((m) => `${m.ad} (${m.kayit} kayıt)`).join(", ")}.`}
-        {istanbulMense && ` İstanbul etiketli ${istanbulMense.kayit} kaydın menşesi ayrıca kontrol edilmeli.`}
-      </figcaption>
+      {(disarida.length > 0 || istanbulMense) && (
+        <figcaption className="mt-2 text-sm text-slate-500">
+          {disarida.length > 0 && `Haritada gösterilmeyen menşe: ${disarida.map((m) => `${m.ad} (${m.kayit} kayıt)`).join(", ")}. `}
+          {istanbulMense && `İstanbul etiketli ${istanbulMense.kayit} kaydın menşesi ayrıca kontrol edilmeli.`}
+        </figcaption>
+      )}
     </figure>
   );
 }

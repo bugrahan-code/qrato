@@ -14,11 +14,12 @@ export default function ProductPreview({ urun, stats, activeTab, onTabChange }) 
         Canlı önizleme · kaydetmeden önceki hâli
       </div>
       <div className="px-5 pt-6 pb-8 max-h-[calc(100vh-8rem)] overflow-y-auto">
-        <div className="-mx-5 -mt-6 mb-5 px-5 pt-6 pb-5 bg-nane/60">
-          <h1 className="text-4xl font-normal text-gece leading-[1.05]" style={{ fontFamily: "var(--font-display)" }}>
+        <div className="relative overflow-hidden -mx-5 -mt-6 mb-5">
+          {kapak && <img src={kapak.url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover scale-125 blur-2xl opacity-90" />}
+          <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-white/45 to-white" />
+          <h1 className="relative px-5 pt-10 pb-8 text-4xl font-normal text-gece leading-[1.05]" style={{ fontFamily: "var(--font-display)" }}>
             {urun.name || "Ürün adı"}
           </h1>
-          <div className="mt-3 h-px w-full bg-koyu/20" />
         </div>
         {kapak && (
           <img src={kapak.url} alt="" className="mb-5 w-full h-48 object-cover rounded-2xl bg-slate-100" />

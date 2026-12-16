@@ -112,8 +112,8 @@ export default function EditPage() {
   }
 
   async function handleSubmit(payload) {
-    const { _stagedMedia = [], name, slug: newSlug, alanlar, tarifler } = payload;
-    let ekler = payload.ekler;
+    const { _stagedMedia = [], name, slug: newSlug } = payload;
+    let sekmeler = payload.sekmeler;
     if (!newSlug) throw new Error("Başlık gerekli.");
 
     let media = [...(card?._existingMedia ?? []), ..._stagedMedia].map((m) => ({
@@ -123,20 +123,20 @@ export default function EditPage() {
     }));
 
     // Önizlemedeki dosyaları GitHub'a yükle, adresleri kalıcı yolla değiştir
-    const texts = [...Object.values(ekler), ...media.map((m) => m.url)];
+    const texts = [...Object.values(sekmeler), ...media.map((m) => m.url)];
     for (const [blobUrl, file] of pendingFilesIn(texts)) {
       const ext = (file.name.split(".").pop() || "bin").toLowerCase();
       const fileName = `${newSlug}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}.${ext}`;
       await uploadFile(`${MEDIA_DIR}/${fileName}`, file, `${name}: medya eklendi`);
       const publicUrl = `/urunler/${fileName}`;
-      ekler = Object.fromEntries(Object.entries(ekler).map(([k, v]) => [k, v.split(blobUrl).join(publicUrl)]));
+      sekmeler = Object.fromEntries(Object.entries(sekmeler).map(([k, v]) => [k, v.split(blobUrl).join(publicUrl)]));
       media = media.map((m) => (m.url === blobUrl ? { ...m, url: publicUrl } : m));
       forgetPending(blobUrl);
     }
 
     // Güncel listeyi oku, yalnızca bu ürünü değiştir, yaz
     const { data, sha } = await readJson(DATA_PATH);
-    const product = { slug: newSlug, name, media, alanlar, tarifler, ekler };
+    const product = { slug: newSlug, name, media, sekmeler };
     let next;
     if (isNew) {
       if (data.some((u) => u.slug === newSlug)) {

@@ -9,12 +9,12 @@ export default function Home() {
   const [qrCard, setQrCard] = useState(null);
   const [tokenNotice] = useState(() => takeTokenSavedNotice());
 
-  // CardItem'ın beklediği biçime çevir: özet için yetişme koşulları, slider için medya
+  // CardItem'ın beklediği biçime çevir: özet için Coğrafyası sekmesinin ilk paragrafı, slider için medya
   const cards = urunler.map((u) => ({
     id: u.slug,
     slug: u.slug,
     name: u.name,
-    content: u.alanlar?.yetisme ? `<p>${u.alanlar.yetisme}</p>` : "",
+    content: (u.sekmeler?.cografyasi ?? "").match(/<p>[\s\S]*?<\/p>/)?.[0] ?? "",
     card_media: u.media ?? [],
   }));
   const loading = false;

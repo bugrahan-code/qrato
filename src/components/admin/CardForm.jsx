@@ -7,9 +7,6 @@ import RichEditor from "./RichEditor";
 import MediaManager from "./MediaManager";
 import ProductPreview from "./ProductPreview";
 
-const BOS_ALANLAR = { yetisme: "", mevsimsellik: "", cografi_yorum: "", besinsel: "", saklama: "", israf: "" };
-const BOS_TARIF = { ad: "", malzemeler: "", hazirlanis: "", alerjen: "" };
-
 const inputCls =
   "w-full px-4 py-3 border border-slate-200 rounded-xl bg-white text-slate-900 text-[17px] leading-relaxed focus:outline-none focus:border-deniz focus:ring-4 focus:ring-nane transition";
 
@@ -23,16 +20,6 @@ function Section({ title, hint, children }) {
   );
 }
 
-function Field({ label, value, onChange, placeholder, rows }) {
-  const r = rows ?? Math.min(12, Math.max(3, Math.ceil((value?.length ?? 0) / 70) + 1));
-  return (
-    <label className="block mb-5 last:mb-0">
-      <span className="block mb-1.5 text-[15px] text-slate-700" style={{ fontFamily: "var(--font-display)" }}>{label}</span>
-      <textarea rows={r} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className={inputCls + " resize-y"} />
-    </label>
-  );
-}
-
 function Bilgi({ children }) {
   return <div className="mb-5 rounded-2xl bg-nane/40 border border-nane px-4 py-3 text-sm text-gece">{children}</div>;
 }
@@ -41,9 +28,7 @@ export default function CardForm({ initialData, isNew, kayitlar, onSubmit, onCan
   const [form, setForm] = useState(() => ({
     name: initialData?.name ?? "",
     slug: initialData?.slug ?? "",
-    alanlar: { ...BOS_ALANLAR, ...(initialData?.alanlar ?? {}) },
-    tarifler: initialData?.tarifler?.length ? initialData.tarifler : [],
-    ekler: { ...(initialData?.ekler ?? {}) },
+    sekmeler: { ...(initialData?.sekmeler ?? {}) },
   }));
   const [activeTab, setActiveTab] = useState(0);
   const [view, setView] = useState("form"); // telefonda: form | onizleme
@@ -51,11 +36,7 @@ export default function CardForm({ initialData, isNew, kayitlar, onSubmit, onCan
   const [submitting, setSubmitting] = useState(false);
   const [stagedMedia, setStagedMedia] = useState([]);
 
-  const set = (patch) => setForm((f) => ({ ...f, ...patch }));
-  const setAlan = (k, v) => setForm((f) => ({ ...f, alanlar: { ...f.alanlar, [k]: v } }));
-  const setEk = (k, v) => setForm((f) => ({ ...f, ekler: { ...f.ekler, [k]: v } }));
-  const setTarif = (i, k, v) =>
-    setForm((f) => ({ ...f, tarifler: f.tarifler.map((t, j) => (j === i ? { ...t, [k]: v } : t)) }));
+  const setSekme = (k, v) => setForm((f) => ({ ...f, sekmeler: { ...f.sekmeler, [k]: v } }));
 
   function handleNameChange(value) {
     // Var olan üründe adres değişmez: basılı QR kodlar bu adrese gidiyor
@@ -76,9 +57,9 @@ export default function CardForm({ initialData, isNew, kayitlar, onSubmit, onCan
       await onSubmit({
         name: form.name.trim(),
         slug: form.slug.trim(),
-        alanlar: Object.fromEntries(Object.entries(form.alanlar).map(([k, v]) => [k, v.trim()])),
-        tarifler: form.tarifler.filter((t) => t.ad.trim()),
-        ekler: Object.fromEntries(Object.entries(form.ekler).filter(([, v]) => v && v !== "<p></p>")),
+        sekmeler: Object.fromEntries(
+          Object.entries(form.sekmeler).map(([k, v]) => [k, v && v !== "<p></p>" ? v : ""])
+        ),
         _stagedMedia: stagedMedia,
       });
       setStagedMedia([]);
@@ -130,7 +111,7 @@ export default function CardForm({ initialData, isNew, kayitlar, onSubmit, onCan
             />
           </Section>
 
-          <Section title="Sekmeler" hint="Başlıklar sabit; yalnızca metinleri düzenle. Sayılar ve grafikler saha kayıtlarından otomatik gelir.">
+          <Section title="Sekmeler" hint="Her sekmenin içeriği serbest: başlık, metin, liste, görsel ekleyebilirsin. Harita ve grafikler saha kayıtlarından otomatik gelir.">
             <div role="tablist" className="mb-6 flex gap-2 overflow-x-auto pb-1">
               {TABS.map((t, i) => (
                 <button key={t.id} type="button" role="tab" aria-selected={i === activeTab} onClick={() => setActiveTab(i)} className={tabClass(i === activeTab, "text-base")}>
@@ -139,89 +120,24 @@ export default function CardForm({ initialData, isNew, kayitlar, onSubmit, onCan
               ))}
             </div>
 
-            {tab.id === "cografyasi" && (
-              <>
-                <Field label="Yetişme koşulları" value={form.alanlar.yetisme} onChange={(v) => setAlan("yetisme", v)} />
-                <Field label="Mevsimsellik" value={form.alanlar.mevsimsellik} onChange={(v) => setAlan("mevsimsellik", v)} />
-                <Field
-                  label={baskin ? `Neden ${baskin}? (coğrafi yorum)` : "Coğrafi yorum"}
-                  value={form.alanlar.cografi_yorum}
-                  onChange={(v) => setAlan("cografi_yorum", v)}
-                />
-                {stats && (
-                  <Bilgi>
-                    Başlıktaki il ve "baskın menşe %{nf(stats.baskinYuzde, 1)} · {stats.ortKm != null ? `${nf(stats.ortKm)} km` : "uzaklık yok"}" satırı kayıtlardan otomatik gelir.
-                  </Bilgi>
-                )}
-              </>
-            )}
-
-            {tab.id === "arastirmamiz" && (
+            {tab.id === "cografyasi" && stats && (
               <Bilgi>
-                Bu sekmedeki her şey {stats ? `bu ürünün ${stats.kayitSayisi} saha kaydından` : "saha kayıtlarından"} otomatik hesaplanır: kayıt ve menşe sayısı, HHI, uzaklık ve grafikler. Değiştirmek için kayıt tablosunu düzenle (bir sonraki adımda geliyor).
+                Bu sekmenin sonunda <b>temsili menşe haritası</b> otomatik gösterilir; iller ve kayıt sayıları saha kayıtlarından gelir.
+                {baskin && <> Kayıtlara göre baskın menşe: <b>{baskin}</b> (%{nf(stats.baskinYuzde, 1)}).</>}
               </Bilgi>
             )}
-
-            {tab.id === "faydalari" && (
-              <Field label="Besinsel özellikleri" value={form.alanlar.besinsel} onChange={(v) => setAlan("besinsel", v)} />
+            {tab.id === "arastirmamiz" && (
+              <Bilgi>
+                Bu sekmenin başında <b>sayılar ve çubuk grafikler</b> otomatik gösterilir{stats ? ` (bu ürünün ${stats.kayitSayisi} saha kaydından)` : ""}. Aşağıya yazdığın metin onların altında görünür.
+              </Bilgi>
             )}
-
-            {tab.id === "tarifler" && (
-              <div className="space-y-4">
-                {form.tarifler.map((t, i) => (
-                  <div key={i} className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5">
-                    <div className="flex items-center gap-3 mb-4">
-                      <input
-                        value={t.ad}
-                        onChange={(e) => setTarif(i, "ad", e.target.value)}
-                        placeholder="Tarif adı"
-                        className={inputCls + " text-xl"}
-                        style={{ fontFamily: "var(--font-display)" }}
-                      />
-                      <button
-                        type="button"
-                        onClick={() => window.confirm(`"${t.ad || "Tarif"}" silinsin mi?`) && set({ tarifler: form.tarifler.filter((_, j) => j !== i) })}
-                        className="shrink-0 px-3 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg"
-                      >
-                        Sil
-                      </button>
-                    </div>
-                    <Field label="Malzemeler" value={t.malzemeler} onChange={(v) => setTarif(i, "malzemeler", v)} rows={2} />
-                    <Field label="Hazırlanışı" value={t.hazirlanis} onChange={(v) => setTarif(i, "hazirlanis", v)} />
-                    <Field label="Alerjen notu" value={t.alerjen} onChange={(v) => setTarif(i, "alerjen", v)} rows={1} />
-                  </div>
-                ))}
-                <button
-                  type="button"
-                  onClick={() => set({ tarifler: [...form.tarifler, { ...BOS_TARIF }] })}
-                  className="w-full py-3 rounded-2xl border-2 border-dashed border-slate-300 text-slate-600 hover:border-deniz hover:text-koyu transition"
-                >
-                  + Tarif ekle
-                </button>
-              </div>
-            )}
-
-            {tab.id === "saklama" && (
-              <>
-                <Field label="Nasıl saklanmalı?" value={form.alanlar.saklama} onChange={(v) => setAlan("saklama", v)} />
-                <Field label="İsrafı önle" value={form.alanlar.israf} onChange={(v) => setAlan("israf", v)} />
-              </>
-            )}
-
-            <details key={"d-" + tab.id} className="mt-6 group" open={Boolean(form.ekler[tab.id])}>
-              <summary className="cursor-pointer select-none text-[15px] text-slate-600 hover:text-slate-900">
-                <span style={{ fontFamily: "var(--font-display)" }}>Ek içerik</span>{" "}
-                <span className="text-slate-400">(isteğe bağlı · görsel, video, ek metin; sekmenin sonunda görünür)</span>
-              </summary>
-              <div className="mt-3">
-                <RichEditor
-                  key={"ek-" + tab.id}
-                  value={form.ekler[tab.id] ?? ""}
-                  onChange={(html) => setEk(tab.id, html)}
-                  placeholder={`${tab.title} sekmesine ek içerik...`}
-                />
-              </div>
-            </details>
+            {/* key: sekme değişince editör o sekmenin içeriğiyle yeniden açılır */}
+            <RichEditor
+              key={tab.id}
+              value={form.sekmeler[tab.id] ?? ""}
+              onChange={(html) => setSekme(tab.id, html)}
+              placeholder={`${tab.title} sekmesinin içeriğini yaz... (başlık, metin, görsel, video)`}
+            />
           </Section>
         </div>
 

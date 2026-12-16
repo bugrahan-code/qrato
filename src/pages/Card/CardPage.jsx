@@ -27,6 +27,7 @@ export default function CardPage() {
   }
 
   const media = card.media ?? [];
+  const kapak = media.find((m) => m.type === "image");
   const tabs = TABS;
   const tab = tabs[activeTab] ?? tabs[0];
   const stats = urunIstatistik(kayitlar, card.slug);
@@ -111,17 +112,28 @@ export default function CardPage() {
 
   return (
     <div className="min-h-screen">
-      <article className="max-w-2xl mx-auto px-6 pt-10 pb-24">
-        {/* Başlık */}
-        <header className="mb-8 -mx-6 sm:mx-0 px-6 sm:px-8 py-8 sm:py-10 sm:rounded-3xl bg-nane/60">
+      {/* Başlık: ekran boyunca, ürün fotoğrafının bulanık ve saydam hâli üzerinde */}
+      <header className="relative overflow-hidden">
+        {kapak && (
+          <img
+            src={kapak.url}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover scale-125 blur-2xl opacity-90"
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-white/45 to-white" />
+        <div className="relative max-w-2xl mx-auto px-6 pt-16 pb-12 sm:pt-20 sm:pb-14">
           <h1
             className="text-5xl sm:text-6xl font-normal text-gece leading-[1.02]"
             style={{ fontFamily: "var(--font-display)" }}
           >
             {card.name}
           </h1>
-          <div className="mt-4 h-px w-full bg-koyu/20" />
-        </header>
+        </div>
+      </header>
+
+      <article className="max-w-2xl mx-auto px-6 pb-24">
 
         {/* Medya */}
         {media.length > 0 && (
