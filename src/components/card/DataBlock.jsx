@@ -63,11 +63,6 @@ export default function DataBlock({ tur, stats }) {
         return (
           <>
             <Bars rows={stats.mense} max={stats.mense[0].kayit} unit="yuzde" />
-            {stats.koordinatsiz.length > 0 && (
-              <p className="text-sm text-slate-500 italic">
-                Ortalama uzaklığa dahil edilmeyen menşe: {stats.koordinatsiz.join(", ")} (konum bilgisi yok).
-              </p>
-            )}
           </>
         );
       case "yontem":

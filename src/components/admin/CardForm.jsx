@@ -20,10 +20,6 @@ function Section({ title, hint, children }) {
   );
 }
 
-function Bilgi({ children }) {
-  return <div className="mb-5 rounded-2xl bg-nane/40 border border-nane px-4 py-3 text-sm text-gece">{children}</div>;
-}
-
 export default function CardForm({ initialData, isNew, kayitlar, onSubmit, onCancel, onMediaDeleted, onMediaChange }) {
   const [form, setForm] = useState(() => ({
     name: initialData?.name ?? "",
@@ -119,9 +115,6 @@ export default function CardForm({ initialData, isNew, kayitlar, onSubmit, onCan
               ))}
             </div>
 
-            <Bilgi>
-              Kesikli çerçeveli kutular <b>saha kayıtlarından otomatik</b> gelir{stats ? ` (bu ürünün ${stats.kayitSayisi} kaydı)` : ""}. Sürükleyip taşıyabilir, ✕ ile kaldırabilir, araç çubuğundaki <b>+ Veri kutusu</b> ile yenisini ekleyebilirsin. Kutuların içindeki sayılar elle değişmez; kayıt tablosundan güncellenir.
-            </Bilgi>
             {/* key: sekme değişince editör o sekmenin içeriğiyle yeniden açılır */}
             <RichEditor
               key={tab.id}

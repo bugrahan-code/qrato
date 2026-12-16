@@ -16,6 +16,7 @@ export default function CardPage() {
   const card = urunler.find((u) => u.slug === slug);
   const [lightboxData, setLightboxData] = useState(null);
   const [activeTab, setActiveTab] = useState(0);
+  const [activeSlide, setActiveSlide] = useState(0);
 
   if (!card) {
     return (
@@ -130,12 +131,22 @@ export default function CardPage() {
 
         {/* Medya */}
         {media.length > 0 && (
-          <div className="mb-10 -mx-6 sm:mx-0">
+          <div className="relative mb-10 -mx-6 sm:mx-0">
+            {/* Kenar parıltısı: o anki görselin bulanık rengi, kaydırıcının iki yanına dar taşar */}
+            {media[activeSlide]?.type === "image" && (
+              <img
+                src={media[activeSlide].url}
+                alt=""
+                aria-hidden="true"
+                className="hidden sm:block absolute -left-14 -right-14 top-10 bottom-10 w-[calc(100%+7rem)] h-[calc(100%-5rem)] object-cover blur-3xl opacity-60 pointer-events-none transition-opacity duration-500"
+              />
+            )}
             {multiple ? (
-              <div className="sm:rounded-2xl overflow-hidden">
+              <div className="relative sm:rounded-2xl overflow-hidden">
                 <Swiper
                   modules={[Pagination, Mousewheel]}
                   pagination={{ clickable: true }}
+                  onSlideChange={(sw) => setActiveSlide(sw.activeIndex)}
                   mousewheel={{
                     forceToAxis: true,
                     releaseOnEdges: true,
@@ -153,7 +164,7 @@ export default function CardPage() {
                 </Swiper>
               </div>
             ) : (
-              <div className="w-full sm:max-w-3xl sm:mx-auto h-[500px] sm:h-[600px] bg-slate-900/10 backdrop-blur-md sm:rounded-2xl overflow-hidden flex items-center justify-center">
+              <div className="relative w-full sm:max-w-3xl sm:mx-auto h-[500px] sm:h-[600px] bg-slate-900/10 backdrop-blur-md sm:rounded-2xl overflow-hidden flex items-center justify-center">
                 {renderSlideContent(media[0], 0)}
               </div>
             )}
