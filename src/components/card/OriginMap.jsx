@@ -119,19 +119,15 @@ export default function OriginMap({ stats }) {
               <path
                 d={`M${m.ex},${m.ey} Q${cx},${cy} ${ist[0]},${ist[1]}`}
                 fill="none"
-                stroke={RENK.koyu}
-                strokeWidth={m.w}
-                strokeDasharray="2 6"
+                stroke={RENK.deniz}
+                strokeWidth={m.w + 0.6}
+                strokeDasharray="6 5"
                 strokeLinecap="round"
                 vectorEffect="non-scaling-stroke"
                 opacity={0.85}
               />
-              <rect x={m.ex + 6 * u} y={m.ey - 30 * u} width={128 * u} height={44 * u} rx={10 * u} fill="#fff" stroke={RENK.deniz} strokeWidth={1} vectorEffect="non-scaling-stroke" />
-              <text x={m.ex + 16 * u} y={m.ey - 11 * u} fontSize={14 * u} fill={RENK.gece} fontFamily="'DM Serif Display', Georgia, serif">
-                ← {m.ad} · {m.kayit}
-              </text>
-              <text x={m.ex + 16 * u} y={m.ey + 6 * u} fontSize={11.5 * u} fill="#475569">
-                yurt dışı
+              <text x={m.ex + 10 * u} y={m.ey + 18 * u} fontSize={13 * u} fill={RENK.gece} paintOrder="stroke" stroke="#ffffff" strokeWidth={3 * u} strokeLinejoin="round">
+                {m.ad} · {m.kayit}
               </text>
             </g>
           );

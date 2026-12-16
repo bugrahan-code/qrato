@@ -107,7 +107,7 @@ export default function CardForm({ initialData, isNew, kayitlar, onSubmit, onCan
           </Section>
 
           <Section title="Sekmeler" hint="Her sekmenin içeriği serbest: başlık, metin, liste, görsel ekleyebilirsin.">
-            <div role="tablist" className="mb-6 flex gap-2 overflow-x-auto pb-1">
+            <div role="tablist" className="mb-6 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {TABS.map((t, i) => (
                 <button key={t.id} type="button" role="tab" aria-selected={i === activeTab} onClick={() => setActiveTab(i)} className={tabClass(i === activeTab, "text-base")}>
                   {t.title}

@@ -24,7 +24,7 @@ export function tabClass(active, size = "text-[17px]") {
 }
 
 // Ürün sayfası sekmeleri: alt çizgili
-export const TAB_SATIR = "mb-8 flex gap-6 overflow-x-auto border-b border-slate-200";
+export const TAB_SATIR = "mb-8 flex justify-between gap-6 overflow-x-auto border-b border-slate-200 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 export function tabCizgi(active, size = "text-[17px]") {
   return (
     `shrink-0 -mb-px pb-3 pt-1 ${size} font-serif border-b-2 transition-colors ` +
