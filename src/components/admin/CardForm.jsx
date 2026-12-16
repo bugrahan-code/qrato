@@ -2,7 +2,7 @@ import { useState } from "react";
 import { slugify } from "../../utils/slugify";
 import { TABS } from "../../utils/tabs";
 import { tabClass } from "../../utils/ui";
-import { urunIstatistik, nf } from "../../utils/stats";
+import { urunIstatistik } from "../../utils/stats";
 import RichEditor from "./RichEditor";
 import MediaManager from "./MediaManager";
 import ProductPreview from "./ProductPreview";
@@ -45,7 +45,6 @@ export default function CardForm({ initialData, isNew, kayitlar, onSubmit, onCan
 
   const media = [...(initialData?._existingMedia ?? []), ...stagedMedia];
   const stats = urunIstatistik(kayitlar, form.slug);
-  const baskin = stats?.baskin.join(", ");
   const tab = TABS[activeTab];
   const preview = { ...form, media };
 
@@ -111,7 +110,7 @@ export default function CardForm({ initialData, isNew, kayitlar, onSubmit, onCan
             />
           </Section>
 
-          <Section title="Sekmeler" hint="Her sekmenin içeriği serbest: başlık, metin, liste, görsel ekleyebilirsin. Harita ve grafikler saha kayıtlarından otomatik gelir.">
+          <Section title="Sekmeler" hint="Her sekmenin içeriği serbest: başlık, metin, liste, görsel ekleyebilirsin.">
             <div role="tablist" className="mb-6 flex gap-2 overflow-x-auto pb-1">
               {TABS.map((t, i) => (
                 <button key={t.id} type="button" role="tab" aria-selected={i === activeTab} onClick={() => setActiveTab(i)} className={tabClass(i === activeTab, "text-base")}>
@@ -120,22 +119,15 @@ export default function CardForm({ initialData, isNew, kayitlar, onSubmit, onCan
               ))}
             </div>
 
-            {tab.id === "cografyasi" && stats && (
-              <Bilgi>
-                Bu sekmenin sonunda <b>temsili menşe haritası</b> otomatik gösterilir; iller ve kayıt sayıları saha kayıtlarından gelir.
-                {baskin && <> Kayıtlara göre baskın menşe: <b>{baskin}</b> (%{nf(stats.baskinYuzde, 1)}).</>}
-              </Bilgi>
-            )}
-            {tab.id === "arastirmamiz" && (
-              <Bilgi>
-                Bu sekmenin başında <b>sayılar ve çubuk grafikler</b> otomatik gösterilir{stats ? ` (bu ürünün ${stats.kayitSayisi} saha kaydından)` : ""}. Aşağıya yazdığın metin onların altında görünür.
-              </Bilgi>
-            )}
+            <Bilgi>
+              Kesikli çerçeveli kutular <b>saha kayıtlarından otomatik</b> gelir{stats ? ` (bu ürünün ${stats.kayitSayisi} kaydı)` : ""}. Sürükleyip taşıyabilir, ✕ ile kaldırabilir, araç çubuğundaki <b>+ Veri kutusu</b> ile yenisini ekleyebilirsin. Kutuların içindeki sayılar elle değişmez; kayıt tablosundan güncellenir.
+            </Bilgi>
             {/* key: sekme değişince editör o sekmenin içeriğiyle yeniden açılır */}
             <RichEditor
               key={tab.id}
               value={form.sekmeler[tab.id] ?? ""}
               onChange={(html) => setSekme(tab.id, html)}
+              veriStats={stats}
               placeholder={`${tab.title} sekmesinin içeriğini yaz... (başlık, metin, görsel, video)`}
             />
           </Section>

@@ -13,6 +13,8 @@ import { Video } from "../../utils/VideoExtension";
 import { ImageAlign } from "../../utils/ImageAlign";
 import { IframeEmbed } from "../../utils/IframeEmbed";
 import { MoveNode } from "../../utils/MoveNode";
+import { VeriBlok } from "../../utils/VeriBlok";
+import { VERI_TURLERI } from "../../utils/veri";
 function ToolbarButton({ onClick, isActive, children, title, disabled }) {
   return (
     <button
@@ -31,7 +33,7 @@ function ToolbarButton({ onClick, isActive, children, title, disabled }) {
   );
 }
 
-export default function RichEditor({ value, onChange, placeholder }) {
+export default function RichEditor({ value, onChange, placeholder, veriStats }) {
   const imageInputRef = useRef(null);
   const videoInputRef = useRef(null);
   const editorRef = useRef(null);
@@ -68,6 +70,8 @@ export default function RichEditor({ value, onChange, placeholder }) {
         },
       }),
       MoveNode,
+      // veriStats verilirse kayıtlardan gelen veri kutuları kullanılabilir
+      ...(veriStats !== undefined ? [VeriBlok.configure({ stats: veriStats })] : []),
     ],
     content: value || "",
     onUpdate: ({ editor }) => {
@@ -665,6 +669,26 @@ export default function RichEditor({ value, onChange, placeholder }) {
         )}
 
         <div className="w-px h-5 bg-stone-300 mx-1" />
+
+        {veriStats !== undefined && (
+          <>
+            <select
+              value=""
+              onChange={(e) => {
+                const tur = e.target.value;
+                if (tur) editor.chain().focus().insertContent({ type: "veriBlok", attrs: { tur } }).run();
+              }}
+              title="Kayıtlardan otomatik gelen veri kutusu ekle"
+              className="px-2 py-1.5 rounded text-sm font-medium text-koyu bg-nane/40 border border-nane hover:bg-nane cursor-pointer"
+            >
+              <option value="">+ Veri kutusu</option>
+              {VERI_TURLERI.map((t) => (
+                <option key={t.id} value={t.id}>{t.title}</option>
+              ))}
+            </select>
+            <div className="w-px h-5 bg-stone-300 mx-1" />
+          </>
+        )}
 
         <ToolbarButton
           onClick={() => editor.chain().undo().run()}

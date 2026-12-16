@@ -139,8 +139,6 @@ export default function CardItem({ card, onDelete, onShowQR }) {
         className="
           block bg-white rounded-3xl
           shadow-xl shadow-slate-300/40
-          hover:shadow-2xl hover:shadow-slate-400/50
-          transition-all duration-300 hover:-translate-y-1
           pt-[226px] pb-8 px-6
           sm:pt-10 sm:pb-10 sm:pl-[19rem] sm:pr-10 sm:min-h-[264px]
           sm:flex sm:flex-col sm:justify-center
