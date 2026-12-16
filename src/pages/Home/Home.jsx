@@ -47,7 +47,7 @@ export default function Home() {
         )}
 
         {!loading && !error && cards.length > 0 && (
-          <div className="space-y-24 sm:space-y-8">
+          <div className="space-y-24 sm:space-y-12">
             {cards.map((card) => (
               <CardItem
                 key={card.id}

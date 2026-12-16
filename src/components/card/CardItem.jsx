@@ -35,12 +35,12 @@ export default function CardItem({ card, onDelete, onShowQR }) {
         className="
           absolute z-10
           top-0 left-1/2 -translate-x-1/2 -translate-y-6
-          w-[85%] max-w-[320px]
+          w-56
           sm:top-1/2 sm:left-0 sm:translate-x-0 sm:-translate-y-1/2
-          sm:w-70 sm:h-60 sm:max-w-none sm:-ml-8
+          sm:w-60 sm:-ml-8
         "
       >
-        <div className="aspect-[4/3] sm:aspect-auto sm:h-full rounded-2xl overflow-hidden shadow-2xl shadow-blue-500/40 bg-gradient-to-br from-blue-200 via-slate-300 to-blue-300 relative">
+        <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl shadow-blue-500/40 bg-gradient-to-br from-blue-200 via-slate-300 to-blue-300 relative">
           {hasMedia ? (
             <>
               <Swiper
@@ -142,8 +142,9 @@ export default function CardItem({ card, onDelete, onShowQR }) {
           shadow-xl shadow-slate-300/40
           hover:shadow-2xl hover:shadow-slate-400/50
           transition-all duration-300 hover:-translate-y-1
-          pt-[clamp(240px,45%,320px)] pb-8 px-6
-          sm:pt-12 sm:pb-10 sm:pl-72 sm:pr-10 sm:min-h-[200px]
+          pt-[310px] pb-8 px-6
+          sm:pt-12 sm:pb-10 sm:pl-64 sm:pr-10 sm:min-h-[320px]
+          sm:flex sm:flex-col sm:justify-center
         "
       >
         <div className="text-center sm:text-left">
