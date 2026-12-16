@@ -7,14 +7,14 @@ const haritaYukle = () => (veriSozu ??= import("../../data/turkiye-harita.json")
 
 const RENK = { gece: "#131b2b", koyu: "#2f4a63", deniz: "#5b91a3", nane: "#cfeae0", zemin: "#eef3f1" };
 
-function kesit(iller, adlar) {
+function kesit(iller, adlar, solBosluk = 0) {
   let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
   for (const a of adlar) {
     const k = iller[a].k;
     x0 = Math.min(x0, k[0]); y0 = Math.min(y0, k[1]); x1 = Math.max(x1, k[2]); y1 = Math.max(y1, k[3]);
   }
   const pad = 25;
-  x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+  x0 -= pad + solBosluk; y0 -= pad; x1 += pad; y1 += pad;
   // Çok dar ya da çok yayvan kesitleri dengele
   let w = x1 - x0, h = y1 - y0;
   if (w / h < 1.3) { const e = (1.3 * h - w) / 2; x0 -= e; w = 1.3 * h; }
@@ -41,11 +41,18 @@ export default function OriginMap({ stats }) {
 
   const iller = veri.iller;
   const gorunen = menseler.filter((m) => iller[m.ad]);
-  const [vx, vy, vw, vh] = kesit(iller, [...gorunen.map((m) => m.ad), "İstanbul"]);
+  // Yurt dışı menşe varsa solda etiketlere yer aç
+  const [vx, vy, vw, vh] = kesit(iller, [...gorunen.map((m) => m.ad), "İstanbul"], disarida.length ? 70 : 0);
   const u = vw / 640; // ekran pikseline yaklaşık birim
-  const max = Math.max(...gorunen.map((m) => m.kayit), 1);
+  const max = Math.max(...gorunen.map((m) => m.kayit), ...disarida.map((m) => m.kayit), 1);
   const ist = iller["İstanbul"].m;
   const pay = Object.fromEntries(gorunen.map((m) => [m.ad, m.kayit / max]));
+
+  // Yurt dışı menşeler: yay haritanın sol kenarından girer, yanında etiket
+  const disYaylar = disarida.map((m, i) => {
+    const ey = vy + vh * (0.72 - i * 0.2);
+    return { ...m, ex: vx, ey, w: 1.2 + 2.3 * (m.kayit / max) };
+  });
 
   // Etiketler: çakışmayı önlemek için basit yerleşim
   const kutular = [[ist[0] - 4 * u, ist[1] - 26 * u, ist[0] + 80 * u, ist[1] + 6 * u]];
@@ -69,7 +76,7 @@ export default function OriginMap({ stats }) {
         viewBox={`${vx} ${vy} ${vw} ${vh}`}
         className="w-full h-auto rounded-2xl bg-white border border-slate-200"
         role="img"
-        aria-label={`Menşe illerinden İstanbul'a temsili bağlantılar: ${gorunen.map((m) => m.ad).join(", ")}`}
+        aria-label={`Menşe illerinden İstanbul'a temsili bağlantılar: ${[...gorunen, ...disarida].map((m) => m.ad).join(", ")}`}
       >
         {Object.entries(iller).map(([ad, il]) => (
           <path
@@ -104,6 +111,31 @@ export default function OriginMap({ stats }) {
           const [x, y] = iller[m.ad].m;
           return <circle key={m.ad} cx={x} cy={y} r={(3.5 + 3.5 * pay[m.ad]) * u} fill={RENK.gece} stroke="#fff" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />;
         })}
+        {disYaylar.map((m) => {
+          const dx = ist[0] - m.ex, dy = ist[1] - m.ey, len = Math.hypot(dx, dy) || 1, k = 0.15 * len;
+          const cx = (m.ex + ist[0]) / 2 - (dy / len) * k, cy = (m.ey + ist[1]) / 2 + (dx / len) * k;
+          return (
+            <g key={m.ad}>
+              <path
+                d={`M${m.ex},${m.ey} Q${cx},${cy} ${ist[0]},${ist[1]}`}
+                fill="none"
+                stroke={RENK.koyu}
+                strokeWidth={m.w}
+                strokeDasharray="2 6"
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+                opacity={0.85}
+              />
+              <rect x={m.ex + 6 * u} y={m.ey - 30 * u} width={128 * u} height={44 * u} rx={10 * u} fill="#fff" stroke={RENK.deniz} strokeWidth={1} vectorEffect="non-scaling-stroke" />
+              <text x={m.ex + 16 * u} y={m.ey - 11 * u} fontSize={14 * u} fill={RENK.gece} fontFamily="'DM Serif Display', Georgia, serif">
+                ← {m.ad} · {m.kayit}
+              </text>
+              <text x={m.ex + 16 * u} y={m.ey + 6 * u} fontSize={11.5 * u} fill="#475569">
+                yurt dışı
+              </text>
+            </g>
+          );
+        })}
         <circle cx={ist[0]} cy={ist[1]} r={7 * u} fill={RENK.gece} stroke="#fff" strokeWidth={2} vectorEffect="non-scaling-stroke" />
         <text x={ist[0] + 10 * u} y={ist[1] - 9 * u} fontSize={15 * u} fill={RENK.gece} fontFamily="'DM Serif Display', Georgia, serif">
           İstanbul
@@ -114,10 +146,9 @@ export default function OriginMap({ stats }) {
           </text>
         ))}
       </svg>
-      {(disarida.length > 0 || istanbulMense) && (
+      {istanbulMense && (
         <figcaption className="mt-2 text-sm text-slate-500">
-          {disarida.length > 0 && `Haritada gösterilmeyen menşe: ${disarida.map((m) => `${m.ad} (${m.kayit} kayıt)`).join(", ")}. `}
-          {istanbulMense && `İstanbul etiketli ${istanbulMense.kayit} kaydın menşesi ayrıca kontrol edilmeli.`}
+          İstanbul etiketli {istanbulMense.kayit} kaydın menşesi ayrıca kontrol edilmeli.
         </figcaption>
       )}
     </figure>
