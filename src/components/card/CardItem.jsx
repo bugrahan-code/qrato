@@ -148,7 +148,7 @@ export default function CardItem({ card, onDelete, onShowQR }) {
       >
         <div className="text-center sm:text-left">
           <h3
-            className="text-4xl font-bold tracking-tight text-slate-900 leading-[1.05]"
+            className="text-4xl font-normal text-slate-900 leading-[1.05]"
             style={{ fontFamily: "var(--font-display)" }}
           >
             {card.name}

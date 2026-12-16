@@ -2,14 +2,14 @@
 @plugin "@tailwindcss/typography";
 
 /* Metin: Tinos (Times New Roman ile aynı ölçüler; rapor şablonuyla uyumlu)
-   Başlıklar: Fraunces (dergi tarzı tırnaklı başlık) */
+   Başlıklar: DM Serif Display (dergi tarzı; tek kalınlık, sahte kalınlaştırma kapalı) */
 @theme {
   --font-sans: "Tinos", "Times New Roman", Times, serif;
-  --font-serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-serif: "DM Serif Display", Georgia, serif;
 }
 
 :root {
-  --font-display: "Fraunces", "Iowan Old Style", "Apple Garamond", Georgia, serif;
+  --font-display: "DM Serif Display", Georgia, serif;
 }
 
 /* ============================================
@@ -19,7 +19,9 @@
    açılan boşluğu da kapatır (inset: 0 tek başına kapatmaz).
    ============================================ */
 html {
-  background: #e8f0fc;
+  background: #ffffff;
+  /* DM Serif Display tek kalınlıkta: tarayıcı sahte kalın üretmesin */
+  font-synthesis-weight: none;
 }
 
 body {
@@ -37,7 +39,7 @@ body::before {
   height: 100lvh;
   z-index: -1;
   pointer-events: none;
-  background: #e8f0fc; /* düz açık mavi, tonlu geçiş yok */
+  background: #ffffff; /* Medium tarzı düz beyaz */
 }
 
 #root {

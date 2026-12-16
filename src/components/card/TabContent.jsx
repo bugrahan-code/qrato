@@ -30,7 +30,7 @@ function Stat({ label, value }) {
   return (
     <div className="rounded-2xl bg-white/70 border border-slate-200 px-4 py-3">
       <div className="text-sm text-slate-500">{label}</div>
-      <div className="text-2xl font-semibold text-slate-900" style={{ fontFamily: "var(--font-display)" }}>
+      <div className="text-2xl font-normal text-slate-900" style={{ fontFamily: "var(--font-display)" }}>
         {value}
       </div>
     </div>

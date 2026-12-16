@@ -114,7 +114,7 @@ export default function CardPage() {
         {/* Başlık */}
         <header className="mb-8">
           <h1
-            className="text-5xl sm:text-6xl font-bold tracking-tight text-slate-900 leading-[1.02]"
+            className="text-5xl sm:text-6xl font-normal text-slate-900 leading-[1.02]"
             style={{ fontFamily: "var(--font-display)" }}
           >
             {card.name}
@@ -197,7 +197,7 @@ export default function CardPage() {
           >
             <div
               className="prose prose-slate prose-lg max-w-none
-                         prose-headings:font-serif prose-headings:tracking-tight
+                         prose-headings:font-serif prose-headings:font-normal
                          prose-h1:text-3xl prose-h2:text-2xl prose-h3:text-xl
                          prose-h1:mt-10 prose-h2:mt-8 prose-h3:mt-6
                          prose-p:leading-relaxed prose-p:text-slate-700
