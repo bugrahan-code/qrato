@@ -116,3 +116,34 @@ export async function uploadFile(path, file, message) {
     }),
   });
 }
+
+// Tek tıklık kurulum: site/#token=github_pat_... linki açılınca
+// token bu tarayıcıya kaydedilir ve adres çubuğundan hemen silinir.
+// (# sonrası sunucuya gönderilmez.)
+export function consumeTokenFromUrl() {
+  const m = window.location.hash.match(/(?:^#|&)token=([^&]+)/);
+  if (!m) return false;
+  setToken(decodeURIComponent(m[1]));
+  window.history.replaceState(
+    null,
+    "",
+    window.location.pathname + window.location.search
+  );
+  try {
+    sessionStorage.setItem("qrato_token_saved", "1");
+  } catch {
+    // önemli değil: yalnızca bilgi mesajı için
+  }
+  return true;
+}
+
+// Kurulum linkinden sonra bir kez "kaydedildi" mesajı göstermek için
+export function takeTokenSavedNotice() {
+  try {
+    const v = sessionStorage.getItem("qrato_token_saved");
+    sessionStorage.removeItem("qrato_token_saved");
+    return Boolean(v);
+  } catch {
+    return false;
+  }
+}

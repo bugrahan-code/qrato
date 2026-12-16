@@ -41,7 +41,7 @@ function TokenForm({ onSaved }) {
         </li>
         <li>Repository access: Only select repositories → {REPO_LABEL.split(" ")[0]}</li>
         <li>Permissions → Contents: Read and write</li>
-        <li>Oluşan token'ı aşağıya yapıştır.</li>
+        <li>Oluşan token'ı aşağıya yapıştır. Ya da başkası için kurulum linki yap: <code className="text-xs">site-adresi/#token=TOKEN</code></li>
       </ol>
       <form
         onSubmit={(e) => {
