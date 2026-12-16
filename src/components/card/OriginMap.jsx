@@ -1,4 +1,4 @@
-// Temsili menşe bağlantısı: ilgili illeri kapsayan Türkiye haritası kesiti,
+// Menşei haritası: ilgili illeri kapsayan Türkiye haritası kesiti,
 // her menşe ilinden İstanbul'a kesikli bir yay. Gerçek nakliye güzergâhı değildir.
 import { useEffect, useState } from "react";
 

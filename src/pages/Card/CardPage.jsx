@@ -91,14 +91,14 @@ export default function CardPage() {
       );
     }
 
-    // Görsel — sarmalayıcı görsele göre, max sınırlı
+    // Görsel — kare kutuyu doldurur, ortadan kırpılır
     return (
-      <div className="relative inline-block max-h-full max-w-full">
+      <div className="relative h-full w-full">
         <img
           src={m.url}
           alt={m.caption || card.name}
           onClick={() => openLightbox(index)}
-          className="block max-h-full max-w-full object-contain cursor-zoom-in"
+          className="block h-full w-full object-cover cursor-zoom-in"
         />
         {m.caption && (
           <div className="absolute bottom-0 right-0 px-2 py-1 bg-black/30 backdrop-blur-md rounded-tl-md z-10">
@@ -152,7 +152,7 @@ export default function CardPage() {
                     releaseOnEdges: true,
                     sensitivity: 1,
                   }}
-                  className="card-detail-swiper w-full sm:max-w-3xl sm:mx-auto h-[500px] sm:h-[600px] bg-slate-900/10 backdrop-blur-md sm:rounded-2xl overflow-hidden"
+                  className="card-detail-swiper w-full sm:max-w-3xl sm:mx-auto aspect-square bg-slate-900/10 backdrop-blur-md sm:rounded-2xl overflow-hidden"
                 >
                   {media.map((m, index) => (
                     <SwiperSlide key={m.id}>
@@ -164,7 +164,7 @@ export default function CardPage() {
                 </Swiper>
               </div>
             ) : (
-              <div className="relative w-full sm:max-w-3xl sm:mx-auto h-[500px] sm:h-[600px] bg-slate-900/10 backdrop-blur-md sm:rounded-2xl overflow-hidden flex items-center justify-center">
+              <div className="relative w-full sm:max-w-3xl sm:mx-auto aspect-square bg-slate-900/10 backdrop-blur-md sm:rounded-2xl overflow-hidden flex items-center justify-center">
                 {renderSlideContent(media[0], 0)}
               </div>
             )}
