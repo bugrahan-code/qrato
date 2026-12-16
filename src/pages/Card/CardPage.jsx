@@ -113,6 +113,22 @@ export default function CardPage() {
 
   return (
     <div className="min-h-screen">
+      {/* Sayfanın sol ve sağ kenarında, o anki görselin bulanık rengi (geniş ekranlarda) */}
+      {media[activeSlide]?.type === "image" &&
+        ["left-0 [mask-image:linear-gradient(to_right,black,transparent)]", "right-0 [mask-image:linear-gradient(to_left,black,transparent)]"].map((yan) => (
+          <div
+            key={yan}
+            aria-hidden="true"
+            className={"hidden lg:block fixed inset-y-0 w-[11vw] max-w-48 overflow-hidden pointer-events-none " + yan}
+          >
+            <img
+              src={media[activeSlide].url}
+              alt=""
+              className="h-full w-full object-cover scale-125 blur-3xl opacity-60 transition-opacity duration-500"
+            />
+          </div>
+        ))}
+
       {/* Başlık: ekran boyunca, paletin açık tonlarından banner üzerinde */}
       <header className="relative overflow-hidden">
         <Banner />
@@ -131,16 +147,7 @@ export default function CardPage() {
 
         {/* Medya */}
         {media.length > 0 && (
-          <div className="relative mb-10 -mx-6 sm:mx-0">
-            {/* Kenar parıltısı: o anki görselin bulanık rengi, kaydırıcının iki yanına dar taşar */}
-            {media[activeSlide]?.type === "image" && (
-              <img
-                src={media[activeSlide].url}
-                alt=""
-                aria-hidden="true"
-                className="hidden sm:block absolute -left-14 -right-14 top-10 bottom-10 w-[calc(100%+7rem)] h-[calc(100%-5rem)] object-cover blur-3xl opacity-60 pointer-events-none transition-opacity duration-500"
-              />
-            )}
+          <div className="mb-10 -mx-6 sm:mx-0">
             {multiple ? (
               <div className="relative sm:rounded-2xl overflow-hidden">
                 <Swiper
