@@ -6,6 +6,3 @@ export const TABS = [
   { id: "tarifler", title: "Tarifler" },
   { id: "saklama", title: "Saklama" },
 ];
-
-// Eski düzenleme formu için (4b adımında kaldırılacak)
-export const DEFAULT_TABS = TABS.map((t) => ({ ...t, content: "" }));

@@ -1,0 +1,23 @@
+// Ürün sayfası ile düzenleme önizlemesinin ortak görünüm sınıfları
+
+export const PROSE = `prose prose-slate prose-lg max-w-none
+  prose-headings:font-serif prose-headings:font-normal
+  prose-h1:text-3xl prose-h2:text-2xl prose-h3:text-xl
+  prose-h1:mt-10 prose-h2:mt-8 prose-h3:mt-6
+  prose-p:leading-relaxed prose-p:text-slate-700
+  prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline
+  prose-blockquote:border-l-4 prose-blockquote:border-slate-300
+  prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-slate-600
+  prose-ul:my-4 prose-ol:my-4
+  prose-li:text-slate-700 prose-li:my-1
+  prose-img:rounded-2xl prose-img:my-6 prose-img:cursor-zoom-in
+  prose-strong:text-slate-900`;
+
+export function tabClass(active, size = "text-[17px]") {
+  return (
+    `flex-1 min-w-max px-5 py-2.5 rounded-full ${size} font-serif transition-colors ` +
+    (active
+      ? "bg-blue-600 text-white shadow-md shadow-blue-300/50"
+      : "bg-white/70 text-slate-700 border border-slate-200 hover:text-slate-900")
+  );
+}

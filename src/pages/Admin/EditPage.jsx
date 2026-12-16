@@ -12,6 +12,7 @@ import {
   uploadFile,
 } from "../../services/github";
 import { pendingFilesIn, forgetPending } from "../../services/media";
+import kayitlar from "../../data/kayitlar.json";
 
 // GitHub'daki güncel listeden ürünü form için hazırla
 function toFormCard(p) {
@@ -111,8 +112,8 @@ export default function EditPage() {
   }
 
   async function handleSubmit(payload) {
-    const { _stagedMedia = [], name, slug: newSlug } = payload;
-    let tabs = payload.tabs;
+    const { _stagedMedia = [], name, slug: newSlug, alanlar, tarifler } = payload;
+    let ekler = payload.ekler;
     if (!newSlug) throw new Error("Başlık gerekli.");
 
     let media = [...(card?._existingMedia ?? []), ..._stagedMedia].map((m) => ({
@@ -122,20 +123,20 @@ export default function EditPage() {
     }));
 
     // Önizlemedeki dosyaları GitHub'a yükle, adresleri kalıcı yolla değiştir
-    const texts = [...tabs.map((t) => t.content), ...media.map((m) => m.url)];
+    const texts = [...Object.values(ekler), ...media.map((m) => m.url)];
     for (const [blobUrl, file] of pendingFilesIn(texts)) {
       const ext = (file.name.split(".").pop() || "bin").toLowerCase();
       const fileName = `${newSlug}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}.${ext}`;
       await uploadFile(`${MEDIA_DIR}/${fileName}`, file, `${name}: medya eklendi`);
       const publicUrl = `/urunler/${fileName}`;
-      tabs = tabs.map((t) => ({ ...t, content: t.content.split(blobUrl).join(publicUrl) }));
+      ekler = Object.fromEntries(Object.entries(ekler).map(([k, v]) => [k, v.split(blobUrl).join(publicUrl)]));
       media = media.map((m) => (m.url === blobUrl ? { ...m, url: publicUrl } : m));
       forgetPending(blobUrl);
     }
 
     // Güncel listeyi oku, yalnızca bu ürünü değiştir, yaz
     const { data, sha } = await readJson(DATA_PATH);
-    const product = { slug: newSlug, name, media, tabs };
+    const product = { slug: newSlug, name, media, alanlar, tarifler, ekler };
     let next;
     if (isNew) {
       if (data.some((u) => u.slug === newSlug)) {
@@ -177,8 +178,8 @@ export default function EditPage() {
       >
         ← Geri
       </Link>
-      <h1 className="text-3xl font-semibold tracking-tight text-slate-900 mb-8">
-        {isNew ? "Yeni İçerik" : "İçeriği Düzenle"}
+      <h1 className="text-4xl text-slate-900 mb-8" style={{ fontFamily: "var(--font-display)" }}>
+        {isNew ? "Yeni ürün" : "Ürünü düzenle"}
       </h1>
     </>
   );
@@ -222,7 +223,7 @@ export default function EditPage() {
 
   return (
     <div className="min-h-screen">
-      <div className="max-w-3xl mx-auto px-6 py-12">
+      <div className="max-w-6xl mx-auto px-6 pt-12">
         {header}
 
         {saved && (
@@ -236,19 +237,18 @@ export default function EditPage() {
           </div>
         )}
 
-        <div className="bg-white rounded-3xl shadow-lg shadow-slate-200/60 p-6 md:p-8">
-          <CardForm
-            key={formKey}
-            initialData={card}
-            isNew={isNew}
-            onSubmit={handleSubmit}
-            onCancel={() => navigate("/")}
-            onMediaDeleted={handleMediaDeleted}
-            onMediaChange={handleMediaChange}
-          />
-        </div>
+        <CardForm
+          key={formKey}
+          initialData={card}
+          isNew={isNew}
+          kayitlar={kayitlar}
+          onSubmit={handleSubmit}
+          onCancel={() => navigate("/")}
+          onMediaDeleted={handleMediaDeleted}
+          onMediaChange={handleMediaChange}
+        />
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <div className="py-8 flex flex-wrap items-center justify-between gap-3 text-sm">
           <span className="text-slate-400">Kayıt yeri: {REPO_LABEL}</span>
           <div className="flex gap-4">
             <button
