@@ -42,16 +42,19 @@
       {
         "type": "image",
         "url": "/urunler/patates-1.jpg",
-        "caption": "Fotoğraf: Rodrigo dos Reis / Unsplash"
+        "caption": null
       }
     ],
-    "sekmeler": {
-      "cografyasi": "<h3>Yetişme koşulları</h3><p>Serin-ılıman koşullarda yumru gelişimi desteklenir. Gevşek, geçirgen toprak ve yeterli su önemlidir.</p><h3>Mevsimsellik</h3><p>Yöre ve ekim dönemine göre ilkbahardan sonbahara hasat yapılabilir; uygun depolama satış dönemini uzatır.</p><h3>Neden Kayseri, Nevşehir?</h3><p>Kayseri ve Nevşehir’in iç kesimlerdeki tarla üretimi, gözlenen menşe dağılışıyla birlikte incelenebilir.</p>",
-      "arastirmamiz": "<p><em>HHI 1'e yaklaştıkça kayıtlar tek bir menşede toplanır. Etiket sayısı satış miktarı değildir.</em></p>",
-      "faydalari": "<h3>Besinsel özellikleri</h3><p>Nişasta, potasyum ve C vitamini içerir. Pişirme yöntemi besin ve enerji içeriğini etkiler.</p><p><em>Kaynak: TürKomp ve Sağlık Bakanlığı. Genel beslenme bilgisidir; tedavi önerisi değildir.</em></p>",
-      "tarifler": "<h3>Fırın patates</h3><p><strong>Malzemeler:</strong> 3 patates, 1 yemek kaşığı zeytinyağı, kekik</p><p><strong>Hazırlanışı:</strong> Patatesi yıka ve dilimle, yağla harmanla; 200°C fırında içi yumuşayana kadar pişir.</p><p><em>Alerjen: Belirtilen malzemelerde yaygın alerjen notu yok; kişisel alerjileri kontrol edin.</em></p><h3>Patatesli sebze yemeği</h3><p><strong>Malzemeler:</strong> 2 patates, 1 havuç, 1 soğan, 1 domates</p><p><strong>Hazırlanışı:</strong> Soğanı yumuşat; doğranmış sebze ve suyu ekle, patatesler yumuşayana kadar pişir.</p><p><em>Alerjen: Belirtilen malzemelerde yaygın alerjen notu yok; kişisel alerjileri kontrol edin.</em></p><h3>Yoğurtlu patates</h3><p><strong>Malzemeler:</strong> 3 patates, 4 yemek kaşığı yoğurt, 1 diş sarımsak</p><p><strong>Hazırlanışı:</strong> Patatesleri haşla, ılıt, sarımsaklı yoğurtla karıştır.</p><p><em>Alerjen: Süt</em></p>",
-      "saklama": "<h3>Nasıl saklanmalı?</h3><p>Serin, karanlık, havadar yerde sakla; güneşten uzak tut. Belirgin yeşillenmiş, acılaşmış veya yoğun filizlenmiş patatesleri tüketme.</p><h3>İsrafı önle</h3><p>Sağlam fazla patatesleri haşlayıp yemeklerde kullan; bozulmuş veya yeşillenmiş olanları kurtarmaya çalışma.</p><p><em>Ürünleri hazırlamadan önce akan içilebilir suyla yıka; sabun veya deterjan kullanma.</em></p>"
-    }
+    "alanlar": {
+      "yetisme": "",
+      "mevsimsellik": "",
+      "cografi_yorum": "",
+      "besinsel": "",
+      "saklama": "",
+      "israf": ""
+    },
+    "tarifler": [],
+    "ekler": {}
   },
   {
     "slug": "sogan",
