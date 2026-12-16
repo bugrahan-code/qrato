@@ -3,6 +3,10 @@ import { useParams } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Mousewheel } from "swiper/modules";
 import urunler from "../../data/urunler.json";
+import kayitlar from "../../data/kayitlar.json";
+import { urunIstatistik } from "../../utils/stats";
+import { TABS } from "../../utils/tabs";
+import TabContent from "../../components/card/TabContent";
 import MediaLightbox from "../../components/card/MediaLightbox";
 
 export default function CardPage() {
@@ -22,8 +26,9 @@ export default function CardPage() {
   }
 
   const media = card.media ?? [];
-  const tabs = card.tabs ?? [];
+  const tabs = TABS;
   const tab = tabs[activeTab] ?? tabs[0];
+  const stats = urunIstatistik(kayitlar, card.slug);
 
   const multiple = media.length > 1;
 
@@ -173,7 +178,7 @@ export default function CardPage() {
         )}
 
         {/* İçerik */}
-        {tab?.content ? (
+        {tab ? (
           <div
             onClick={(e) => {
               const target = e.target;
@@ -203,8 +208,9 @@ export default function CardPage() {
                          prose-li:text-slate-700 prose-li:my-1
                          prose-img:rounded-2xl prose-img:my-6 prose-img:cursor-zoom-in
                          prose-strong:text-slate-900"
-              dangerouslySetInnerHTML={{ __html: tab.content }}
-            />
+            >
+              <TabContent tabId={tab.id} urun={card} stats={stats} />
+            </div>
           </div>
         ) : (
           <p className="text-slate-500 italic">
