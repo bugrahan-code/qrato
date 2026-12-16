@@ -16,7 +16,6 @@ export default function CardPage() {
   const card = urunler.find((u) => u.slug === slug);
   const [lightboxData, setLightboxData] = useState(null);
   const [activeTab, setActiveTab] = useState(0);
-  const [activeSlide, setActiveSlide] = useState(0);
 
   if (!card) {
     return (
@@ -113,22 +112,6 @@ export default function CardPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Sayfanın sol ve sağ kenarında, o anki görselin bulanık rengi (geniş ekranlarda) */}
-      {media[activeSlide]?.type === "image" &&
-        ["left-0 [mask-image:linear-gradient(to_right,black,transparent)]", "right-0 [mask-image:linear-gradient(to_left,black,transparent)]"].map((yan) => (
-          <div
-            key={yan}
-            aria-hidden="true"
-            className={"hidden lg:block fixed inset-y-0 w-[11vw] max-w-48 overflow-hidden pointer-events-none " + yan}
-          >
-            <img
-              src={media[activeSlide].url}
-              alt=""
-              className="h-full w-full object-cover scale-125 blur-3xl opacity-60 transition-opacity duration-500"
-            />
-          </div>
-        ))}
-
       {/* Başlık: ekran boyunca, paletin açık tonlarından banner üzerinde */}
       <header className="relative overflow-hidden">
         <Banner />
@@ -153,7 +136,6 @@ export default function CardPage() {
                 <Swiper
                   modules={[Pagination, Mousewheel]}
                   pagination={{ clickable: true }}
-                  onSlideChange={(sw) => setActiveSlide(sw.activeIndex)}
                   mousewheel={{
                     forceToAxis: true,
                     releaseOnEdges: true,
