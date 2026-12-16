@@ -8,7 +8,7 @@ import {
   uploadMediaFile,
   detectMediaType,
   normalizeMediaUrl,
-} from "../../services/cardService";
+} from "../../services/media";
 import { Video } from "../../utils/VideoExtension";
 import { ImageAlign } from "../../utils/ImageAlign";
 import { IframeEmbed } from "../../utils/IframeEmbed";

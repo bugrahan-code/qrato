@@ -1,23 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import {
   uploadMediaFile,
-  deleteCardMedia,
-  updateCardMedia,
   toYouTubeEmbed,
   detectMediaType,
-} from "../../services/cardService";
+} from "../../services/media";
 
 export default function MediaManager({
   existingMedia = [],
   stagedMedia = [],
   setStagedMedia,
   onExistingDeleted,
-  onExistingOrderChanged,
+  onExistingChange,
 }) {
   const fileInputRef = useRef(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
-  const [savingId, setSavingId] = useState(null);
+  const savingId = null;
   const [localCaptions, setLocalCaptions] = useState({});
 
   const [showUrlInput, setShowUrlInput] = useState(false);
@@ -104,12 +102,9 @@ export default function MediaManager({
   }
 
   // ============ MEVCUT MEDYA SIRALAMA ============
-  async function moveExisting(index, direction) {
+  function moveExisting(index, direction) {
     const newIndex = direction === "up" ? index - 1 : index + 1;
     if (newIndex < 0 || newIndex >= orderedExisting.length) return;
-
-    const item = orderedExisting[index];
-    const swapWith = orderedExisting[newIndex];
 
     // Local state güncelle (anlık görsel)
     const newArr = [...orderedExisting];
@@ -117,33 +112,17 @@ export default function MediaManager({
     const updated = newArr.map((m, i) => ({ ...m, position: i }));
     setOrderedExisting(updated);
 
-    // Supabase'e kaydet — her ikisini de yeni index'e göre güncelle
-    try {
-      await updateCardMedia(item.id, { position: newIndex });
-      await updateCardMedia(swapWith.id, { position: index });
-      onExistingOrderChanged?.();
-    } catch (err) {
-      alert("Sıra kaydedilemedi: " + err.message);
-      // Hata olursa eski haline döndür
-      setOrderedExisting(
-        [...existingMedia].sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
-      );
-    }
+    // Değişiklik forma yazılır; "Kaydet" ile GitHub'a gider
+    onExistingChange?.(updated);
   }
 
   function removeStaged(index) {
     setStagedMedia((prev) => prev.filter((_, i) => i !== index));
   }
 
-  async function removeExisting(media) {
+  function removeExisting(media) {
     if (!window.confirm("Bu medyayı silmek istediğine emin misin?")) return;
-
-    try {
-      await deleteCardMedia(media.id, media.url);
-      onExistingDeleted?.(media.id);
-    } catch (err) {
-      alert("Silinemedi: " + err.message);
-    }
+    onExistingDeleted?.(media.id);
   }
 
   function updateStagedCaption(index, caption) {
@@ -156,7 +135,7 @@ export default function MediaManager({
     setLocalCaptions((prev) => ({ ...prev, [mediaId]: caption }));
   }
 
-  async function saveExistingCaption(media) {
+  function saveExistingCaption(media) {
     const newCaption = localCaptions[media.id];
     if (newCaption === undefined) return;
     if (newCaption === (media.caption ?? "")) {
@@ -168,21 +147,16 @@ export default function MediaManager({
       return;
     }
 
-    setSavingId(media.id);
-    try {
-      await updateCardMedia(media.id, {
-        caption: newCaption.trim() || null,
-      });
-      setLocalCaptions((prev) => {
-        const copy = { ...prev };
-        delete copy[media.id];
-        return copy;
-      });
-    } catch (err) {
-      alert("Alt yazı kaydedilemedi: " + err.message);
-    } finally {
-      setSavingId(null);
-    }
+    onExistingChange?.(
+      orderedExisting.map((m) =>
+        m.id === media.id ? { ...m, caption: newCaption.trim() || null } : m
+      )
+    );
+    setLocalCaptions((prev) => {
+      const copy = { ...prev };
+      delete copy[media.id];
+      return copy;
+    });
   }
 
   return (
