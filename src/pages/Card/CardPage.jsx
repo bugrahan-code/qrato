@@ -7,6 +7,7 @@ import kayitlar from "../../data/kayitlar.json";
 import { urunIstatistik } from "../../utils/stats";
 import { TABS } from "../../utils/tabs";
 import TabContent from "../../components/card/TabContent";
+import Banner from "../../components/card/Banner";
 import { PROSE, tabClass } from "../../utils/ui";
 import MediaLightbox from "../../components/card/MediaLightbox";
 
@@ -27,7 +28,6 @@ export default function CardPage() {
   }
 
   const media = card.media ?? [];
-  const kapak = media.find((m) => m.type === "image");
   const tabs = TABS;
   const tab = tabs[activeTab] ?? tabs[0];
   const stats = urunIstatistik(kayitlar, card.slug);
@@ -112,19 +112,9 @@ export default function CardPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Başlık: ekran boyunca, ürün fotoğrafının bulanık ve saydam hâli üzerinde */}
+      {/* Başlık: ekran boyunca, paletin açık tonlarından banner üzerinde */}
       <header className="relative overflow-hidden">
-        <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" aria-hidden="true">
-        {kapak && (
-            <img
-              src={kapak.url}
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover scale-125 blur-2xl opacity-90"
-            />
-          )}
-          <div className="absolute inset-0 bg-white/35" />
-        </div>
+        <Banner />
         <div className="relative max-w-2xl mx-auto px-6 pt-16 pb-12 sm:pt-20 sm:pb-14">
           <h1
             className="text-[clamp(3.75rem,14vw,8rem)] font-normal text-gece leading-[0.95] tracking-tight"

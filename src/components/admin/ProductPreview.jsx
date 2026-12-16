@@ -1,5 +1,6 @@
 // Düzenleme sırasında ürün sayfasının canlı önizlemesi (telefon görünümü)
 import TabContent from "../card/TabContent";
+import Banner from "../card/Banner";
 import { TABS } from "../../utils/tabs";
 import { PROSE, tabClass } from "../../utils/ui";
 
@@ -15,10 +16,7 @@ export default function ProductPreview({ urun, stats, activeTab, onTabChange }) 
       </div>
       <div className="px-5 pt-6 pb-8 max-h-[calc(100vh-8rem)] overflow-y-auto">
         <div className="relative overflow-hidden -mx-5 -mt-6 mb-5">
-          <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" aria-hidden="true">
-            {kapak && <img src={kapak.url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover scale-125 blur-2xl opacity-90" />}
-          <div className="absolute inset-0 bg-white/35" />
-          </div>
+          <Banner />
           <h1 className="relative px-5 pt-10 pb-8 text-6xl font-normal text-gece leading-[0.95] tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
             {urun.name || "Ürün adı"}
           </h1>
