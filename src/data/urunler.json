@@ -1,0 +1,322 @@
+[
+  {
+    "slug": "biber",
+    "name": "Biber",
+    "media": [],
+    "tabs": [
+      {
+        "id": "cografyasi",
+        "title": "Coğrafyası",
+        "content": "<h3>Yetişme koşulları</h3><p>Sıcağı seven, dona hassas bir sebzedir. Güneşli, iyi drene olan topraklar ve düzenli su gelişimini destekler.</p><h3>Mevsimsellik</h3><p>Açık tarla üretimi genellikle sıcak aylarda; örtü altı üretimi serin aylarda da sürdürülebilir.</p><h3>Neden Antalya?</h3><p>Antalya’nın ılıman kıyı koşulları ve örtü altı üretim altyapısı, saha kayıtlarındaki yoğunlaşmayı anlamak için önemlidir. Etiketten sera üretimi olduğu çıkarılamaz.</p><p>Araştırmamızda baskın menşe: <strong>Antalya</strong> (%94,4). İstanbul'a ortalama temsili uzaklık: <strong>563 km</strong>.</p>"
+      },
+      {
+        "id": "arastirmamiz",
+        "title": "Araştırmamız",
+        "content": "<p>Kasım 2026'da 8 markette 36 etiket kaydında 3 farklı menşe gözlendi.</p><ul><li>Etiket kaydı: <strong>36</strong></li><li>Farklı menşe: <strong>3</strong></li><li>Yoğunlaşma indeksi (HHI): <strong>0,894</strong></li><li>Ortalama yurt içi temsili uzaklık: <strong>563 km</strong></li></ul><h3>Menşe dağılımı</h3><ul><li><strong>Antalya</strong> — 34 kayıt (%94,4)</li><li><strong>Bursa</strong> — 1 kayıt (%2,8)</li><li><strong>Ankara</strong> — 1 kayıt (%2,8)</li></ul><h3>Üretim yöntemi</h3><ul><li>Geleneksel tarım — 36 kayıt</li></ul><h3>Gözlenen çeşitler</h3><p>Çarliston (8), Kapya (7), Sivri (7), Dolma (7), Köy Biberi (6), Kıl Sivri Biber (1)</p><p><em>HHI 1'e yaklaştıkça kayıtlar tek bir menşede toplanır. Etiket sayısı satış miktarı değildir.</em></p>"
+      },
+      {
+        "id": "faydalari",
+        "title": "Faydaları",
+        "content": "<h3>Besinsel özellikleri</h3><p>C vitamini, lif ve çeşidine göre karotenoidler içerir. C vitamini normal bağışıklık işlevine katkıda bulunur.</p><p><em>Kaynak: TürKomp ve Sağlık Bakanlığı. Genel beslenme bilgisidir; tedavi önerisi değildir.</em></p>"
+      },
+      {
+        "id": "tarifler",
+        "title": "Tarifler",
+        "content": "<h3>Menemen</h3><p><strong>Malzemeler:</strong> 2 biber, 2 domates, 2 yumurta, 1 yemek kaşığı zeytinyağı</p><p><strong>Hazırlanışı:</strong> Biberi doğrayıp yağda yumuşat, domatesi ekle; yumurtaları kırıp tamamen pişir.</p><p><em>Alerjen: Yumurta</em></p><h3>Yoğurtlu biber</h3><p><strong>Malzemeler:</strong> 3 biber, 4 yemek kaşığı yoğurt, 1 diş sarımsak</p><p><strong>Hazırlanışı:</strong> Biberleri az yağla pişir, ılıtıp sarımsaklı yoğurtla karıştır.</p><p><em>Alerjen: Süt</em></p><h3>Köz biber salatası</h3><p><strong>Malzemeler:</strong> 3 biber, 1 yemek kaşığı zeytinyağı, yarım limon</p><p><strong>Hazırlanışı:</strong> Biberleri fırında yumuşat, doğra; limon ve yağla karıştır.</p><p><em>Alerjen: Belirtilen malzemelerde yaygın alerjen notu yok; kişisel alerjileri kontrol edin.</em></p>"
+      },
+      {
+        "id": "saklama",
+        "title": "Saklama",
+        "content": "<h3>Nasıl saklanmalı?</h3><p>Bütün biberleri kuru halde buzdolabının sebzeliğinde sakla. Kullanımdan önce yıka.</p><h3>İsrafı önle</h3><p>Bozulmamış yumuşamış biberleri doğrayıp pişir veya uygun şekilde dondur; küflü olanları at.</p><p><em>Ürünleri hazırlamadan önce akan içilebilir suyla yıka; sabun veya deterjan kullanma.</em></p>"
+      }
+    ]
+  },
+  {
+    "slug": "domates",
+    "name": "Domates",
+    "media": [],
+    "tabs": [
+      {
+        "id": "cografyasi",
+        "title": "Coğrafyası",
+        "content": "<h3>Yetişme koşulları</h3><p>Sıcaklık ve ışık isteği yüksek, dona duyarlı bir bitkidir. İyi drene olan toprak ve dengeli sulama önemlidir.</p><h3>Mevsimsellik</h3><p>Açık tarla domatesi çoğunlukla yaz ve sonbaharda; serada farklı dönemlerde yetiştirilebilir.</p><h3>Neden Antalya?</h3><p>Antalya’nın sera altyapısı ve farklı bölgelerdeki açık tarla üretimi, gözlenen kaynak çeşitliliği için olası açıklamalardır.</p><p>Araştırmamızda baskın menşe: <strong>Antalya</strong> (%41,4). İstanbul'a ortalama temsili uzaklık: <strong>469 km</strong>.</p>"
+      },
+      {
+        "id": "arastirmamiz",
+        "title": "Araştırmamız",
+        "content": "<p>Kasım 2026'da 8 markette 29 etiket kaydında 11 farklı menşe gözlendi.</p><ul><li>Etiket kaydı: <strong>29</strong></li><li>Farklı menşe: <strong>11</strong></li><li>Yoğunlaşma indeksi (HHI): <strong>0,222</strong></li><li>Ortalama yurt içi temsili uzaklık: <strong>469 km</strong></li></ul><h3>Menşe dağılımı</h3><ul><li><strong>Antalya</strong> — 12 kayıt (%41,4)</li><li><strong>Afyonkarahisar</strong> — 4 kayıt (%13,8)</li><li><strong>Muğla</strong> — 4 kayıt (%13,8)</li><li><strong>Burdur</strong> — 2 kayıt (%6,9)</li><li><strong>Manisa</strong> — 1 kayıt (%3,4)</li><li><strong>Sakarya</strong> — 1 kayıt (%3,4)</li><li><strong>Mersin</strong> — 1 kayıt (%3,4)</li><li><strong>Denizli</strong> — 1 kayıt (%3,4)</li><li><strong>Uşak</strong> — 1 kayıt (%3,4)</li><li><strong>Çanakkale</strong> — 1 kayıt (%3,4)</li><li><strong>Eskişehir</strong> — 1 kayıt (%3,4)</li></ul><h3>Üretim yöntemi</h3><ul><li>Geleneksel tarım — 14 kayıt</li><li>İyi tarım — 15 kayıt</li></ul><h3>Gözlenen çeşitler</h3><p>Belirtilmemiş (11), Salkım (6), Kokteyl (6), Yerli (1), Cherry (1), Pembe (4)</p><p><em>HHI 1'e yaklaştıkça kayıtlar tek bir menşede toplanır. Etiket sayısı satış miktarı değildir.</em></p>"
+      },
+      {
+        "id": "faydalari",
+        "title": "Faydaları",
+        "content": "<h3>Besinsel özellikleri</h3><p>C vitamini, lif ve kırmızı çeşitlerde likopen gibi karotenoidler içerir.</p><p><em>Kaynak: TürKomp ve Sağlık Bakanlığı. Genel beslenme bilgisidir; tedavi önerisi değildir.</em></p>"
+      },
+      {
+        "id": "tarifler",
+        "title": "Tarifler",
+        "content": "<h3>Domates çorbası</h3><p><strong>Malzemeler:</strong> 4 domates, 1 küçük soğan, 1 yemek kaşığı yağ, 2 su bardağı su</p><p><strong>Hazırlanışı:</strong> Soğanı yağda yumuşat, domates ve suyu ekleyip pişir; blenderdan geçir.</p><p><em>Alerjen: Belirtilen malzemelerde yaygın alerjen notu yok; kişisel alerjileri kontrol edin.</em></p><h3>Domatesli bulgur pilavı</h3><p><strong>Malzemeler:</strong> 1 su bardağı bulgur, 2 domates, 1 soğan, su</p><p><strong>Hazırlanışı:</strong> Soğanı ve domatesi pişir, bulguru ekle; suyunu çekene kadar kısık ateşte pişir.</p><p><em>Alerjen: Glüten</em></p><h3>Çoban salatası</h3><p><strong>Malzemeler:</strong> 2 domates, 1 salatalık, 1 biber, limon, zeytinyağı</p><p><strong>Hazırlanışı:</strong> Sebzeleri yıka ve doğra; limon ve yağla karıştır.</p><p><em>Alerjen: Belirtilen malzemelerde yaygın alerjen notu yok; kişisel alerjileri kontrol edin.</em></p>"
+      },
+      {
+        "id": "saklama",
+        "title": "Saklama",
+        "content": "<h3>Nasıl saklanmalı?</h3><p>Olgunlaşmamış domatesi oda sıcaklığında, olgun domatesi daha uzun saklamak için buzdolabında tut; kesilmiş olanı hemen soğut.</p><h3>İsrafı önle</h3><p>Bozulmamış olgun domatesleri sos veya çorba yaparak değerlendir.</p><p><em>Ürünleri hazırlamadan önce akan içilebilir suyla yıka; sabun veya deterjan kullanma.</em></p>"
+      }
+    ]
+  },
+  {
+    "slug": "patates",
+    "name": "Patates",
+    "media": [],
+    "tabs": [
+      {
+        "id": "cografyasi",
+        "title": "Coğrafyası",
+        "content": "<h3>Yetişme koşulları</h3><p>Serin-ılıman koşullarda yumru gelişimi desteklenir. Gevşek, geçirgen toprak ve yeterli su önemlidir.</p><h3>Mevsimsellik</h3><p>Yöre ve ekim dönemine göre ilkbahardan sonbahara hasat yapılabilir; uygun depolama satış dönemini uzatır.</p><h3>Neden Kayseri, Nevşehir?</h3><p>Kayseri ve Nevşehir’in iç kesimlerdeki tarla üretimi, gözlenen menşe dağılışıyla birlikte incelenebilir.</p><p>Araştırmamızda baskın menşe: <strong>Kayseri, Nevşehir</strong> (%33,3). İstanbul'a ortalama temsili uzaklık: <strong>600 km</strong>.</p>"
+      },
+      {
+        "id": "arastirmamiz",
+        "title": "Araştırmamız",
+        "content": "<p>Kasım 2026'da 8 markette 9 etiket kaydında 5 farklı menşe gözlendi.</p><ul><li>Etiket kaydı: <strong>9</strong></li><li>Farklı menşe: <strong>5</strong></li><li>Yoğunlaşma indeksi (HHI): <strong>0,259</strong></li><li>Ortalama yurt içi temsili uzaklık: <strong>600 km</strong></li></ul><h3>Menşe dağılımı</h3><ul><li><strong>Kayseri</strong> — 3 kayıt (%33,3)</li><li><strong>Nevşehir</strong> — 3 kayıt (%33,3)</li><li><strong>İzmir</strong> — 1 kayıt (%11,1)</li><li><strong>Niğde</strong> — 1 kayıt (%11,1)</li><li><strong>Aksaray</strong> — 1 kayıt (%11,1)</li></ul><h3>Üretim yöntemi</h3><ul><li>İyi tarım — 5 kayıt</li><li>Geleneksel tarım — 4 kayıt</li></ul><h3>Gözlenen çeşitler</h3><p>Belirtilmemiş (8), Kızartmalık (1)</p><p><em>HHI 1'e yaklaştıkça kayıtlar tek bir menşede toplanır. Etiket sayısı satış miktarı değildir.</em></p>"
+      },
+      {
+        "id": "faydalari",
+        "title": "Faydaları",
+        "content": "<h3>Besinsel özellikleri</h3><p>Nişasta, potasyum ve C vitamini içerir. Pişirme yöntemi besin ve enerji içeriğini etkiler.</p><p><em>Kaynak: TürKomp ve Sağlık Bakanlığı. Genel beslenme bilgisidir; tedavi önerisi değildir.</em></p>"
+      },
+      {
+        "id": "tarifler",
+        "title": "Tarifler",
+        "content": "<h3>Fırın patates</h3><p><strong>Malzemeler:</strong> 3 patates, 1 yemek kaşığı zeytinyağı, kekik</p><p><strong>Hazırlanışı:</strong> Patatesi yıka ve dilimle, yağla harmanla; 200°C fırında içi yumuşayana kadar pişir.</p><p><em>Alerjen: Belirtilen malzemelerde yaygın alerjen notu yok; kişisel alerjileri kontrol edin.</em></p><h3>Patatesli sebze yemeği</h3><p><strong>Malzemeler:</strong> 2 patates, 1 havuç, 1 soğan, 1 domates</p><p><strong>Hazırlanışı:</strong> Soğanı yumuşat; doğranmış sebze ve suyu ekle, patatesler yumuşayana kadar pişir.</p><p><em>Alerjen: Belirtilen malzemelerde yaygın alerjen notu yok; kişisel alerjileri kontrol edin.</em></p><h3>Yoğurtlu patates</h3><p><strong>Malzemeler:</strong> 3 patates, 4 yemek kaşığı yoğurt, 1 diş sarımsak</p><p><strong>Hazırlanışı:</strong> Patatesleri haşla, ılıt, sarımsaklı yoğurtla karıştır.</p><p><em>Alerjen: Süt</em></p>"
+      },
+      {
+        "id": "saklama",
+        "title": "Saklama",
+        "content": "<h3>Nasıl saklanmalı?</h3><p>Serin, karanlık, havadar yerde sakla; güneşten uzak tut. Belirgin yeşillenmiş, acılaşmış veya yoğun filizlenmiş patatesleri tüketme.</p><h3>İsrafı önle</h3><p>Sağlam fazla patatesleri haşlayıp yemeklerde kullan; bozulmuş veya yeşillenmiş olanları kurtarmaya çalışma.</p><p><em>Ürünleri hazırlamadan önce akan içilebilir suyla yıka; sabun veya deterjan kullanma.</em></p>"
+      }
+    ]
+  },
+  {
+    "slug": "sogan",
+    "name": "Soğan",
+    "media": [],
+    "tabs": [
+      {
+        "id": "cografyasi",
+        "title": "Coğrafyası",
+        "content": "<h3>Yetişme koşulları</h3><p>Serin büyüme dönemi ve çeşitlere uygun gün uzunluğu baş oluşumunda önemlidir. Geçirgen toprak ve kontrollü sulama gerekir.</p><h3>Mevsimsellik</h3><p>Kuru soğan hasadı çoğunlukla yaz ve sonbahardadır; depolama yılın başka dönemlerinde satışa olanak verir.</p><h3>Neden Eskişehir?</h3><p>Eskişehir ve diğer iç kesimlerdeki tarla üretimi ile depolama ve dağıtım olanakları örneklemdeki çeşitli menşelerin yorumlanmasına yardımcı olabilir.</p><p>Araştırmamızda baskın menşe: <strong>Eskişehir</strong> (%29,4). İstanbul'a ortalama temsili uzaklık: <strong>387 km</strong>.</p>"
+      },
+      {
+        "id": "arastirmamiz",
+        "title": "Araştırmamız",
+        "content": "<p>Kasım 2026'da 8 markette 17 etiket kaydında 7 farklı menşe gözlendi.</p><ul><li>Etiket kaydı: <strong>17</strong></li><li>Farklı menşe: <strong>7</strong></li><li>Yoğunlaşma indeksi (HHI): <strong>0,183</strong></li><li>Ortalama yurt içi temsili uzaklık: <strong>387 km</strong></li></ul><h3>Menşe dağılımı</h3><ul><li><strong>Eskişehir</strong> — 5 kayıt (%29,4)</li><li><strong>Bursa</strong> — 3 kayıt (%17,6)</li><li><strong>Ankara</strong> — 3 kayıt (%17,6)</li><li><strong>Adana</strong> — 2 kayıt (%11,8)</li><li><strong>Konya</strong> — 2 kayıt (%11,8)</li><li><strong>Çorum</strong> — 1 kayıt (%5,9)</li><li><strong>Amasya</strong> — 1 kayıt (%5,9)</li></ul><h3>Üretim yöntemi</h3><ul><li>İyi tarım — 9 kayıt</li><li>Geleneksel tarım — 6 kayıt</li><li>Organik tarım — 2 kayıt</li></ul><h3>Gözlenen çeşitler</h3><p>Mor (4), Kuru (10), Arpacık (1), Taze Demet (1), Gümüş(Beyaz) (1)</p><p><em>HHI 1'e yaklaştıkça kayıtlar tek bir menşede toplanır. Etiket sayısı satış miktarı değildir.</em></p>"
+      },
+      {
+        "id": "faydalari",
+        "title": "Faydaları",
+        "content": "<h3>Besinsel özellikleri</h3><p>Lif ve çeşitli bitkisel bileşikler içerir. Yemeklerde tat ve aroma sağlar.</p><p><em>Kaynak: TürKomp ve Sağlık Bakanlığı. Genel beslenme bilgisidir; tedavi önerisi değildir.</em></p>"
+      },
+      {
+        "id": "tarifler",
+        "title": "Tarifler",
+        "content": "<h3>Soğan çorbası</h3><p><strong>Malzemeler:</strong> 3 soğan, 1 yemek kaşığı yağ, 3 su bardağı su veya sebze suyu</p><p><strong>Hazırlanışı:</strong> Soğanı ince doğra, kısık ateşte yumuşat; su ekleyip kaynat.</p><p><em>Alerjen: Belirtilen malzemelerde yaygın alerjen notu yok; kişisel alerjileri kontrol edin.</em></p><h3>Sumaklı soğan salatası</h3><p><strong>Malzemeler:</strong> 1 mor soğan, sumak, maydanoz, limon</p><p><strong>Hazırlanışı:</strong> Soğanı ince doğra, sumak ve limonla karıştır; maydanoz ekle.</p><p><em>Alerjen: Belirtilen malzemelerde yaygın alerjen notu yok; kişisel alerjileri kontrol edin.</em></p><h3>Fırın soğan</h3><p><strong>Malzemeler:</strong> 3 küçük soğan, 1 yemek kaşığı zeytinyağı, kekik</p><p><strong>Hazırlanışı:</strong> Soğanları ikiye kes, yağ ve kekik ekle; 190°C fırında yumuşayana kadar pişir.</p><p><em>Alerjen: Belirtilen malzemelerde yaygın alerjen notu yok; kişisel alerjileri kontrol edin.</em></p>"
+      },
+      {
+        "id": "saklama",
+        "title": "Saklama",
+        "content": "<h3>Nasıl saklanmalı?</h3><p>Kuru soğanı karanlık, kuru ve havadar yerde sakla; kesilmiş soğanı kapalı kapta buzdolabında tut.</p><h3>İsrafı önle</h3><p>Bozulmamış fazla soğanı yemeklik doğrayıp dondurabilir veya çorbada kullanabilirsin.</p><p><em>Ürünleri hazırlamadan önce akan içilebilir suyla yıka; sabun veya deterjan kullanma.</em></p>"
+      }
+    ]
+  },
+  {
+    "slug": "sarimsak",
+    "name": "Sarımsak",
+    "media": [],
+    "tabs": [
+      {
+        "id": "cografyasi",
+        "title": "Coğrafyası",
+        "content": "<h3>Yetişme koşulları</h3><p>Serin başlangıç koşulları ve baş gelişimi sırasında uygun sıcaklık ister. Geçirgen toprak ve hasada yakın kuru koşullar önemlidir.</p><h3>Mevsimsellik</h3><p>Yöreye göre yaz döneminde hasat edilir; kurutma ve depolama satış süresini uzatır.</p><h3>Neden Kastamonu?</h3><p>Kastamonu örneklemde en sık görülen menşedir. İstanbul etiketli kayıtların gerçek üretim alanı ayrıca kontrol edilmelidir.</p><p>Araştırmamızda baskın menşe: <strong>Kastamonu</strong> (%37,5). İstanbul'a ortalama temsili uzaklık: <strong>478 km</strong>.</p>"
+      },
+      {
+        "id": "arastirmamiz",
+        "title": "Araştırmamız",
+        "content": "<p>Kasım 2026'da 8 markette 8 etiket kaydında 4 farklı menşe gözlendi.</p><ul><li>Etiket kaydı: <strong>8</strong></li><li>Farklı menşe: <strong>4</strong></li><li>Yoğunlaşma indeksi (HHI): <strong>0,281</strong></li><li>Ortalama yurt içi temsili uzaklık: <strong>478 km</strong></li></ul><h3>Menşe dağılımı</h3><ul><li><strong>Kastamonu</strong> — 3 kayıt (%37,5)</li><li><strong>İstanbul</strong> — 2 kayıt (%25,0)</li><li><strong>Gaziantep</strong> — 2 kayıt (%25,0)</li><li><strong>Adana</strong> — 1 kayıt (%12,5)</li></ul><h3>Üretim yöntemi</h3><ul><li>Geleneksel tarım — 5 kayıt</li><li>İyi tarım — 3 kayıt</li></ul><h3>Gözlenen çeşitler</h3><p>Kuru (8)</p><p><em>HHI 1'e yaklaştıkça kayıtlar tek bir menşede toplanır. Etiket sayısı satış miktarı değildir.</em></p>"
+      },
+      {
+        "id": "faydalari",
+        "title": "Faydaları",
+        "content": "<h3>Besinsel özellikleri</h3><p>Lif ve çeşitli kükürtlü bileşikler içerir; mutfakta aroma verici olarak kullanılır. Herhangi bir hastalığı tedavi ettiği ileri sürülmez.</p><p><em>Kaynak: TürKomp ve Sağlık Bakanlığı. Genel beslenme bilgisidir; tedavi önerisi değildir.</em></p>"
+      },
+      {
+        "id": "tarifler",
+        "title": "Tarifler",
+        "content": "<h3>Sarımsaklı yoğurt</h3><p><strong>Malzemeler:</strong> 1 kase yoğurt, 1 diş sarımsak</p><p><strong>Hazırlanışı:</strong> Sarımsağı ez, yoğurda karıştır; sebzelerle servis et.</p><p><em>Alerjen: Süt</em></p><h3>Fırında sarımsak</h3><p><strong>Malzemeler:</strong> 1 baş sarımsak, 1 çay kaşığı zeytinyağı</p><p><strong>Hazırlanışı:</strong> Başın üstünü kes, yağ ekle; 180°C fırında dişler yumuşayana kadar pişir ve hemen servis et.</p><p><em>Alerjen: Belirtilen malzemelerde yaygın alerjen notu yok; kişisel alerjileri kontrol edin.</em></p><h3>Sarımsaklı bulgur</h3><p><strong>Malzemeler:</strong> 1 su bardağı bulgur, 2 diş sarımsak, 1 domates, su</p><p><strong>Hazırlanışı:</strong> Sarımsağı ve domatesi kısa süre pişir, bulgur ve suyu ekle; suyunu çekene kadar pişir.</p><p><em>Alerjen: Glüten</em></p>"
+      },
+      {
+        "id": "saklama",
+        "title": "Saklama",
+        "content": "<h3>Nasıl saklanmalı?</h3><p>Bütün başları kuru, karanlık ve havadar yerde sakla. Evde hazırlanmış sarımsak-yağ karışımlarını oda sıcaklığında saklama.</p><h3>İsrafı önle</h3><p>Sağlam dişleri gerektiği kadar ayır; fazla doğranmış sarımsağı hemen kullan veya dondur.</p><p><em>Ürünleri hazırlamadan önce akan içilebilir suyla yıka; sabun veya deterjan kullanma.</em></p>"
+      }
+    ]
+  },
+  {
+    "slug": "havuc",
+    "name": "Havuç",
+    "media": [],
+    "tabs": [
+      {
+        "id": "cografyasi",
+        "title": "Coğrafyası",
+        "content": "<h3>Yetişme koşulları</h3><p>Serin koşulları seven bir kök sebzedir. Taşsız, gevşek ve derin toprak, kökün düzgün gelişmesini destekler.</p><h3>Mevsimsellik</h3><p>Ekim ve hasat dönemleri yöreye göre değişir; depolama ile farklı aylarda satışa sunulur.</p><h3>Neden Konya?</h3><p>Konya ve Ankara’nın tarımsal üretim alanları ile sulama ve uzmanlaşma birlikte incelenebilir. Konya’nın ulusal havuç üretimindeki payı raporda karşılaştırılmıştır.</p><p>Araştırmamızda baskın menşe: <strong>Konya</strong> (%62,5). İstanbul'a ortalama temsili uzaklık: <strong>453 km</strong>.</p>"
+      },
+      {
+        "id": "arastirmamiz",
+        "title": "Araştırmamız",
+        "content": "<p>Kasım 2026'da 8 markette 8 etiket kaydında 2 farklı menşe gözlendi.</p><ul><li>Etiket kaydı: <strong>8</strong></li><li>Farklı menşe: <strong>2</strong></li><li>Yoğunlaşma indeksi (HHI): <strong>0,531</strong></li><li>Ortalama yurt içi temsili uzaklık: <strong>453 km</strong></li></ul><h3>Menşe dağılımı</h3><ul><li><strong>Konya</strong> — 5 kayıt (%62,5)</li><li><strong>Ankara</strong> — 3 kayıt (%37,5)</li></ul><h3>Üretim yöntemi</h3><ul><li>Geleneksel tarım — 5 kayıt</li><li>İyi tarım — 3 kayıt</li></ul><h3>Gözlenen çeşitler</h3><p>Belirtilmemiş (5), Beypazarı (3)</p><p><em>HHI 1'e yaklaştıkça kayıtlar tek bir menşede toplanır. Etiket sayısı satış miktarı değildir.</em></p>"
+      },
+      {
+        "id": "faydalari",
+        "title": "Faydaları",
+        "content": "<h3>Besinsel özellikleri</h3><p>Turuncu havuç beta-karoten içerir; vücut beta-karotenin bir bölümünü A vitaminine dönüştürür. Ayrıca lif içerir.</p><p><em>Kaynak: TürKomp ve Sağlık Bakanlığı. Genel beslenme bilgisidir; tedavi önerisi değildir.</em></p>"
+      },
+      {
+        "id": "tarifler",
+        "title": "Tarifler",
+        "content": "<h3>Havuç tarator</h3><p><strong>Malzemeler:</strong> 2 havuç, 4 yemek kaşığı yoğurt, 1 diş sarımsak</p><p><strong>Hazırlanışı:</strong> Havucu rendele, az yağda yumuşat; soğuyunca yoğurt ve sarımsakla karıştır.</p><p><em>Alerjen: Süt</em></p><h3>Havuç çorbası</h3><p><strong>Malzemeler:</strong> 3 havuç, 1 patates, 1 soğan, su</p><p><strong>Hazırlanışı:</strong> Sebzeleri doğra, suda yumuşayana kadar pişir; blenderdan geçir.</p><p><em>Alerjen: Belirtilen malzemelerde yaygın alerjen notu yok; kişisel alerjileri kontrol edin.</em></p><h3>Fırın havuç</h3><p><strong>Malzemeler:</strong> 3 havuç, 1 yemek kaşığı zeytinyağı, kekik</p><p><strong>Hazırlanışı:</strong> Havuçları çubuk kes, yağ ve kekikle harmanla; 200°C fırında yumuşayana kadar pişir.</p><p><em>Alerjen: Belirtilen malzemelerde yaygın alerjen notu yok; kişisel alerjileri kontrol edin.</em></p>"
+      },
+      {
+        "id": "saklama",
+        "title": "Saklama",
+        "content": "<h3>Nasıl saklanmalı?</h3><p>Yaprakları varsa ayır, havucu buzdolabının sebzeliğinde sakla.</p><h3>İsrafı önle</h3><p>Bozulmamış yumuşamış havucu çorba veya sebze yemeğinde değerlendir.</p><p><em>Ürünleri hazırlamadan önce akan içilebilir suyla yıka; sabun veya deterjan kullanma.</em></p>"
+      }
+    ]
+  },
+  {
+    "slug": "limon",
+    "name": "Limon",
+    "media": [],
+    "tabs": [
+      {
+        "id": "cografyasi",
+        "title": "Coğrafyası",
+        "content": "<h3>Yetişme koşulları</h3><p>Turunçgil türüdür. Ilıman kışlar, uzun büyüme dönemi ve dona karşı korunma önemlidir; sulama ve drenaj da etkilidir.</p><h3>Mevsimsellik</h3><p>Çeşit ve yöreye göre farklı hasat dönemleri vardır; sonbahar ve kış önemli dönemlerdir.</p><h3>Neden Mersin, Adana?</h3><p>Adana ve Mersin’in ılıman kıyı ovaları turunçgil yetiştiriciliği için elverişli koşullar sunar.</p><p>Araştırmamızda baskın menşe: <strong>Mersin, Adana</strong> (%33,3). İstanbul'a ortalama temsili uzaklık: <strong>682 km</strong>.</p>"
+      },
+      {
+        "id": "arastirmamiz",
+        "title": "Araştırmamız",
+        "content": "<p>Kasım 2026'da 8 markette 9 etiket kaydında 5 farklı menşe gözlendi.</p><ul><li>Etiket kaydı: <strong>9</strong></li><li>Farklı menşe: <strong>5</strong></li><li>Yoğunlaşma indeksi (HHI): <strong>0,259</strong></li><li>Ortalama yurt içi temsili uzaklık: <strong>682 km</strong></li></ul><h3>Menşe dağılımı</h3><ul><li><strong>Mersin</strong> — 3 kayıt (%33,3)</li><li><strong>Adana</strong> — 3 kayıt (%33,3)</li><li><strong>Muğla</strong> — 1 kayıt (%11,1)</li><li><strong>Antalya</strong> — 1 kayıt (%11,1)</li><li><strong>Hatay</strong> — 1 kayıt (%11,1)</li></ul><h3>Üretim yöntemi</h3><ul><li>Geleneksel tarım — 5 kayıt</li><li>İyi tarım — 3 kayıt</li><li>Organik tarım — 1 kayıt</li></ul><h3>Gözlenen çeşitler</h3><p>Enterdonat (1), Mayer (4), Belirtilmemiş (3), Lemas (1)</p><p><em>HHI 1'e yaklaştıkça kayıtlar tek bir menşede toplanır. Etiket sayısı satış miktarı değildir.</em></p>"
+      },
+      {
+        "id": "faydalari",
+        "title": "Faydaları",
+        "content": "<h3>Besinsel özellikleri</h3><p>C vitamini içerir; bu vitamin bitkisel kaynaklı demirin emilimine katkıda bulunur.</p><p><em>Kaynak: TürKomp ve Sağlık Bakanlığı. Genel beslenme bilgisidir; tedavi önerisi değildir.</em></p>"
+      },
+      {
+        "id": "tarifler",
+        "title": "Tarifler",
+        "content": "<h3>Limonlu mercimek çorbası</h3><p><strong>Malzemeler:</strong> 1 su bardağı kırmızı mercimek, 1 soğan, 1 limon, su</p><p><strong>Hazırlanışı:</strong> Mercimek ve soğanı pişirip ez; servis ederken limon sık.</p><p><em>Alerjen: Belirtilen malzemelerde yaygın alerjen notu yok; kişisel alerjileri kontrol edin.</em></p><h3>Limonlu patates salatası</h3><p><strong>Malzemeler:</strong> 3 patates, yarım limon, maydanoz, zeytinyağı</p><p><strong>Hazırlanışı:</strong> Patatesleri haşla ve doğra; limon, yağ ve maydanozla karıştır.</p><p><em>Alerjen: Belirtilen malzemelerde yaygın alerjen notu yok; kişisel alerjileri kontrol edin.</em></p><h3>Ev tipi limonata</h3><p><strong>Malzemeler:</strong> 2 limon, 3 su bardağı su, isteğe göre az şeker</p><p><strong>Hazırlanışı:</strong> Yıkanmış limonların suyunu sık, suyla karıştır ve soğuk servis et.</p><p><em>Alerjen: Belirtilen malzemelerde yaygın alerjen notu yok; kişisel alerjileri kontrol edin.</em></p>"
+      },
+      {
+        "id": "saklama",
+        "title": "Saklama",
+        "content": "<h3>Nasıl saklanmalı?</h3><p>Bütün limonları buzdolabında, kesilmiş limonu kapalı kapta soğukta tut.</p><h3>İsrafı önle</h3><p>Bozulmamış fazla limonun suyunu porsiyonlayarak dondur; kabuğu kullanılacaksa önce iyice yıka ve kabuk kullanımına uygunluğunu kontrol et.</p><p><em>Ürünleri hazırlamadan önce akan içilebilir suyla yıka; sabun veya deterjan kullanma.</em></p>"
+      }
+    ]
+  },
+  {
+    "slug": "elma",
+    "name": "Elma",
+    "media": [],
+    "tabs": [
+      {
+        "id": "cografyasi",
+        "title": "Coğrafyası",
+        "content": "<h3>Yetişme koşulları</h3><p>Ilıman iklim meyvesidir; çeşitlere göre kış soğuklama ihtiyacı vardır. Derin, geçirgen topraklar ve uygun sulama önemlidir.</p><h3>Mevsimsellik</h3><p>Çeşide bağlı olarak yaz sonu ve sonbahar hasadı yaygındır; soğuk depolama satış dönemini uzatır.</p><h3>Neden Konya?</h3><p>Konya ve Karaman’ın karasal iklimi, elmanın soğuklama ihtiyacı ve bahçecilik altyapısı ile birlikte değerlendirilmelidir; depolama da menşe görünümünü etkileyebilir.</p><p>Araştırmamızda baskın menşe: <strong>Konya</strong> (%32,1). İstanbul'a ortalama temsili uzaklık: <strong>499 km</strong>.</p>"
+      },
+      {
+        "id": "arastirmamiz",
+        "title": "Araştırmamız",
+        "content": "<p>Kasım 2026'da 8 markette 28 etiket kaydında 10 farklı menşe gözlendi.</p><ul><li>Etiket kaydı: <strong>28</strong></li><li>Farklı menşe: <strong>10</strong></li><li>Yoğunlaşma indeksi (HHI): <strong>0,181</strong></li><li>Ortalama yurt içi temsili uzaklık: <strong>499 km</strong></li></ul><h3>Menşe dağılımı</h3><ul><li><strong>Konya</strong> — 9 kayıt (%32,1)</li><li><strong>Karaman</strong> — 6 kayıt (%21,4)</li><li><strong>Niğde</strong> — 3 kayıt (%10,7)</li><li><strong>Antalya</strong> — 2 kayıt (%7,1)</li><li><strong>Ankara</strong> — 2 kayıt (%7,1)</li><li><strong>Isparta</strong> — 2 kayıt (%7,1)</li><li><strong>Mersin</strong> — 1 kayıt (%3,6)</li><li><strong>Tekirdağ</strong> — 1 kayıt (%3,6)</li><li><strong>Kırklareli</strong> — 1 kayıt (%3,6)</li><li><strong>Balıkesir</strong> — 1 kayıt (%3,6)</li></ul><h3>Üretim yöntemi</h3><ul><li>İyi tarım — 15 kayıt</li><li>Geleneksel tarım — 13 kayıt</li></ul><h3>Gözlenen çeşitler</h3><p>Fuji (2), Amasya (4), Golden (5), Star Gurme (1), Granysmıth (5), Arap Kızı (1), Belirtilmemiş (2), Starking (5), Gala (3)</p><p><em>HHI 1'e yaklaştıkça kayıtlar tek bir menşede toplanır. Etiket sayısı satış miktarı değildir.</em></p>"
+      },
+      {
+        "id": "faydalari",
+        "title": "Faydaları",
+        "content": "<h3>Besinsel özellikleri</h3><p>Lif, doğal şekerler ve çeşitli mikro besinler içerir. Bütün meyve, suyuna kıyasla lif alımını destekler.</p><p><em>Kaynak: TürKomp ve Sağlık Bakanlığı. Genel beslenme bilgisidir; tedavi önerisi değildir.</em></p>"
+      },
+      {
+        "id": "tarifler",
+        "title": "Tarifler",
+        "content": "<h3>Tarçınlı fırın elma</h3><p><strong>Malzemeler:</strong> 2 elma, tarçın, 2 yemek kaşığı yulaf</p><p><strong>Hazırlanışı:</strong> Elmayı dilimle, tarçın ve yulaf ekle; 180°C fırında yumuşayana kadar pişir.</p><p><em>Alerjen: Yulaf (glüten bulaşı olabilir)</em></p><h3>Elma kompostosu</h3><p><strong>Malzemeler:</strong> 2 elma, 2 su bardağı su, tarçın</p><p><strong>Hazırlanışı:</strong> Elmayı doğra, suda yumuşayana kadar kaynat; ılıtıp servis et.</p><p><em>Alerjen: Belirtilen malzemelerde yaygın alerjen notu yok; kişisel alerjileri kontrol edin.</em></p><h3>Elmalı yoğurt kasesi</h3><p><strong>Malzemeler:</strong> 1 elma, 1 kase yoğurt, 2 yemek kaşığı yulaf</p><p><strong>Hazırlanışı:</strong> Elmayı rendele, yoğurt ve yulafla karıştır.</p><p><em>Alerjen: Süt; yulaf</em></p>"
+      },
+      {
+        "id": "saklama",
+        "title": "Saklama",
+        "content": "<h3>Nasıl saklanmalı?</h3><p>Bütün elmaları buzdolabında tut; kesilenleri kapalı kapta soğut.</p><h3>İsrafı önle</h3><p>Bozulmamış buruşmuş elmaları pişirerek komposto veya yulaflı tatlı yap.</p><p><em>Ürünleri hazırlamadan önce akan içilebilir suyla yıka; sabun veya deterjan kullanma.</em></p>"
+      }
+    ]
+  },
+  {
+    "slug": "mandalina",
+    "name": "Mandalina",
+    "media": [],
+    "tabs": [
+      {
+        "id": "cografyasi",
+        "title": "Coğrafyası",
+        "content": "<h3>Yetişme koşulları</h3><p>Ilıman kışlı turunçgil alanlarına uyumludur; don, su yönetimi ve toprak drenajı üretimi etkiler.</p><h3>Mevsimsellik</h3><p>Çoğu çeşit sonbahar ve kış döneminde hasat edilir; dönem çeşide göre değişir.</p><h3>Neden Hatay, Adana?</h3><p>Adana ve Hatay’ın Akdeniz iklimi ve narenciye bahçeleri, örneklemdeki dağılışın coğrafi bağlamıdır.</p><p>Araştırmamızda baskın menşe: <strong>Hatay, Adana</strong> (%33,3). İstanbul'a ortalama temsili uzaklık: <strong>664 km</strong>.</p>"
+      },
+      {
+        "id": "arastirmamiz",
+        "title": "Araştırmamız",
+        "content": "<p>Kasım 2026'da 8 markette 9 etiket kaydında 4 farklı menşe gözlendi.</p><ul><li>Etiket kaydı: <strong>9</strong></li><li>Farklı menşe: <strong>4</strong></li><li>Yoğunlaşma indeksi (HHI): <strong>0,284</strong></li><li>Ortalama yurt içi temsili uzaklık: <strong>664 km</strong></li></ul><h3>Menşe dağılımı</h3><ul><li><strong>Hatay</strong> — 3 kayıt (%33,3)</li><li><strong>Adana</strong> — 3 kayıt (%33,3)</li><li><strong>İzmir</strong> — 2 kayıt (%22,2)</li><li><strong>Antalya</strong> — 1 kayıt (%11,1)</li></ul><h3>Üretim yöntemi</h3><ul><li>Geleneksel tarım — 4 kayıt</li><li>İyi tarım — 5 kayıt</li></ul><h3>Gözlenen çeşitler</h3><p>Satsuma İzmir (1), İzmir (1), Belirtilmemiş (5), Satsuma (2)</p><p><em>HHI 1'e yaklaştıkça kayıtlar tek bir menşede toplanır. Etiket sayısı satış miktarı değildir.</em></p>"
+      },
+      {
+        "id": "faydalari",
+        "title": "Faydaları",
+        "content": "<h3>Besinsel özellikleri</h3><p>C vitamini, su ve lif içerir. Dilimleriyle tüketmek lif alımını destekler.</p><p><em>Kaynak: TürKomp ve Sağlık Bakanlığı. Genel beslenme bilgisidir; tedavi önerisi değildir.</em></p>"
+      },
+      {
+        "id": "tarifler",
+        "title": "Tarifler",
+        "content": "<h3>Mandalinalı salata</h3><p><strong>Malzemeler:</strong> 2 mandalina, yeşillik, 1 yemek kaşığı zeytinyağı</p><p><strong>Hazırlanışı:</strong> Yeşillikleri yıka, mandalina dilimleriyle karıştır ve yağ ekle.</p><p><em>Alerjen: Belirtilen malzemelerde yaygın alerjen notu yok; kişisel alerjileri kontrol edin.</em></p><h3>Mandalinalı yoğurt</h3><p><strong>Malzemeler:</strong> 2 mandalina, 1 kase yoğurt, 2 yemek kaşığı yulaf</p><p><strong>Hazırlanışı:</strong> Mandalinayı soy, dilimle ve yoğurtla karıştır; yulaf ekle.</p><p><em>Alerjen: Süt; yulaf</em></p><h3>Mandalina sosu</h3><p><strong>Malzemeler:</strong> 3 mandalina, 1 çay kaşığı nişasta</p><p><strong>Hazırlanışı:</strong> Mandalina suyunu nişastayla karıştırıp kısa süre pişir; soğutup yoğurt veya kekle kullan.</p><p><em>Alerjen: Belirtilen malzemelerde yaygın alerjen notu yok; kişisel alerjileri kontrol edin.</em></p>"
+      },
+      {
+        "id": "saklama",
+        "title": "Saklama",
+        "content": "<h3>Nasıl saklanmalı?</h3><p>Serin yerde kısa süre, daha uzun süre için buzdolabında sakla; soyulan meyveyi kapalı kapta soğut.</p><h3>İsrafı önle</h3><p>Bozulmamış fazla mandalinayı meyve salatasında veya sos yapımında kullan.</p><p><em>Ürünleri hazırlamadan önce akan içilebilir suyla yıka; sabun veya deterjan kullanma.</em></p>"
+      }
+    ]
+  },
+  {
+    "slug": "muz",
+    "name": "Muz",
+    "media": [],
+    "tabs": [
+      {
+        "id": "cografyasi",
+        "title": "Coğrafyası",
+        "content": "<h3>Yetişme koşulları</h3><p>Tropik kökenli, sıcaklık ve nem isteği yüksek, soğuğa hassas bir bitkidir. Türkiye’de kıyı mikroiklimleri ve seralar üretimi destekler.</p><h3>Mevsimsellik</h3><p>Uygun sıcaklık ve örtü altı koşullarında yılın farklı dönemlerinde hasat mümkündür.</p><h3>Neden Ekvator, Antalya, Mersin?</h3><p>Antalya ve Mersin’de kıyı koşulları ile örtü altı yetiştiriciliği önemlidir. Ekvator kayıtları küresel gıda bağlantısına örnektir; ülkedeki üretim noktası ve rota bilinmemektedir.</p><p>Araştırmamızda baskın menşe: <strong>Ekvator, Antalya, Mersin</strong> (%33,3). İstanbul'a ortalama temsili uzaklık: <strong>630 km</strong>.</p>"
+      },
+      {
+        "id": "arastirmamiz",
+        "title": "Araştırmamız",
+        "content": "<p>Kasım 2026'da 8 markette 9 etiket kaydında 3 farklı menşe gözlendi.</p><ul><li>Etiket kaydı: <strong>9</strong></li><li>Farklı menşe: <strong>3</strong></li><li>Yoğunlaşma indeksi (HHI): <strong>0,333</strong></li><li>Ortalama yurt içi temsili uzaklık: <strong>630 km</strong> (Ekvator kayıtları hariç)</li></ul><h3>Menşe dağılımı</h3><ul><li><strong>Ekvator</strong> — 3 kayıt (%33,3)</li><li><strong>Antalya</strong> — 3 kayıt (%33,3)</li><li><strong>Mersin</strong> — 3 kayıt (%33,3)</li></ul><h3>Üretim yöntemi</h3><ul><li>Geleneksel tarım — 5 kayıt</li><li>İyi tarım — 3 kayıt</li><li>Organik tarım — 1 kayıt</li></ul><h3>Gözlenen çeşitler</h3><p>İthal (3), Yerli Anamur (5), Belirtilmemiş (1)</p><p><em>HHI 1'e yaklaştıkça kayıtlar tek bir menşede toplanır. Etiket sayısı satış miktarı değildir.</em></p>"
+      },
+      {
+        "id": "faydalari",
+        "title": "Faydaları",
+        "content": "<h3>Besinsel özellikleri</h3><p>Karbonhidrat, potasyum ve lif içerir. Potasyum normal kas ve sinir işlevlerini destekler.</p><p><em>Kaynak: TürKomp ve Sağlık Bakanlığı. Genel beslenme bilgisidir; tedavi önerisi değildir.</em></p>"
+      },
+      {
+        "id": "tarifler",
+        "title": "Tarifler",
+        "content": "<h3>Muzlu yulaf pankek</h3><p><strong>Malzemeler:</strong> 1 olgun muz, 1 yumurta, 3 yemek kaşığı yulaf</p><p><strong>Hazırlanışı:</strong> Muzu ez, yumurta ve yulafla karıştır; tavada iki yüzünü tamamen pişir.</p><p><em>Alerjen: Yumurta; yulaf</em></p><h3>Muzlu yoğurt</h3><p><strong>Malzemeler:</strong> 1 muz, 1 kase yoğurt, tarçın</p><p><strong>Hazırlanışı:</strong> Muzu dilimle, yoğurtla karıştır; tarçın ekle.</p><p><em>Alerjen: Süt</em></p><h3>Dondurulmuş muz tatlısı</h3><p><strong>Malzemeler:</strong> 2 olgun muz, 1 yemek kaşığı yoğurt (isteğe bağlı)</p><p><strong>Hazırlanışı:</strong> Soyulmuş dilimleri dondur, blenderdan geçirip hemen servis et.</p><p><em>Alerjen: Yoğurt kullanılırsa süt</em></p>"
+      },
+      {
+        "id": "saklama",
+        "title": "Saklama",
+        "content": "<h3>Nasıl saklanmalı?</h3><p>Olgunlaşana kadar oda sıcaklığında sakla. Olgun muzun kabuğu soğukta kararabilir; kesilmiş muz soğukta tutulmalıdır.</p><h3>İsrafı önle</h3><p>Bozulmamış benekli olgun muzu soyup dondur veya yulaflı pankek yap.</p><p><em>Ürünleri hazırlamadan önce akan içilebilir suyla yıka; sabun veya deterjan kullanma.</em></p>"
+      }
+    ]
+  }
+]

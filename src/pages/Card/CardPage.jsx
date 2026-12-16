@@ -1,40 +1,29 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Mousewheel } from "swiper/modules";
-import { useCard } from "../../hooks/useCard";
+import urunler from "../../data/urunler.json";
 import MediaLightbox from "../../components/card/MediaLightbox";
 
 export default function CardPage() {
   const { slug } = useParams();
-  const { card, media, loading, error } = useCard(slug);
+  const card = urunler.find((u) => u.slug === slug);
   const [lightboxData, setLightboxData] = useState(null);
+  const [activeTab, setActiveTab] = useState(0);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-slate-500">Yükleniyor...</p>
-      </div>
-    );
-  }
-
-  if (error) {
+  if (!card) {
     return (
       <div className="min-h-screen">
         <div className="max-w-2xl mx-auto px-6 py-12">
-          <Link
-            to="/"
-            className="text-sm text-slate-500 hover:text-slate-900 transition-colors"
-          >
-            ← Geri
-          </Link>
-          <p className="mt-8 text-red-600">{error}</p>
+          <p className="text-slate-500">İçerik bulunamadı.</p>
         </div>
       </div>
     );
   }
 
-  if (!card) return null;
+  const media = card.media ?? [];
+  const tabs = card.tabs ?? [];
+  const tab = tabs[activeTab] ?? tabs[0];
 
   const multiple = media.length > 1;
 
@@ -116,18 +105,6 @@ export default function CardPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Üst bar */}
-      <div className="sticky top-0 z-30 bg-white/70 backdrop-blur-md border-b border-slate-200/60">
-        <div className="max-w-2xl mx-auto px-6 py-3">
-          <Link
-            to="/"
-            className="text-sm text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1"
-          >
-            ← Geri
-          </Link>
-        </div>
-      </div>
-
       <article className="max-w-2xl mx-auto px-6 pt-10 pb-24">
         {/* Başlık */}
         <header className="mb-8">
@@ -172,8 +149,31 @@ export default function CardPage() {
           </div>
         )}
 
+        {/* Sekmeler */}
+        {tabs.length > 0 && (
+          <div role="tablist" className="mb-8 flex gap-2 overflow-x-auto pb-1">
+            {tabs.map((t, i) => (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={i === activeTab}
+                onClick={() => setActiveTab(i)}
+                className={
+                  "shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors " +
+                  (i === activeTab
+                    ? "bg-slate-900 text-white shadow-md shadow-slate-400/30"
+                    : "bg-white/70 text-slate-700 border border-slate-200 hover:text-slate-900")
+                }
+              >
+                {t.title}
+              </button>
+            ))}
+          </div>
+        )}
+
         {/* İçerik */}
-        {card.content ? (
+        {tab?.content ? (
           <div
             onClick={(e) => {
               const target = e.target;
@@ -203,7 +203,7 @@ export default function CardPage() {
                          prose-li:text-slate-700 prose-li:my-1
                          prose-img:rounded-2xl prose-img:my-6 prose-img:cursor-zoom-in
                          prose-strong:text-slate-900"
-              dangerouslySetInnerHTML={{ __html: card.content }}
+              dangerouslySetInnerHTML={{ __html: tab.content }}
             />
           </div>
         ) : (
@@ -212,15 +212,6 @@ export default function CardPage() {
           </p>
         )}
 
-        {/* Alt bilgi */}
-        <div className="mt-16 pt-8 border-t border-slate-200 text-center">
-          <Link
-            to="/"
-            className="text-sm text-slate-500 hover:text-slate-900 transition-colors"
-          >
-            ← Tüm içeriklere dön
-          </Link>
-        </div>
       </article>
 
       {/* Lightbox */}
