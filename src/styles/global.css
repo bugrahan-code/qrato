@@ -24,7 +24,7 @@
    açılan boşluğu da kapatır (inset: 0 tek başına kapatmaz).
    ============================================ */
 html {
-  background: #ffffff;
+  background: #e6f0f2;
   /* DM Serif Display tek kalınlıkta: tarayıcı sahte kalın üretmesin */
   font-synthesis-weight: none;
 }
@@ -44,7 +44,13 @@ body::before {
   height: 100lvh;
   z-index: -1;
   pointer-events: none;
-  background: #ffffff; /* Medium tarzı düz beyaz */
+  /* Paletin açık tonları: beyaz → açık nane → açık deniz */
+  background: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #f1f8f5 45%,
+    #e6f0f2 100%
+  );
 }
 
 #root {

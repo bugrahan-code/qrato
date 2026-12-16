@@ -114,15 +114,17 @@ export default function CardPage() {
     <div className="min-h-screen">
       {/* Başlık: ekran boyunca, ürün fotoğrafının bulanık ve saydam hâli üzerinde */}
       <header className="relative overflow-hidden">
+        <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" aria-hidden="true">
         {kapak && (
-          <img
-            src={kapak.url}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover scale-125 blur-2xl opacity-90"
-          />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-white/45 to-white" />
+            <img
+              src={kapak.url}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover scale-125 blur-2xl opacity-90"
+            />
+          )}
+          <div className="absolute inset-0 bg-white/35" />
+        </div>
         <div className="relative max-w-2xl mx-auto px-6 pt-16 pb-12 sm:pt-20 sm:pb-14">
           <h1
             className="text-5xl sm:text-6xl font-normal text-gece leading-[1.02]"

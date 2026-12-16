@@ -15,8 +15,10 @@ export default function ProductPreview({ urun, stats, activeTab, onTabChange }) 
       </div>
       <div className="px-5 pt-6 pb-8 max-h-[calc(100vh-8rem)] overflow-y-auto">
         <div className="relative overflow-hidden -mx-5 -mt-6 mb-5">
-          {kapak && <img src={kapak.url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover scale-125 blur-2xl opacity-90" />}
-          <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-white/45 to-white" />
+          <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" aria-hidden="true">
+            {kapak && <img src={kapak.url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover scale-125 blur-2xl opacity-90" />}
+          <div className="absolute inset-0 bg-white/35" />
+          </div>
           <h1 className="relative px-5 pt-10 pb-8 text-4xl font-normal text-gece leading-[1.05]" style={{ fontFamily: "var(--font-display)" }}>
             {urun.name || "Ürün adı"}
           </h1>
