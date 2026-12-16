@@ -17,7 +17,7 @@ export function tabClass(active, size = "text-[17px]") {
   return (
     `flex-1 min-w-max px-5 py-2.5 rounded-full ${size} font-serif transition-colors ` +
     (active
-      ? "bg-koyu text-white shadow-md shadow-koyu/30"
+      ? "bg-koyu text-white"
       : "bg-white/70 text-slate-700 border border-slate-200 hover:text-koyu hover:border-deniz")
   );
 }
