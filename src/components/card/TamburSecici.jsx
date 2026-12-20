@@ -82,10 +82,13 @@ export default function TamburSecici({ slug, name, sorgu = "" }) {
     const d = surukle.current, t = tambur.current;
     surukle.current = null;
     if (!t) return;
-    t.style.scrollSnapType = "";
+    if (!d?.oynadi) { t.style.scrollSnapType = ""; return; }
+    // Bırakıldığı an: o anki ürün seçilir, kaydırma beklenmez
+    clearTimeout(zamanlayici.current);
     const i = Math.round(t.scrollTop / satir.current);
-    t.scrollTo({ top: i * satir.current, behavior: "smooth" });
-    if (d?.oynadi) kur(i);
+    const j = ((i % N) + N) % N;
+    if (urunler[j].slug === slug) { setAcik(false); return; }
+    sec(i);
   };
 
   const oynatRef = useRef(oynat);
