@@ -17,6 +17,7 @@ export default function TamburSecici({ slug, name, sorgu = "" }) {
   const tambur = useRef(null);
   const satir = useRef(0);
   const zamanlayici = useRef(null);
+  const surukle = useRef(null); // { y, top, oynadi }
 
   // Açılınca: ölç ve şimdiki ürüne kaydır
   useLayoutEffect(() => {
@@ -33,13 +34,51 @@ export default function TamburSecici({ slug, name, sorgu = "" }) {
     navigate(`/kart/${urunler[i].slug}${sorgu}`);
   }, [navigate, slug, sorgu]);
 
-  const kaydirildi = () => {
-    const p = tambur.current.scrollTop / satir.current;
-    setPoz(p);
+  const kur = (p) => {
     clearTimeout(zamanlayici.current);
     zamanlayici.current = setTimeout(() => sec(Math.round(p)), 650);
   };
 
+  const kaydirildi = () => {
+    const p = tambur.current.scrollTop / satir.current;
+    setPoz(p);
+    if (!surukle.current) kur(p); // basılı tutulurken geçme
+  };
+
+  // Basılı tutup sürükleme (fare ve parmak): başlıktan ya da açık tamburdan
+  const basla = (e) => {
+    surukle.current = { y: e.clientY, top: null, oynadi: false };
+    clearTimeout(zamanlayici.current);
+    // Tambur açılınca başlık düğmesi kaybolur; hareketi pencereden izle
+    const m = (ev) => oynatRef.current(ev);
+    const u = () => { window.removeEventListener("pointermove", m); window.removeEventListener("pointerup", u); window.removeEventListener("pointercancel", u); bitirRef.current(); };
+    window.addEventListener("pointermove", m);
+    window.addEventListener("pointerup", u);
+    window.addEventListener("pointercancel", u);
+  };
+  const oynat = (e) => {
+    const d = surukle.current, t = tambur.current;
+    if (!d) return;
+    if (!acik && Math.abs(e.clientY - d.y) > 6) { setPoz(simdiki); setAcik(true); }
+    if (!t) return;
+    if (d.top == null) { d.top = t.scrollTop; d.y = e.clientY; t.style.scrollSnapType = "none"; }
+    const dy = e.clientY - d.y;
+    if (Math.abs(dy) > 4) d.oynadi = true;
+    t.scrollTop = d.top - dy * 1.4; // parmak aşağı: öndeki ürünlere doğru
+  };
+  const bitir = () => {
+    const d = surukle.current, t = tambur.current;
+    surukle.current = null;
+    if (!t) return;
+    t.style.scrollSnapType = "";
+    const i = Math.round(t.scrollTop / satir.current);
+    t.scrollTo({ top: i * satir.current, behavior: "smooth" });
+    if (d?.oynadi) kur(i);
+  };
+
+  const oynatRef = useRef(oynat);
+  const bitirRef = useRef(bitir);
+  useEffect(() => { oynatRef.current = oynat; bitirRef.current = bitir; });
   useEffect(() => () => clearTimeout(zamanlayici.current), []);
   useEffect(() => {
     if (!acik) return;
@@ -53,7 +92,8 @@ export default function TamburSecici({ slug, name, sorgu = "" }) {
       <button
         type="button"
         onClick={() => { setPoz(simdiki); setAcik(true); }}
-        className="pointer-events-auto group inline-flex items-baseline gap-[0.18em] text-left cursor-pointer"
+        onPointerDown={basla}
+        className="pointer-events-auto touch-none select-none group inline-flex items-baseline gap-[0.18em] text-left cursor-pointer"
         aria-label={`${name}. Başka bir ürüne geçmek için dokun`}
       >
         <span>{name}</span>
@@ -87,9 +127,10 @@ export default function TamburSecici({ slug, name, sorgu = "" }) {
         <div
           ref={tambur}
           onScroll={kaydirildi}
+          onPointerDown={(e) => { if (e.pointerType === "mouse") basla(e); }}
           role="listbox"
           aria-label="Ürünler"
-          className="relative overflow-y-scroll snap-y snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="relative select-none cursor-grab active:cursor-grabbing overflow-y-scroll snap-y snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           style={{
             height: "3.3em",
             maskImage: "linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent)",
@@ -115,9 +156,6 @@ export default function TamburSecici({ slug, name, sorgu = "" }) {
           })}
           <div style={{ height: "1.1em" }} />
         </div>
-        <p className="mt-2 text-[13px] tracking-[0.15em] uppercase text-white/60" style={{ fontFamily: "var(--font-sans)" }}>
-          Kaydır ve bırak
-        </p>
       </div>
     </div>
   );
