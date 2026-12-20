@@ -68,10 +68,7 @@ export default function AtlasPage() {
   return (
     <div className="min-h-screen">
       <header className="max-w-3xl mx-auto px-6 pt-10 sm:pt-14 pb-6">
-        <Link to="/" className="text-[13px] tracking-[0.2em] uppercase text-koyu/70 hover:text-koyu">
-          Soframın Coğrafyası
-        </Link>
-        <h1 className="mt-3 text-[clamp(2.5rem,8vw,4rem)] leading-[1] text-gece" style={{ fontFamily: "var(--font-display)" }}>
+        <h1 className="text-[clamp(2.5rem,8vw,4rem)] leading-[1] text-gece" style={{ fontFamily: "var(--font-display)" }}>
           Menşe haritası
         </h1>
         <p className="mt-3 text-[15px] text-slate-500">162 etiket kaydı · 8 market · Kasım 2026</p>
@@ -119,6 +116,25 @@ export default function AtlasPage() {
                   <title>{sayi[ad] ? `${ad}: ${sayi[ad]} kayıt` : ad}</title>
                 </path>
               ))}
+              {mense.filter((m) => iller[m.ad] && m.ad !== "İstanbul").map((m) => {
+                const [x, y] = iller[m.ad].m;
+                const [ix, iy] = iller["İstanbul"].m;
+                const dx = ix - x, dy = iy - y, len = Math.hypot(dx, dy) || 1, k = 0.2 * len;
+                const cx = (x + ix) / 2 - (dy / len) * k, cy = (y + iy) / 2 + (dx / len) * k;
+                return (
+                  <path
+                    key={"yay-" + m.ad}
+                    d={`M${x},${y} Q${cx},${cy} ${ix},${iy}`}
+                    fill="none"
+                    stroke={RENK.gece}
+                    strokeWidth={0.8 + 2.4 * (m.kayit / max)}
+                    strokeDasharray="6 5"
+                    strokeLinecap="round"
+                    vectorEffect="non-scaling-stroke"
+                    opacity={0.35 + 0.5 * (m.kayit / max)}
+                  />
+                );
+              })}
               {mense.filter((m) => iller[m.ad]).map((m) => {
                 const [x, y] = iller[m.ad].m;
                 return (
@@ -144,7 +160,7 @@ export default function AtlasPage() {
             </svg>
           )}
           <figcaption className="mt-2 text-sm text-slate-500">
-            Daire büyüdükçe o ilden gelen etiket sayısı artar. Etiket sayısı satış miktarı değildir.
+            Daire büyüdükçe ve çizgi kalınlaştıkça o ilden gelen etiket sayısı artar. Çizgiler kuş uçuşu temsilidir, gerçek nakliye yolu değildir. Etiket sayısı satış miktarı değildir.
             {yurtdisi.length > 0 && ` Yurt dışı menşe: ${yurtdisi.map((m) => `${m.ad} (${m.kayit})`).join(", ")}.`}
           </figcaption>
         </figure>
