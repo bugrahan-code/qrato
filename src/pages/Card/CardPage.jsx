@@ -13,6 +13,7 @@ import TitleOverlay from "../../components/card/TitleOverlay";
 import MediaLightbox from "../../components/card/MediaLightbox";
 import KayitListesi from "../../components/card/KayitListesi";
 import SiteFooter from "../../components/site/SiteFooter";
+import UrunSecici from "../../components/card/UrunSecici";
 
 export default function CardPage() {
   const { slug } = useParams();
@@ -115,6 +116,7 @@ export default function CardPage() {
 
   return (
     <div className="min-h-screen">
+      <UrunSecici slug={card.slug} />
       {/* Görsel yoksa: başlık paletin açık tonlarından banner üzerinde */}
       {media.length === 0 && (
       <header className="relative overflow-hidden">
@@ -131,7 +133,7 @@ export default function CardPage() {
       </header>
       )}
 
-      <article className={"max-w-2xl mx-auto px-6 pb-24" + (media.length ? " sm:pt-10" : "")}>
+      <article className={"max-w-2xl mx-auto px-6 pb-24" + (media.length ? " pt-4 sm:pt-6" : "")}>
 
         {/* Medya */}
         {media.length > 0 && (

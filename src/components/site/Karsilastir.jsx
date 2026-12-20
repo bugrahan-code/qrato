@@ -40,6 +40,9 @@ export default function Karsilastir() {
       <p className="mt-4 text-sm text-slate-500 italic">
         İl temsil noktalarından hesaplanan kuş uçuşu uzaklıktır; gerçek nakliye yolu değildir. Ekvator gibi yurt dışı menşeler hesaba katılmadı.
       </p>
+      <Link to="/atlas" className="mt-8 inline-flex items-center gap-2 text-[17px] text-koyu hover:underline">
+        Tüm kayıtları haritada keşfet: Gıda Coğrafyası Atlası →
+      </Link>
     </section>
   );
 }
