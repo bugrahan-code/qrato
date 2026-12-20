@@ -12,12 +12,12 @@ export default function Karsilastir() {
   const max = satirlar[0]?.s.ortKm ?? 1;
 
   return (
-    <section className="mt-24">
+    <section className="mt-16">
       <h2 className="text-[2.25rem] leading-tight text-gece border-b border-koyu/15 pb-2" style={{ fontFamily: "var(--font-display)" }}>
-        Ürünleri karşılaştır
+        Ürünler ne kadar uzaktan geliyor?
       </h2>
       <p className="mt-3 mb-6 text-[17px] text-slate-600">
-        Hangi ürün sofrana daha uzaktan geliyor? Yurt içi menşe kayıtlarının İstanbul'a ortalama kuş uçuşu uzaklığı.
+        Ortalama yurt içi temsili uzaklık.
       </p>
       <div className="space-y-2.5">
         {satirlar.map(({ u, s }, i) => (
@@ -38,11 +38,9 @@ export default function Karsilastir() {
         ))}
       </div>
       <p className="mt-4 text-sm text-slate-500 italic">
-        İl temsil noktalarından hesaplanan kuş uçuşu uzaklıktır; gerçek nakliye yolu değildir. Ekvator gibi yurt dışı menşeler hesaba katılmadı.
+        Kuş uçuşu; yurt dışı menşeler hariç.
       </p>
-      <Link to="/atlas" className="mt-8 inline-flex items-center gap-2 text-[17px] text-koyu hover:underline">
-        Tüm kayıtları haritada keşfet: Gıda Coğrafyası Atlası →
-      </Link>
+
     </section>
   );
 }

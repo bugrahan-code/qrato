@@ -1,10 +1,11 @@
 // Gıda Coğrafyası Atlası: 162 saha kaydı tek haritada, ürün / market / yöntem filtreli
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import kayitlar from "../../data/kayitlar.json";
 import urunler from "../../data/urunler.json";
 import { nf } from "../../utils/stats";
 import SiteFooter from "../../components/site/SiteFooter";
+import Karsilastir from "../../components/site/Karsilastir";
 
 let veriSozu = null;
 const haritaYukle = () => (veriSozu ??= import("../../data/turkiye-harita.json").then((m) => m.default));
@@ -35,7 +36,8 @@ function Secim({ etiket, deger, setDeger, secenekler }) {
 
 export default function AtlasPage() {
   const [veri, setVeri] = useState(null);
-  const [urun, setUrun] = useState("");
+  const [params] = useSearchParams();
+  const [urun, setUrun] = useState(() => params.get("urun") || "");
   const [market, setMarket] = useState("");
   const [yontem, setYontem] = useState("");
 
@@ -70,11 +72,9 @@ export default function AtlasPage() {
           Soframın Coğrafyası
         </Link>
         <h1 className="mt-3 text-[clamp(2.5rem,8vw,4rem)] leading-[1] text-gece" style={{ fontFamily: "var(--font-display)" }}>
-          Gıda Coğrafyası Atlası
+          Menşe haritası
         </h1>
-        <p className="mt-4 text-[17px] text-slate-600">
-          Kasım 2026'da 8 İstanbul marketinde topladığımız 162 etiket kaydı tek haritada. Ürün, market ya da üretim yöntemi seçerek İstanbul'u besleyen illerin nasıl değiştiğini gör.
-        </p>
+        <p className="mt-3 text-[15px] text-slate-500">162 etiket kaydı · 8 market · Kasım 2026</p>
       </header>
 
       <main className="max-w-3xl mx-auto px-6 pb-10">
@@ -175,6 +175,8 @@ export default function AtlasPage() {
             </Link>
           )}
         </section>
+
+        <Karsilastir />
       </main>
       <SiteFooter />
     </div>

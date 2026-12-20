@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Mousewheel } from "swiper/modules";
 import urunler from "../../data/urunler.json";
@@ -210,7 +210,14 @@ export default function CardPage() {
             >
               <TabContent tabId={tab.id} urun={card} stats={stats} />
             </div>
-            {tab.id === "arastirmamiz" && <KayitListesi slug={card.slug} />}
+            {tab.id === "arastirmamiz" && (
+              <>
+                <KayitListesi slug={card.slug} />
+                <Link to={`/atlas?urun=${card.slug}`} className="mt-6 inline-block text-[15px] text-koyu hover:underline">
+                  Menşe haritasında incele →
+                </Link>
+              </>
+            )}
           </div>
         ) : (
           <p className="text-slate-500 italic">

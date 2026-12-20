@@ -4,9 +4,7 @@ import urunler from "../../data/urunler.json";
 import CardItem from "../../components/card/CardItem";
 import QRModal from "../../components/admin/QRModal";
 import { takeTokenSavedNotice } from "../../services/github";
-import SiteHeader from "../../components/site/SiteHeader";
 import SiteFooter from "../../components/site/SiteFooter";
-import Karsilastir from "../../components/site/Karsilastir";
 
 export default function Home() {
   const [qrCard, setQrCard] = useState(null);
@@ -25,7 +23,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen relative overflow-x-hidden">
-      <SiteHeader />
 
       <div className="relative max-w-3xl mx-auto px-6 sm:px-16 pt-24 pb-10 sm:py-10">
         {tokenNotice && (
@@ -62,9 +59,7 @@ export default function Home() {
           </div>
         )}
 
-        <Karsilastir />
-
-        <div className="mt-16 text-center">
+        <div className="mt-10 text-center">
           <Link
             to="/yeni"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-900 text-white text-sm font-medium hover:bg-slate-700 transition-colors shadow-lg shadow-slate-400/30"
