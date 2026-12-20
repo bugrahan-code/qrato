@@ -38,7 +38,7 @@ export default function KayitListesi({ slug }) {
                   className="rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-[14px] text-slate-700 hover:border-deniz hover:text-koyu"
                   title={`${r.id} · ${r.mense_il}`}
                 >
-                  {r.cesit}
+                  {r.cesit || r.id}
                   {r.mense_il !== baskin && <span className="text-slate-400"> · {r.mense_il}</span>}
                 </Link>
               ))}
