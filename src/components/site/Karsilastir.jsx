@@ -37,7 +37,7 @@ export default function Karsilastir() {
           </Link>
         ))}
       </div>
-      <p className="mt-4 text-sm text-slate-500 italic">
+      <p className="mt-4 text-[11px] leading-snug text-slate-500 opacity-55">
         Kuş uçuşu; yurt dışı menşeler hariç.
       </p>
 

@@ -37,7 +37,8 @@ function Secim({ etiket, deger, setDeger, secenekler }) {
 export default function AtlasPage() {
   const [veri, setVeri] = useState(null);
   const [params] = useSearchParams();
-  const [urun, setUrun] = useState(() => params.get("urun") || "");
+  const geldigi = urunAdi[params.get("urun")] ? params.get("urun") : "";
+  const [urun, setUrun] = useState(geldigi);
   const [market, setMarket] = useState("");
   const [yontem, setYontem] = useState("");
 
@@ -68,6 +69,11 @@ export default function AtlasPage() {
   return (
     <div className="min-h-screen">
       <header className="max-w-3xl mx-auto px-6 pt-10 sm:pt-14 pb-6">
+        {geldigi && (
+          <Link to={`/kart/${geldigi}?sekme=arastirmamiz`} className="mb-4 inline-block text-[15px] text-koyu hover:underline">
+            ← {urunAdi[geldigi]} · Araştırmamız
+          </Link>
+        )}
         <h1 className="text-[clamp(2.5rem,8vw,4rem)] leading-[1] text-gece" style={{ fontFamily: "var(--font-display)" }}>
           Menşe haritası
         </h1>
@@ -186,8 +192,8 @@ export default function AtlasPage() {
             </div>
           )}
           {urun && (
-            <Link to={`/kart/${urun}`} className="mt-6 inline-block text-koyu hover:underline text-[17px]">
-              {urunAdi[urun]} sayfasına git →
+            <Link to={`/kart/${urun}?sekme=arastirmamiz`} className="mt-6 inline-block text-koyu hover:underline text-[17px]">
+              {urunAdi[urun]} araştırmamıza dön →
             </Link>
           )}
         </section>

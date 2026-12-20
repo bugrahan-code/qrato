@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Mousewheel } from "swiper/modules";
 import urunler from "../../data/urunler.json";
@@ -19,7 +19,8 @@ export default function CardPage() {
   const { slug } = useParams();
   const card = urunler.find((u) => u.slug === slug);
   const [lightboxData, setLightboxData] = useState(null);
-  const [activeTab, setActiveTab] = useState(0);
+  const [params] = useSearchParams();
+  const [activeTab, setActiveTab] = useState(() => Math.max(0, TABS.findIndex((t) => t.id === params.get("sekme"))));
 
   if (!card) {
     return (
