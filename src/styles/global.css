@@ -334,3 +334,12 @@ card-detail-swiper .swiper-pagination-bullet {
   top: 15px !important;
   bottom: auto !important;
 }
+/* Sekme içi kaynak satırı: çok küçük, ince, soluk */
+.prose p.kaynak {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #64748b;
+  opacity: 0.55;
+  margin-top: 2.5rem;
+  margin-bottom: 0;
+}

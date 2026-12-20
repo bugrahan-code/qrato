@@ -3,6 +3,9 @@
 import DataBlock from "./DataBlock";
 import { parcala } from "../../utils/veri";
 
+// "Kaynak:" ile başlayan paragraflar çok küçük ve soluk görünsün
+const kaynakIsaretle = (html) => html.replace(/<p>(<em>)?Kaynak:/g, '<p class="kaynak">$1Kaynak:');
+
 export default function TabContent({ tabId, urun, stats }) {
   const html = urun.sekmeler?.[tabId] ?? "";
   if (!html || html === "<p></p>") {
@@ -12,7 +15,7 @@ export default function TabContent({ tabId, urun, stats }) {
     p.veri ? (
       <DataBlock key={i} tur={p.veri} stats={stats} />
     ) : (
-      <div key={i} dangerouslySetInnerHTML={{ __html: p.html }} />
+      <div key={i} dangerouslySetInnerHTML={{ __html: kaynakIsaretle(p.html) }} />
     )
   );
 }
