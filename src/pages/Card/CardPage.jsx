@@ -11,6 +11,8 @@ import Banner from "../../components/card/Banner";
 import { PROSE, TAB_SATIR, tabCizgi } from "../../utils/ui";
 import TitleOverlay from "../../components/card/TitleOverlay";
 import MediaLightbox from "../../components/card/MediaLightbox";
+import KayitListesi from "../../components/card/KayitListesi";
+import SiteFooter from "../../components/site/SiteFooter";
 
 export default function CardPage() {
   const { slug } = useParams();
@@ -206,6 +208,7 @@ export default function CardPage() {
             >
               <TabContent tabId={tab.id} urun={card} stats={stats} />
             </div>
+            {tab.id === "arastirmamiz" && <KayitListesi slug={card.slug} />}
           </div>
         ) : (
           <p className="text-slate-500 italic">
@@ -214,6 +217,7 @@ export default function CardPage() {
         )}
 
       </article>
+      <SiteFooter />
 
       {/* Lightbox */}
       {lightboxData && (
