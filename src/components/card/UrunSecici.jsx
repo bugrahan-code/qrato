@@ -1,27 +1,58 @@
-// Ürün sayfasının üstünde: QR ile gelen kişi geri dönmeden başka ürüne geçebilsin
+// Ürün adı tıklanınca açılan ürün listesi: QR ile gelen kişi geri dönmeden başka ürüne geçebilsin
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import urunler from "../../data/urunler.json";
 
-export default function UrunSecici({ slug }) {
+export default function UrunSecici({ slug, name, className = "" }) {
   const navigate = useNavigate();
+  const [acik, setAcik] = useState(false);
+  const kutu = useRef(null);
+
+  useEffect(() => {
+    if (!acik) return;
+    const kapat = (e) => { if (!kutu.current?.contains(e.target)) setAcik(false); };
+    const tus = (e) => { if (e.key === "Escape") setAcik(false); };
+    document.addEventListener("pointerdown", kapat);
+    document.addEventListener("keydown", tus);
+    return () => { document.removeEventListener("pointerdown", kapat); document.removeEventListener("keydown", tus); };
+  }, [acik]);
+
   return (
-    <div className="max-w-2xl mx-auto px-6 pt-5 pb-1 flex items-center justify-end gap-4">
-      <label className="relative">
+    <div ref={kutu} className="relative pointer-events-auto inline-block">
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={acik}
+        onClick={() => setAcik((a) => !a)}
+        className={"inline-flex items-baseline gap-3 text-left cursor-pointer " + className}
+      >
+        <span>{name}</span>
+        <span aria-hidden="true" className={"text-[0.3em] opacity-80 transition-transform " + (acik ? "rotate-180" : "")}>▼</span>
         <span className="sr-only">Başka bir ürüne geç</span>
-        <select
-          value={slug}
-          onChange={(e) => {
-            navigate(`/kart/${e.target.value}`);
-            window.scrollTo(0, 0);
-          }}
-          className="appearance-none cursor-pointer rounded-full border border-slate-300 bg-white/80 py-2 pl-4 pr-9 text-[15px] text-slate-800 hover:border-deniz focus:outline-none focus:ring-2 focus:ring-nane"
+      </button>
+      {acik && (
+        <ul
+          role="listbox"
+          aria-label="Ürünler"
+          className="absolute left-0 bottom-full mb-3 w-56 max-h-[min(26rem,55vh)] overflow-auto rounded-2xl bg-white py-2 shadow-xl ring-1 ring-black/5 tracking-normal leading-normal"
+          style={{ fontFamily: "var(--font-sans)" }}
         >
           {urunler.map((u) => (
-            <option key={u.slug} value={u.slug}>{u.name}</option>
+            <li key={u.slug} role="option" aria-selected={u.slug === slug}>
+              <button
+                type="button"
+                onClick={() => {
+                  setAcik(false);
+                  if (u.slug !== slug) { navigate(`/kart/${u.slug}`); window.scrollTo(0, 0); }
+                }}
+                className={"block w-full px-5 py-2 text-left text-[17px] hover:bg-nane/40 " + (u.slug === slug ? "text-koyu font-semibold" : "text-slate-800")}
+              >
+                {u.name}
+              </button>
+            </li>
           ))}
-        </select>
-        <span aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs">▼</span>
-      </label>
+        </ul>
+      )}
     </div>
   );
 }

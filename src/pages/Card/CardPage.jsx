@@ -13,7 +13,6 @@ import TitleOverlay from "../../components/card/TitleOverlay";
 import MediaLightbox from "../../components/card/MediaLightbox";
 import KayitListesi from "../../components/card/KayitListesi";
 import SiteFooter from "../../components/site/SiteFooter";
-import UrunSecici from "../../components/card/UrunSecici";
 
 export default function CardPage() {
   const { slug } = useParams();
@@ -117,7 +116,6 @@ export default function CardPage() {
 
   return (
     <div className="min-h-screen">
-      <UrunSecici slug={card.slug} />
       {/* Görsel yoksa: başlık paletin açık tonlarından banner üzerinde */}
       {media.length === 0 && (
       <header className="relative overflow-hidden">
@@ -134,14 +132,14 @@ export default function CardPage() {
       </header>
       )}
 
-      <article className={"max-w-2xl mx-auto px-6 pb-24" + (media.length ? " pt-4 sm:pt-6" : "")}>
+      <article className={"max-w-2xl mx-auto px-6 pb-24" + (media.length ? " sm:pt-10" : "")}>
 
         {/* Medya */}
         {media.length > 0 && (
           <div className="mb-10 -mx-6 sm:mx-0">
             {multiple ? (
               <div className="relative sm:rounded-2xl overflow-hidden">
-                <TitleOverlay name={card.name} />
+                <TitleOverlay name={card.name} slug={card.slug} />
                 <Swiper
                   modules={[Pagination, Mousewheel]}
                   pagination={{ clickable: true }}
@@ -163,7 +161,7 @@ export default function CardPage() {
               </div>
             ) : (
               <div className="relative w-full sm:max-w-3xl sm:mx-auto aspect-square bg-slate-900/10 backdrop-blur-md sm:rounded-2xl overflow-hidden flex items-center justify-center">
-                <TitleOverlay name={card.name} />
+                <TitleOverlay name={card.name} slug={card.slug} />
                 {renderSlideContent(media[0], 0)}
               </div>
             )}
