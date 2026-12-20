@@ -1,27 +1,51 @@
-// Ürün sayfasında, Araştırmamız sekmesinin altında: bu ürünün saha kayıtları
+// Ürün sayfasında, Araştırmamız sekmesinin altında: bu ürünün saha kayıtları.
+// Varsayılan kapalı; açılınca markete göre gruplu, her kayıt küçük bir bağlantı.
 import { Link } from "react-router-dom";
 import kayitlar from "../../data/kayitlar.json";
 
 export default function KayitListesi({ slug }) {
   const liste = kayitlar.filter((r) => r.urun === slug);
   if (!liste.length) return null;
+
+  // En sık menşe yazılmaz; yalnız farklı olanlar belirtilir
+  const sayac = {};
+  for (const r of liste) sayac[r.mense_il] = (sayac[r.mense_il] || 0) + 1;
+  const baskin = Object.keys(sayac).sort((a, b) => sayac[b] - sayac[a])[0];
+
+  const gruplar = new Map();
+  for (const r of liste) {
+    const k = `${r.market} · ${r.ilce}`;
+    if (!gruplar.has(k)) gruplar.set(k, []);
+    gruplar.get(k).push(r);
+  }
+
   return (
-    <section className="mt-12">
-      <h3 className="text-[2rem] leading-tight text-gece border-b border-koyu/15 pb-2 mb-4" style={{ fontFamily: "var(--font-display)" }}>
-        Saha kayıtları
-      </h3>
-      <p className="text-[15px] text-slate-600 mb-4">Her etiket kaydının kendi sayfası var. Birine dokunarak ayrıntısını gör.</p>
-      <ul className="divide-y divide-slate-200 border-y border-slate-200">
-        {liste.map((r) => (
-          <li key={r.id}>
-            <Link to={`/kayit/${r.id}`} className="grid grid-cols-[5.5rem_1fr_auto] gap-3 py-2.5 text-[15px] hover:bg-white/60">
-              <span className="tabular-nums text-slate-500">{r.id}</span>
-              <span className="truncate text-slate-800">{r.cesit} · {r.market}, {r.ilce}</span>
-              <span className="text-slate-600">{r.mense_il}</span>
-            </Link>
-          </li>
+    <details className="group mt-12 border-y border-slate-200">
+      <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-[17px] text-slate-800 [&::-webkit-details-marker]:hidden">
+        <span>Bu ürünün {liste.length} saha kaydını gör</span>
+        <span className="text-slate-400 transition-transform group-open:rotate-180">⌄</span>
+      </summary>
+      <div className="space-y-4 pb-5">
+        <p className="text-sm text-slate-500">Menşei yazılmayan kayıtlar {baskin} menşelidir. Bir kayda dokunarak ayrıntısını gör.</p>
+        {[...gruplar.entries()].map(([market, kayitlar]) => (
+          <div key={market}>
+            <div className="mb-1.5 text-sm text-slate-500">{market}</div>
+            <div className="flex flex-wrap gap-2">
+              {kayitlar.map((r) => (
+                <Link
+                  key={r.id}
+                  to={`/kayit/${r.id}`}
+                  className="rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-[14px] text-slate-700 hover:border-deniz hover:text-koyu"
+                  title={`${r.id} · ${r.mense_il}`}
+                >
+                  {r.cesit}
+                  {r.mense_il !== baskin && <span className="text-slate-400"> · {r.mense_il}</span>}
+                </Link>
+              ))}
+            </div>
+          </div>
         ))}
-      </ul>
-    </section>
+      </div>
+    </details>
   );
 }
