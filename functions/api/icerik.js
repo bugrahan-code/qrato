@@ -1,4 +1,4 @@
-// Cloudflare Pages Function: /api/icerik
+// Kaydetme fonksiyonu: /api/icerik (Cloudflare Worker, worker/index.js üzerinden çağrılır)
 // Düzenleme sayfası buraya gelir; GitHub'a bu fonksiyon yazar.
 //
 // Cloudflare'de tanımlanacak gizli değişkenler (Settings → Variables and Secrets):
