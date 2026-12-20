@@ -3,12 +3,12 @@ import { Link } from "react-router-dom";
 import urunler from "../../data/urunler.json";
 import CardItem from "../../components/card/CardItem";
 import QRModal from "../../components/admin/QRModal";
-import { takeTokenSavedNotice } from "../../services/github";
+import { takeAnahtarSavedNotice } from "../../services/github";
 import SiteFooter from "../../components/site/SiteFooter";
 
 export default function Home() {
   const [qrCard, setQrCard] = useState(null);
-  const [tokenNotice] = useState(() => takeTokenSavedNotice());
+  const [tokenNotice] = useState(() => takeAnahtarSavedNotice());
 
   // CardItem'ın beklediği biçime çevir: özet için Coğrafyası sekmesinin ilk paragrafı, slider için medya
   const cards = urunler.map((u) => ({
