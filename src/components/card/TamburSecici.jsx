@@ -15,7 +15,6 @@ export default function TamburSecici({ slug, name, sorgu = "" }) {
   const simdiki = Math.max(0, urunler.findIndex((u) => u.slug === slug));
   const [acik, setAcik] = useState(false);
   const [poz, setPoz] = useState(N + simdiki);
-  const [yukseklik, setYukseklik] = useState(0);
   const kat = useRef(null);
   const tambur = useRef(null);
   const satir = useRef(0);
@@ -27,7 +26,6 @@ export default function TamburSecici({ slug, name, sorgu = "" }) {
     if (!acik) return;
     const t = tambur.current;
     satir.current = t.firstElementChild?.nextElementSibling?.offsetHeight || 1;
-    setYukseklik(kat.current.offsetHeight);
     t.scrollTop = (N + simdiki) * satir.current;
   }, [acik, simdiki]);
 
@@ -129,11 +127,22 @@ export default function TamburSecici({ slug, name, sorgu = "" }) {
 
   return (
     <div ref={kat} className="absolute inset-0 z-20 overflow-hidden bg-gece" onClick={(e) => { if (e.target === e.currentTarget) setAcik(false); }}>
-      {/* Fotoğraf şeridi: tamburla birlikte kayar */}
-      <div className="absolute inset-x-0 top-0 will-change-transform" style={{ transform: `translateY(${-poz * yukseklik}px)` }} aria-hidden="true">
-        {LISTE.map((u, i) => (
-          <img key={i} src={kapak(u)} alt="" className="block w-full object-cover" style={{ height: yukseklik || "100%" }} />
-        ))}
+      {/* Fotoğraflar: adla birlikte bulanıklaşarak birbirine geçer, keskin çizgi yok */}
+      <div className="absolute inset-0" aria-hidden="true">
+        {urunler.map((u, i) => {
+          // döngüde en yakın uzaklık
+          const fark = Math.abs(((((poz - i) % N) + N + N / 2) % N) - N / 2);
+          if (fark >= 1) return null;
+          return (
+            <img
+              key={u.slug}
+              src={kapak(u)}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ opacity: 1 - fark, filter: `blur(${fark * 14}px)`, transform: `scale(${1 + fark * 0.06})` }}
+            />
+          );
+        })}
       </div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-gece/90 via-gece/30 to-transparent" />
 
